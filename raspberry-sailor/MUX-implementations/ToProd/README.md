@@ -1,5 +1,5 @@
-# Scripts to go to production ! WiP...
-To prepare the software to deploy, run the script `to.prod.sh`.  
+# A script to go to production ! WiP...
+To prepare the software to deploy, run the `bash` script `to.prod.sh`.  
 For all basic features:
 ```commandline
 $ ./to.prod.sh [--basic]
@@ -8,7 +8,13 @@ or, if you want tides, almanacs publications and more:
 ```commandline
 $ ./to.prod.sh --big
 ```
+By default, you will be prompted at each step, to hit `[return]`.  
+This can be avoided by providing aa extra `--go` CLI parameter,
+like in `./to.prod.sh --big --go` for example.
 
+> A command like `./to.prod.sh --help` will tell you more.
+
+# What this is for
 This can be used to create a brand new SD Card for the Raspberry Pi,
 as explained [here](../NMEA-multiplexer-basic/HOWTO.md)
 
