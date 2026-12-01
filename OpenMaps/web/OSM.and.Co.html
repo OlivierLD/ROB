@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en"> <!-- Pas seulement... -->
+<!--
+ | With Leaflets, and Open Sea Map...
+ | Available from http://leafletjs.com/
+ | Tutorials and examples at https://leafletjs.com/examples.html
+ | Note: No native way to change orientation
+ +-->
+<head>
+
+    <title>Open Street Map and more</title>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="./icons/maps.png">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+
+    <style type="text/css">
+:root {
+  --slider-scale: 0.5;
+}
+
+.list-link {
+  color: white;
+  font-size: 20px;
+  text-shadow: 2px 2px 4px black, 0 0 25px white, 0 0 10px orange;
+  text-decoration: none;
+}
+a.list-link:hover {
+  color: cyan;
+  font-weight: bold;
+  cursor: pointer;
+  text-shadow: 4px 4px 8px black, 0 0 25px white, 0 0 10px cyan;
+}
+
+dialog[open] {
+    -webkit-animation: myFadeIn 3.0s ease normal;
+    animation: myFadeIn 3.0s ease normal;
+}
+
+@keyframes myFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes myFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+}
+
+.right {
+    float: right;
+}
+.left {
+    float: left;
+}
+
+.body-pix {
+    /*display: table-cell;*/
+    /*text-align: center;*/
+    color: silver;
+    font-family: Verdana, Arial, Helvetica, Geneva;
+    font-size: 20pt;
+    vertical-align: top;
+    background: radial-gradient(at top, DarkGrey -8%, black 55%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+.custom-select {
+    font-family:'Courier New', Courier, monospace;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.help-dialog {
+	background-color: rgba(0, 0, 0, 0.75);
+	padding: 2em;
+	color: silver;
+	border: 2px solid silver;
+	border-radius: 10px;
+	/*width: 800px;*/
+	margin-left: 30px;
+	margin-top: 10px;
+    position: absolute;
+	z-index: 1001;
+	box-shadow: 2px 2px 4px grey, 0 0 25px white, 0 0 7px cyan;
+}
+
+.dialog-header {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.dialog-header-close {
+  float: right;
+}
+.dialog-header-close:hover {
+  color: cyan;
+  cursor: pointer;
+  text-shadow: 5px 5px 10px rgb(78, 39, 39), 0 0 25px white, 0 0 7px cyan;
+}
+
+#whatzat {
+    width: 40px;
+    border: 2px solid silver;
+    border-radius: 50%;
+}
+
+#whatzat:hover {
+    box-shadow: 5px 5px 10px rgb(78, 39, 39), 0 0 25px white, 0 0 7px cyan;
+    cursor: pointer;
+    transform: scale3d(1.2, 1.2, 1.2);
+}
+
+html {
+    width: fit-content;
+}
+
+body {
+    font-family: "Source Code Pro", "Courier New", Helvetica, Geneva;
+    font-weight: bold;
+    background-color: rgba(192, 192, 192, 0.35);
+}
+
+button {
+  padding: 4px 20px;
+  /* give the background a gradient */
+  background: #ffae00; /* fallback for browsers that don't support gradients */
+  background: -webkit-linear-gradient(top, #ffae00, #d67600);
+  background: -moz-linear-gradient(top, #ffae00, #d67600);
+  background: -o-linear-gradient(top, #ffae00, #d67600);
+  background: linear-gradient(top, #ffae00, #d67600);
+  border: 2px outset #dad9d8;
+  /* style the text */
+  font-family: Lato, Verdana, Andika, Arial, sans-serif; /* Andkia is available at http://www.google.com/webfonts/specimen/Andika */
+  font-size: 0.8em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 10px #000;
+  /* add to small curve to the corners of the button */
+  -webkit-border-radius: 15px;
+  -moz-border-radius: 15px;
+  border-radius: 15px;
+  /* give the button a drop shadow */
+  -webkit-box-shadow: rgba(0, 0, 0, .55) 0 1px 6px;
+  -moz-box-shadow: rgba(0, 0, 0, .55) 0 1px 6px;
+  box-shadow: rgba(0, 0, 0, .55) 0 1px 6px;
+}
+
+button:hover, button:focus {
+  border: 2px solid #dad9d8;
+}
+
+button:disabled {
+    background: silver;
+}
+
+compass-rose .day {
+  --bg-color: white;
+  --digit-color: #404040;
+  --with-gradient: true;
+  --display-background-gradient-from: gray;
+  --display-background-gradient-to: white;
+  --tick-color: darkGray;
+  --index-color: red;
+  --font: Arial;
+}
+
+.analogdisplay-day {
+	--bg-color: rgba(0, 0, 0, 0);
+	--digit-color: black;
+	--with-gradient: true;
+	--display-background-gradient-from: LightGrey;
+	--display-background-gradient-to: white; /* used if --withGradient: false */
+	--display-line-color: rgba(255, 255, 255, 0.5);
+	--label-fill-color: rgba(255, 255, 255, 0.5);
+	--with-display-shadow: true;
+	--shadow-color: rgba(0, 0, 0, 0.75);
+	--outline-color: DarkGrey;
+	--major-tick-color: black;
+	--minor-tick-color: black;
+	--value-color: grey;
+	--value-outline-color: black;
+	--value-nb-decimal: 1;
+	--hand-color: red;
+	--hand-outline-color: black;
+	--with-hand-shadow: true;
+	--knob-color: DarkGrey;
+	--knob-outline-color: black;
+	--font: Arial;
+	--value-font-size-factor: 1
+}
+
+.directiondisplay-01 {
+	--value-nb-decimal: 0;
+	--hand-color: rgba(192, 192, 192, 0.25);
+    --hand-outline-color: lime;
+}
+.directiondisplay-02 {
+	--value-nb-decimal: 0;
+	--hand-color: rgba(255, 0, 0, 0.5);
+    --hand-outline-color: red;
+}
+
+.arrow {
+    /*position: absolute;
+    top: 50%;
+    left: 50%;*/
+    margin-top: 0px;
+    transform: translate(-50%, -50%);
+    transform: rotate(90deg);
+    cursor: pointer;
+}
+
+.arrow span {
+    display: block;
+    width: 1.5vw;
+    height: 1.5vw;
+    border-bottom: 5px solid white;
+    border-right: 5px solid white;
+    transform: rotate(45deg);
+    margin: -10px;
+    margin-left: 15px;
+    animation: animate 2s infinite;
+    color: orange;
+}
+
+.arrow span:nth-child(2) {
+    animation-delay: -0.2s;
+}
+
+.arrow span:nth-child(3) {
+    animation-delay: -0.4s;
+}
+
+@keyframes animate {
+    0% {
+        opacity: 0;
+        transform: rotate(45deg) translate(-20px, -20px);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(45deg) translate(20px, 20px);
+    }
+}
+
+.thermometer-day {
+  --bg-color: rgba(0, 0, 0, 0);
+  --digit-color: DarkGrey;
+  --with-gradient: true;
+  --display-background-gradient-from: black;
+  --display-background-gradient-to: LightGrey;
+  --with-display-shadow: true;
+  --shadow-color: rgba(0, 0, 0, 0.75);
+  --major-tick-color: DarkGrey;
+  --minor-tick-color: DarkGrey;
+  --value-color: LightRed;
+  --value-outline-color: black;
+  --value-nb-decimal: 2;
+  --font: 'Arial'; /* 'Source Code Pro' */
+}
+
+/*td {
+    border: 1px solid silver;
+    border-radius: 5px;
+}*/
+
+#top-div button {
+    margin-left: 10px;
+}
+
+.tab {
+    overflow: hidden;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: rgba(241, 241, 241, 0.5);
+}
+
+/* Style the buttons inside the tab */
+.tab button {
+    background: silver; /*rgb(101, 99, 99);*/
+    color: rgb(63, 54, 54);
+    float: left;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    transition: 0.3s;
+    font-size: 12px;
+    text-shadow: 1px 1px 2px rgba(0, 255, 255, 0.5), 0 0 25px white, 0 0 5px silver;
+}
+
+/* Change background color of buttons on hover */
+.tab button:hover {
+    background: #ddd;
+    color: black;
+}
+
+/* Create an active/current tablink class */
+.tab button.active {
+    background: #ffae00; /* fallback for browsers that don't support gradients */
+    background: -webkit-linear-gradient(top, #ffae00, #d67600);
+    background: -moz-linear-gradient(top, #ffae00, #d67600);
+    background: -o-linear-gradient(top, #ffae00, #d67600);
+    background: linear-gradient(top, #ffae00, #d67600);
+}
+
+.tab .mess {
+    padding: 14px 16px;
+    transition: 0.3s;
+    font-size: 17px;
+    text-shadow: 1px 1px 2px rgba(0, 255, 255, 0.5), 0 0 25px white, 0 0 5px orange;
+    color: black;
+    text-align: right;
+}
+
+.data-container {
+    max-height: 600px;
+    overflow-y: scroll;
+}
+
+.page-content {
+    display: grid;
+    /* grid-template-columns: 58% 42%; */
+    grid-template-columns: auto auto;
+
+}
+
+.map-content {
+    width: 50vw;
+    height: 50vw;
+}
+
+/* "Small" screens */
+@media screen and (width <= 800px) {
+    .page-content {
+        display: grid;
+        grid-template-columns: 100%;
+    }
+    .map-content {
+        width: 170vw;
+        height: 170vw;
+    }
+    .arrow {
+        display: none;
+        /* margin-top: 2vh; */
+    }
+}
+
+/* For the switch (slider) */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: calc(var(--slider-scale) * 60px);
+  height: calc(var(--slider-scale) * 34px);
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: calc(var(--slider-scale) * 26px);
+  width: calc(var(--slider-scale) * 26px);
+  left: calc(var(--slider-scale) * 4px);
+  bottom: calc(var(--slider-scale) * 4px);
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #2196f3;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196f3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(calc(var(--slider-scale) * 26px));
+  -ms-transform: translateX(calc(var(--slider-scale) * 26px));
+  transform: translateX(calc(var(--slider-scale) * 26px));
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: calc(var(--slider-scale) * 34px);
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* Switch grid */
+.switch-container {
+  display: grid;
+  grid-template-columns: calc(var(--slider-scale) * 64px) 200px;
+}
+.switch-element {
+  place-self: flex-start; /* center; */
+}
+  </style>
+</head>
+<body>
+
+<!-- Map, displays, and controls -->
+<div style="width: 100%;">
+    <div class="page-content"> <!-- style="display: grid; grid-template-columns: 50% 50%;" -->
+        <div style="vertical-align: top;">
+            <div>
+                Play with the switches! Last selected one comes on top.
+            </div>
+            <div style="display: grid; grid-template-columns: auto auto auto; margin: 10px 0 5px 0;">
+                <div class="switch-container" style="text-align: left;" title="Chart layers">
+                    <label class="switch switch-element">
+                        <input id="slide-slider-1" type="checkbox" onchange="showSurface(this, 1);">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="switch-element" id="carto-label-1">Sat Pix</span>
+                </div>
+                <!--div class="switch-container" style="text-align: right;" title="Chart layers">
+                    <label class="switch switch-element">
+                        <input id="slide-slider-2" type="checkbox" onchange="showSurface(this, 2);" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="switch-element" id="carto-label-2">Street Maps</span>
+                </div-->
+                <div class="switch-container" style="text-align: right;" title="Chart layers">
+                    <label class="switch switch-element">
+                        <input id="slide-slider-3" type="checkbox" onchange="showSurface(this, 3);">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="switch-element" id="carto-label-3"><a href="https://map.openseamap.org/" target="_blank">OpenSeaMap</a></span>
+                </div>
+                <div class="switch-container" style="text-align: right;" title="Chart layers">
+                    <label class="switch switch-element">
+                        <input id="slide-slider-4" type="checkbox" onchange="showSurface(this, 4);">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="switch-element" id="carto-label-4">Sounding, <a href="https://map.openseamap.org/" target="_blank">OpenSeaMap</a></span>
+                </div>
+            </div>
+
+            <!-- Column 1 -->
+            <div id="mapid" class="map-content" style="/*height: 100%;*/ box-shadow: 4px 4px 8px grey, 0 0 25px white, 0 0 7px cyan;"></div>
+            <!--div id="mapid" style="width: 40vw; height: 40vw; box-shadow: 4px 4px 8px grey, 0 0 25px white, 0 0 7px cyan;"></div-->
+            <!--div id="mapid" style="width: 90%; height: 90%; box-shadow: 4px 4px 8px grey, 0 0 25px white, 0 0 7px cyan;"></div-->
+        </div>
+        <div style="vertical-align: top; margin-left: 40px; min-width: 612px;">
+            <!-- Column 2 -->
+            <div style="border: 2px solid black; border-radius: 5px;">
+                <div style="padding-left: 10px; color: black; text-align: left; font-style: italic;">Mouse Position</div>
+                <div id="curr-pos" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="border: 1px solid silver; border-radius: 5px; margin-top: 10px; padding: 5px; text-align: left;">
+    <span style="margin-left: 10px;">Fly to:</span>
+    <div style="display: grid; grid-template-columns: auto auto auto auto;">
+        <ul>
+            <li><a class="list-link" href="#" onclick="flyToZoom(0);">Norderney</a></li>
+            <li><a class="list-link" href="#" onclick="flyToZoom(1);">NW Nederlands</a></li>
+            <li><a class="list-link" href="#" onclick="flyToZoom(2);">Pas de Calais</a></li>
+        </ul>
+        <ul>
+            <li><a class="list-link" href="#" onclick="flyToZoom(3);">North Alderney</a></li>
+            <li><a class="list-link" href="#" onclick="flyToZoom(4);">Nord du Chenal du Four</a></li>
+            <li><a class="list-link" href="#" onclick="flyToZoom(5);">Raz de Sein</a></li>
+        </ul>
+        <ul>
+            <li><a class="list-link" href="#" onclick="flyToZoom(6);">Penmarc'h</a></li>
+            <li><a class="list-link" href="#" onclick="flyToZoom(7);">Sud Gl&eacute;nan</a></li>
+            <li><a class="list-link" href="#" onclick="flyToZoom(8);">La Teignouse</a></li>
+        </ul>
+        <ul>
+            <li><a class="list-link" href="#" onclick="flyToZoom(9);">La Trinit&eacute;</a></li>
+        </ul>
+    </div>
+</div>
+<hr/>
+
+<div style="color: silver;">
+    OpenSource JavaScript map API at <a href="https://leafletjs.com/" target="leaflet">leafletjs.com</a>. Zoom for details...<br/>
+    <i style="color: silver;">OlivSoft never stops</i>
+</div>
+
+<script type="text/javascript">
+
+    const VERBOSE = false;
+
+    if (Math.toDegrees === undefined) {
+        Math.toDegrees = (rad) => {
+            return rad * (180 / Math.PI);
+        }
+    }
+
+    if (Math.toRadians === undefined) {
+        Math.toRadians = (deg) => {
+            return deg * (Math.PI / 180);
+        }
+    }
+
+    function setNeedleShape(id, radio) {
+        // debugger;
+        document.getElementById(id).hand = radio.value;
+    }
+
+    function decToSex(val, ns_ew) {
+        let absVal = Math.abs(val);
+        let intValue = Math.floor(absVal);
+        let dec = absVal - intValue;
+        let i = intValue;
+        dec *= 60;
+        let min = dec.toFixed(4);
+        while (min.length < 7) {
+            min = '0' + min;
+        }
+        let s = i + "°" + min + "'";
+
+        if (val < 0) {
+            s += (ns_ew === 'NS' ? 'S' : 'W');
+        } else {
+            s += (ns_ew === 'NS' ? 'N' : 'E');
+        }
+        return s;
+    }
+
+    let getGCDistance = (from, to) => {
+        if (from === undefined || to === undefined) {
+            throw ({err: "From and To are required"});
+        }
+        let cos = Math.sin(Math.toRadians(from.lat)) * Math.sin(Math.toRadians(to.lat)) + Math.cos(Math.toRadians(from.lat)) * Math.cos(Math.toRadians(to.lat)) * Math.cos(Math.toRadians(to.lng - from.lng));
+        return Math.acos(cos);
+    };
+
+    let getGCDistanceInDegrees = (from, to) => {
+        return Math.toDegrees(getGCDistance(from, to));
+    };
+
+    let getGCDistanceInNM = (from, to) => {
+        return (getGCDistanceInDegrees(from, to) * 60);
+    };
+
+    const TRACK_DATA = './json/the.track.json';
+
+    let polyline = null;
+
+    let loadPathData = () => {
+        fetch(TRACK_DATA)
+            .then(response => {
+                console.log(`Data Response: ${response.status} - ${response.statusText}`);
+                response.json().then(doc => {
+                    latlngs = doc;
+                    console.log(`Path data loaded, ${doc.length} elements`);
+
+                    if (polyline !== null) { // Remove if there was one already
+                        map.removeLayer(polyline);
+                    }
+                    let fullDist = 0.0;
+                    let previousPos = null;
+                    latlngs.forEach((el, idx) => {
+                        let newPos = { lat: el.lat, lng: el.lng };
+                        if (previousPos !== null) {
+                            let delta = getGCDistanceInNM(previousPos, newPos);
+                            if (!isNaN(delta)) {
+                                fullDist += delta;
+                            }
+                            // console.log(`Dist: ${fullDist.toFixed(2)}, delta ${delta.toFixed(4)} nm`);
+                        }
+                        previousPos = newPos;
+                    });
+                    console.log(`Total distance: ${fullDist.toFixed(2)} nm`);
+
+                    // Process it here if needed
+                    // document.getElementById('point-card').innerText = `${latlngs.length} data points. Min SOG ${minSog.toFixed(2)} kts, Max SOG ${maxSog.toFixed(2)} kts, Avg SOG ${avgSog.toFixed(2)} kts`;
+                    polyline = L.polyline(latlngs, {color: 'red'}).addTo(map);
+
+                    // zoom the map to the polyline
+                    map.fitBounds(polyline.getBounds());
+
+                    // let tooltip = L.tooltip()
+                    //                 .setLatLng(L.latLng([0.0, 0.0]))
+                    //                 .setContent('Hello world!<br />This is a nice tooltip.')
+                    //                 .addTo(map);
+                    // Tooltips
+                    if (false) {
+                        let nb = 0;
+                        // debugger;
+                        latlngs.forEach(elmt => {
+                            // let latlng = L.latLng([elmt.lat, elmt.lng]);
+                            console.log(`At ${elmt.latInDegMinDec} / ${elmt.lngInDegMinDec}`);
+                            nb++;
+                            // let tooltip = L.tooltip()
+                            //                .setLatLng(L.latLng([elmt.lat, elmt.lng]))
+                            //                .setContent(elmt.latInDegMinDec + "<br/>" + elmt.lngInDegMinDec)
+                            //                .addTo(map);
+                        });
+                        console.log(`${nb} elements`);
+                    }
+                });
+            },
+            (error, errmess) => {
+                console.log("Ooch");
+                let message;
+                if (errmess) {
+                    let mess = JSON.parse(errmess);
+                    if (mess.message) {
+                        message = mess.message;
+                    }
+                }
+                console.debug("Failed to get Path data..." + (error ? JSON.stringify(error, null, 2) : ' - ') + ', ' + (message ? message : ' - '));
+            });
+    };
+
+    // Add tabs here  at will,as needed, by div id.
+    const TABS = ['norderney', 'en-route', 'home'];
+
+    let openTab = (evt, tabNum) => {
+        let tabLinks = document.getElementsByClassName("tablinks");
+        for (let i=0; i<tabLinks.length; i++) {
+            tabLinks[i].className = tabLinks[i].className.replace(" active", ""); // Reset
+        }
+        for (let i=0; i<TABS.length; i++) {
+            document.getElementById(TABS[i]).style.display = (i === tabNum) ? 'block' : 'none';
+        }
+        evt.currentTarget.className += " active";
+    };
+
+    /*
+    let map = L.map('mapid'); // .setView([currentLatitude, currentLongitude], 13);
+
+    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+		maxZoom: 19,
+		attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+	}).addTo(map);
+    */
+    let map = L.map('mapid'); // .setView([currentLatitude, currentLongitude], 13);
+
+    // Sat Pic
+    let mbAttr = 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community';
+    let mbUrl = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+
+    const satTiles = L.tileLayer(mbUrl, {
+        maxZoom: 19,
+        attribution: mbAttr
+    }).addTo(map);
+
+    // Open Street Map
+    const tilesOSM = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        opacity: 1 // 0.5
+    }).addTo(map);
+
+    // Open Sea Map
+    const tileOpenSeaMap = L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', {
+        attribution: 'Map data: &copy; <a href="https://www.openseamap.org">OpenSeaMap</a> contributors, with <a href="https://olivierld.github.io/" target="OS">OlivSoft</a>&apos;s contribution!'
+    }); // .addTo(map);
+
+    // Marine Profile Layer, depth
+    const tileMarineProfile = L.tileLayer.wms('https://geoserver.openseamap.org/geoserver/gwc/service/wms', {
+        layers: 'gebco2021:gebco_2021',
+        format: 'image/png',
+        transparent: true,
+        version: '1.1.1',
+        attribution: 'Marine Profile Data &copy; OpenSeaMap'
+    }); // .addTo(map);
+
+    // map.fitBounds(polyline.getBounds());
+    // Nord le la Manche...
+    let currentLatitude = 50.476687523787454;
+    let currentLongitude = 2.3155607246771086;
+    map.setView([currentLatitude, currentLongitude], 6);
+
+    // The track on the chart
+    let latlngs = [{ // Norderney
+        "lat": 53.70270266018541,
+        "lng": 7.166024342400719 /*,
+        "gridSquare": "IN42vi",
+        "googlePlusCode": "8CJF9R2C+33",
+        "sog": 3.79,
+        "cog": 25.17,
+        "rmcDate": "2026-08-22 07:16:32 UTC" */
+    }, {
+        "lat": 53.70179837452406,
+        "lng": 7.162755816840592
+    }, {
+        "lat": 53.70003150073059,
+        "lng": 7.162455211403609
+    }, {
+        "lat": 53.69849337034688,
+        "lng": 7.165139188519368
+    }, {
+        "lat": 53.6975608258117,
+        "lng": 7.167064457325629
+    }, {
+        "lat": 53.69503085902109,
+        "lng": 7.157059433729503
+    }, {
+        "lat": 53.69688341522829,
+        "lng": 7.139532372607966
+    }, {
+        "lat": 53.724392832387196,
+        "lng": 7.103302742663989
+    }, {   // NW Nederlands
+        "lat": 53.37599577358194,
+        "lng": 4.615259007295989
+    },  {
+        "lat": 50.97084100259627,
+        "lng": 1.4644814063853142
+    }, { // North Alderney
+        "lat": 49.75920760042524,
+        "lng": -2.158547155982025
+    }, {
+        "lat": 49.74612778075764,
+        "lng": -2.2958313643867205
+    }, { // Nord du Chenal du Four
+        "lat": 48.5770235474146,
+        "lng": -4.8080113399270425
+    }, {
+        "lat": 48.41343727637042,
+        "lng": -4.818506157007277
+    }, {
+        "lat": 48.03944865821487,
+        "lng": -4.759930116247564
+    }, {
+        "lat": 47.7902880605545,
+        "lng": -4.391933905782877
+    }, {
+        "lat": 47.68949710567068,
+        "lng": -3.9919784926629025
+    }, {
+        "lat": 47.45598356400951,
+        "lng": -3.1320653548750474
+    }, { // La Teignouse
+        "lat": 47.456961654257114,
+        "lng": -3.045353173593495
+    },  {
+        "lat": 47.564657601099704,
+        "lng": -3.0101793123536207
+    }, { // La Trinite
+        "lat": 47.59019484247023,
+        "lng": -3.0249632196366187
+    }];
+
+    if (false) {
+        polyline = L.polyline(latlngs, {color: 'red'}).addTo(map); // The track above.
+    } else {
+        loadPathData(); // from the.track.json
+    }
+
+    const ZOOM_POSITIONS = [
+        new L.LatLng(53.70270266018541, 7.166024342400719),   // Norderney
+        new L.LatLng(53.37599577358194, 4.615259007295989),   // NW Nederlands
+        new L.LatLng(50.97084100259627, 1.4644814063853142),  // Pas de Calais
+        new L.LatLng(49.75920760042524, -2.158547155982025),  // North Alderney
+        new L.LatLng(48.5770235474146, -4.8080113399270425),  // Nord du Chenal du Four
+        new L.LatLng(48.03944865821487, -4.759930116247564),  // Raz de Sein
+        new L.LatLng(47.7902880605545, -4.391933905782877),   // Penmarc'h
+        new L.LatLng(47.68949710567068, -3.9919784926629025), // Sud Glénan
+        new L.LatLng(47.456961654257114, -3.045353173593495), // La Teignouse
+        new L.LatLng(47.59019484247023, -3.0249632196366187)  // La Trinité
+    ];
+
+    function flyToZoom(idx) {
+        // map.panTo(ZOOM_POSITIONS[idx]);
+        // map.setView(ZOOM_POSITIONS[idx], 18);
+        map.flyTo(ZOOM_POSITIONS[idx]);
+    }
+
+    // Switch to show/hide the OpenStreetMap layer on top of the satellite imagery.
+    function showSurface(checkbox, option) {
+        switch (option) {
+            case 1:
+                if (checkbox.checked) {
+                    satTiles.addTo(map);
+                } else {
+                    map.removeLayer(satTiles);
+                }
+                break;
+            case 2:
+                if (checkbox.checked) {
+                    mbUrl.addTo(map);
+                } else {
+                    map.removeLayer(mbUrl);
+                }
+                break;
+            case 3:
+                if (checkbox.checked) {
+                    tileOpenSeaMap.addTo(map);
+                } else {
+                    map.removeLayer(tileOpenSeaMap);
+                }
+                break;
+            case 4:
+                if (checkbox.checked) {
+                    tileMarineProfile.addTo(map);
+                } else {
+                    map.removeLayer(tileMarineProfile);
+                }
+                break;
+            default:
+                console.log(`Un-managed option ${option}`);
+                break;
+        }
+    }
+
+    // Used as an example, See "// markers" below. Used to hold pictures.
+    const ALL_MARKERS = [
+    [ {
+        "latitude": 53.70270266018541,
+        "longitude": 7.166024342400719,
+        "name": "Norderney",
+        "content": ""
+    }, {
+        "latitude": 53.37599577358194,
+        "longitude": 4.615259007295989,
+        "name": "NW Nederlands",
+        "content": "First turn."
+    }, {
+        "latitude": 50.97084100259627,
+        "longitude": 1.4644814063853142,
+        "name": "Pas de Calais",
+        "content": "Narrow passage!"
+    }, {
+        "latitude": 49.75920760042524,
+        "longitude": -2.158547155982025,
+        "name": "North Alderney",
+        "content": ""
+    }, {
+        "latitude": 48.5770235474146,
+        "longitude": -4.8080113399270425,
+        "name": "Le Nord du Chenal du Four",
+        "content": ""
+    }, {
+    //     "latitude": 48.03944865821487,
+    //     "longitude": -4.759930116247564,
+    //     "name": "Raz de Sein",
+    //     "content": ""
+    // }, {
+        "latitude": 47.7902880605545,
+        "longitude": -4.391933905782877,
+        "name": "Penmarc'h",
+        "content": ""
+    }, {
+        "latitude": 47.68949710567068,
+        "longitude": -3.9919784926629025,
+        "name": "Sud Glénan",
+        "content": ""
+    },
+    // {
+    //     "latitude": 47.456961654257114,
+    //     "longitude": -3.045353173593495,
+    //     "name": "La Teignouse",
+    //     "content": ""
+    // },
+    {
+        "latitude": 47.59019484247023,
+        "longitude": -3.0249632196366187,
+        "name": "La Trinité",
+        "content": "Dock R !"
+    }], [
+        // Two
+    ], [
+        // Three
+    ]];
+
+    let markers = ALL_MARKERS[0];
+
+    let currentMarkers = [];
+
+    // To draw in pixels, see https://leafletjs.com/examples/extending/extending-2-layers.html
+    // Also https://codepen.io/adelaide01/pen/EXMwbY
+
+    const INIT_PATH_IDX = 0; // 950; // 0;
+
+    let pathIdx = INIT_PATH_IDX;
+    let circle = null;
+    let marker = null;
+    let tooltip = null;
+
+    map.addEventListener('mousemove', (event) => {
+        // let lat = Math.round(event.latlng.lat * 100000) / 100000;
+        // let lng = Math.round(event.latlng.lng * 100000) / 100000;
+        let lat = event.latlng.lat;
+        let lng = event.latlng.lng;
+        while (lng > 180) {
+            lng -= 360;
+        }
+        while (lng < -180) {
+            lng += 360;
+        }
+        if (true) {
+            document.getElementById('curr-pos').innerHTML = `<span class="left">${decToSex(lat, "NS")}</span><span class="right">(${lat})</span><br/><span class="left">${decToSex(lng, "EW")}</span><span class="right">(${lng})</span>`;
+        }
+
+        if (tooltip != null) {
+            map.removeLayer(tooltip);
+        }
+        tooltip = L.tooltip()
+                   .setLatLng(L.latLng([lat, lng]))
+                   .setContent(`${decToSex(lat, "NS")}<br/>${decToSex(lng, "EW")}`)
+                   .addTo(map);
+
+    });
+
+    // markers on the chart
+    if (true) {
+        markers.forEach(mark => {
+            let oneMark = L.marker([(mark.latitude), (mark.longitude)], { title: mark.name });
+            currentMarkers.push(oneMark);
+            oneMark.addTo(map)
+                   .bindPopup('<b>' + mark.name + '</b><br/>' + mark.content); // .openPopup();
+        });
+
+        /*
+         * Extra markers
+         */
+        // Leaving Norderney
+        let imgSrc = "./pix/17.jpg";
+        let lat = 53.69899967474361;
+        let lng = 7.136927851242946;
+        let legend = "Let's go!";
+        L.marker([lat, lng])
+                .addTo(map)
+                .bindPopup(`<b>${legend}</b><br/><small>Click to enlarge</small><br/><a href="${imgSrc}" target="_blank"><img src='${imgSrc}' width='200' title='Click to enlarge'></a>`)
+                .bindTooltip(`${legend}`);
+        // LightShip
+        imgSrc = "./pix/08.jpg";
+        lat = 50.4088735056504; // 50.48470525997945;
+        lng = 0.000000;
+        legend = "Greenwich Lightship";
+        L.marker([lat, lng])
+                .addTo(map)
+                .bindPopup(`<b>${legend}</b><br/><small>Click to enlarge</small><br/><a href="${imgSrc}" target="_blank"><img src='${imgSrc}' width='200' title='Click to enlarge'></a>`)
+                .bindTooltip(`${legend}`);
+        // Raz de Sein
+        imgSrc = "./pix/13.jpg";
+        lat = 48.03944865821487;
+        lng = -4.759930116247564;
+        legend = "Raz de Sein, foggy.";
+        L.marker([lat, lng])
+                .addTo(map)
+                .bindPopup(`<b>${legend}</b><br/><small>Click to enlarge</small><br/><a href="${imgSrc}" target="_blank"><img src='${imgSrc}' width='200' title='Click to enlarge'></a>`)
+                .bindTooltip(`${legend}`);
+        // La Teignouse
+        imgSrc = "./pix/11.jpg";
+        lat = 47.456961654257114;
+        lng = -3.045353173593495;
+        legend = "La Teignouse, on y est presque !";
+        L.marker([lat, lng])
+                .addTo(map)
+                .bindPopup(`<b>${legend}</b><br/><small>Click to enlarge</small><br/><a href="${imgSrc}" target="_blank"><img src='${imgSrc}' width='200' title='Click to enlarge'></a>`)
+                .bindTooltip(`${legend}`);
+
+    }
+
+    function lpad(s, w, len) {    // TODO replace with padStart
+        let str = s;
+        while (str.length < len) {
+            str = w + str;
+        }
+        return str;
+    }
+
+    // Recurse in that one.
+    function moveTo(j, justMove) {
+        if (j < latlngs.length && (!cancelDriving || (justMove !== undefined && justMove === true) )) {
+            let pos = latlngs[j];
+            if (keepDriving || (justMove !== undefined && justMove === true)) {
+                window.setTimeout(() => {
+                    if (VERBOSE) {
+                        // 0 - Dump all values
+                        console.log(`Read from data file: ${JSON.stringify(pos, null, 2)}`);
+                    }
+                    // 1 - Data
+                    // let displayPos = `${decToSex(pos.lat, "NS")}<br/>${decToSex(pos.lng, "EW")}`;
+                    let displayPos = `${decToSex(pos.lat, "NS")}<br/>${decToSex(pos.lng, "EW")}<br/><span title="GRID Square">${pos.gridSquare}</span><br/><span title="Google Plus.&#13;Use to search GoogleMap">${pos.googlePlusCode}</span>`;
+                    if (pos.rmcDate) {
+                        displayDate = `${pos.rmcDate}`;
+                        document.getElementById('UTC-date').innerHTML = displayDate;
+                    }
+                    if (pos.cog && pos.cog != -1) {
+                        document.getElementById('sog-01').value = pos.sog;
+                        document.getElementById('jumbo-01').value = pos.sog;
+
+                        document.getElementById('cog-01').value = pos.cog;
+                        document.getElementById('cog-02').value = pos.cog;
+
+                        document.getElementById('compass-globe-01').value = parseInt(pos.cog);
+                        // document.getElementById('compass-globe-01').repaint();
+                    }
+
+                    document.getElementById('curr-pos').innerHTML = displayPos;
+                    document.getElementById('curr-point').innerText = `${j} /`;
+                    document.getElementById('data-slider').value = j;
+                    document.getElementById('sliderValue01').value = j;
+
+                    // 2 - Chart (centered on pos) and graphic
+                    // map.setZoom(20);
+                    map.panTo(new L.LatLng(pos.lat, pos.lng));
+
+                    if (circle !== null) {
+                        map.removeLayer(circle);
+                    }
+                    if (marker !== null) {
+                        map.removeLayer(marker);
+                    }
+                    circle = L.circle([pos.lat, pos.lng], 50, {
+                        color: 'green',
+                        fillColor: '#30f',
+                        fillOpacity: 0.25
+                    });
+                    marker = L.marker([pos.lat, pos.lng]);
+                    circle.addTo(map);
+                    marker.addTo(map)
+
+                    if (justMove === undefined || justMove === false) {
+                        pathIdx += 1; // 5;
+                        moveTo(pathIdx);
+                    }
+                }, 50);
+            }
+        } else {
+            document.getElementById('start-path').disabled = false;
+            document.getElementById('cancel-path').disabled = true;
+            document.getElementById('stop-path').disabled = true;
+            document.getElementById('resume-path').disabled = true;
+
+            document.getElementById('data-slider').disabled = false;
+
+            document.getElementById('curr-point').innerText = "";
+            document.getElementById('curr-pos').innerHTML = "&nbsp;<br/>&nbsp;";
+            cancelDriving = true;
+            if (circle !== null) {
+                map.removeLayer(circle);
+            }
+            if (marker !== null) {
+                map.removeLayer(marker);
+            }
+            pathIdx = INIT_PATH_IDX; // 0;
+        }
+    };
+
+    // on "REPLAY" button click
+    let showAboutDialog = () => {
+        let aboutDialog = document.getElementById("about-dialog");
+        if (aboutDialog.show !== undefined) {
+            aboutDialog.show();
+        } else {
+            alert(NO_DIALOG_MESSAGE);
+            aboutDialog.style.display = 'inline';
+        }
+    };
+
+    let closeAboutDialog = () => {
+        let aboutDialog = document.getElementById("about-dialog");
+        if (aboutDialog.close !== undefined) {
+            aboutDialog.close();
+        } else {
+            // alert(NO_DIALOG_MESSAGE);
+            aboutDialog.style.display = 'none';
+        }
+    };
+
+    function onSlideShowClick(src) {
+        console.log(">> Client side!! Slide " + src + " was clicked.");
+        window.open(src, '_blank'); // This is an example
+    }
+
+    window.onload = () => {
+      console.log("Page Loaded!");
+      // loadPathData();
+      // document.getElementById('jumbo-01').repaint(); // To load the font...
+    };
+
+</script>
+
+</body>
+</html>
