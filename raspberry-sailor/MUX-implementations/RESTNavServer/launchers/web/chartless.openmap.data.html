@@ -167,7 +167,10 @@ button:disabled {
 			<div style="vertical-align: top; margin-left: 5px; min-width: 400px;">
 				<div style="border: 2px solid black; border-radius: 5px;">
 					<div style="padding-left: 10px; color: black; text-align: left; font-style: italic;">Mouse Position</div>
-					<div id="curr-pos" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
+					<div style="display: grid; grid-template-columns: 50% 50%;">
+						<div id="curr-pos" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
+						<div id="curr-pos-raw" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
+					</div>
 				</div>
 			</div>
 		</td>
@@ -194,7 +197,10 @@ button:disabled {
 			<div style="vertical-align: top; margin-left: 5px; min-width: 400px;">
 				<div style="border: 2px solid black; border-radius: 5px;">
 					<div style="padding-left: 10px; color: black; text-align: left; font-style: italic;">Mouse Position</div>
-					<div id="curr-pos-2" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
+					<div style="display: grid; grid-template-columns: 50% 50%;">
+						<div id="curr-pos-2" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
+						<div id="curr-pos-2-raw" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
+					</div>
 				</div>
 			</div>
 		</td>
@@ -302,7 +308,8 @@ osmap.addEventListener('mousemove', (event) => {
 		lng += 360;
 	}
 	if (true) {
-		document.getElementById('curr-pos').innerHTML = `<span class="left">${decToSex(lat, "NS")}</span><span class="right">(${lat})</span><br/><span class="left">${decToSex(lng, "EW")}</span><span class="right">(${lng})</span>`;
+		document.getElementById('curr-pos').innerHTML = `<span class="left">${decToSex(lat, "NS")}</span><br/><span class="left">${decToSex(lng, "EW")}</span>`;
+		document.getElementById('curr-pos-raw').innerHTML = `<span class="left">${lat}</span><br/><span class="left">${lng}</span>`;
 	}
 
 	if (tooltip != null) {
@@ -664,7 +671,8 @@ window.onload = () => {
 			lng += 360;
 		}
 		if (true) {
-			document.getElementById('curr-pos-2').innerHTML = `<span class="left">${decToSex(lat, "NS")}</span><span class="right">(${lat})</span><br/><span class="left">${decToSex(lng, "EW")}</span><span class="right">(${lng})</span>`;
+			document.getElementById('curr-pos-2').innerHTML = `<span class="left">${decToSex(lat, "NS")}</span><br/><span class="left">${decToSex(lng, "EW")}</span>`;
+			document.getElementById('curr-pos-2-raw').innerHTML = `<span class="left">${lat}</span><br/><span class="left">${lng}</span>`;
 		}
 	};
 
