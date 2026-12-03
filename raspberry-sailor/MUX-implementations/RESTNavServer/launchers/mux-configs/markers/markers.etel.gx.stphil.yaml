@@ -65,6 +65,10 @@ markers:
     latitude: 47.574503
     longitude: -3.202672
     type: sp
+  - label: "Portivy"
+    latitude: 47.53073795555914
+    longitude: -3.1469982862472534
+    type: default
   - label: "Pierres Noires - Chiviguete"
     latitude: 47.592078
     longitude: -3.221455
