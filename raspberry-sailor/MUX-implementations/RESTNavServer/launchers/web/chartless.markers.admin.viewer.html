@@ -448,6 +448,16 @@ let setStyle = (opt) => {
 	}
 };
 
+let goLeafletJS = () => {
+	let markerFileName = getQSPrm("marker-file");
+	if (markerFileName) {
+		let url = `./chartless.openmap.data.html?marker-file=${markerFileName}`;
+		window.open(url, '_blank');
+	} else {
+		alert("No marker file name was provided");
+	}
+};
+
 window.onload = () => {
 
 	map = document.getElementById('chartless-map-01');
@@ -516,7 +526,9 @@ window.onload = () => {
 </head>
 <body>
 	<h1>Viewer for Markers and Borders</h1>
-	<div id="filename"></div>
+	<div style="display: grid; grid-template-columns: 50% 50%;">
+		<div id="filename"></div><div style="text-align: right; margin-right: 30px;">With <button onclick="goLeafletJS();">LeafletJS</button> and friends?</div>
+	</div>
     <table>
         <tr>
             <td valign="top" style="height: 600px;">
