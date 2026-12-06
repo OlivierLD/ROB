@@ -164,6 +164,16 @@ button:disabled {
 	<tr>
 		<td colspan="1">
 			<div id="mapid" class="map-content" style="/*height: 100%;*/ box-shadow: 4px 4px 8px grey, 0 0 25px white, 0 0 7px cyan;"></div>
+			<div>
+				<div>
+					Layers:
+					<input type="checkbox" id="with-sat" onchange="setLayers();">Sat Picture
+					<input type="checkbox" id="with-street-map" onchange="setLayers();" checked>Street Map
+					<input type="checkbox" id="with-open-sea-map" onchange="setLayers();" checked>OpenSeaMap
+					<input type="checkbox" id="with-open-sea-map-depth" onchange="setLayers();">OpenSeaMap Depth
+				</div>
+				<div><small>Play with layers. Last checked on top! Zoom In to see OpenSeaMap details.</small></div>
+			</div>
 		</td>
 		<td style="vertical-align: top;">
 			<div style="vertical-align: top; margin-left: 5px; min-width: 400px;">
@@ -260,6 +270,42 @@ let getQSPrm = function(prm) {
 let osmap = L.map('mapid'); // .setView([currentLatitude, currentLongitude], 13);
 let tooltip = null;
 
+function setLayers() {
+    let satCB = document.getElementById("with-sat");
+    let smCB  = document.getElementById("with-street-map");
+    let osmCB  = document.getElementById("with-open-sea-map");
+    let osmDepthCB = document.getElementById("with-open-sea-map-depth");
+
+    if (satCB.checked) {
+        satTiles.addTo(osmap);
+    } else {
+        osmap.removeLayer(satTiles);
+    }
+
+    if (smCB.checked) {
+        if (satCB.checked) {
+            tilesOSM.setOpacity(0.5);
+        } else {
+            tilesOSM.setOpacity(1.0);
+        }
+        tilesOSM.addTo(osmap);
+    } else {
+        osmap.removeLayer(tilesOSM);
+    }
+
+    if (osmCB.checked) {
+        tileOpenSeaMap.addTo(osmap);
+    } else {
+        osmap.removeLayer(tileOpenSeaMap);
+    }
+
+    if (osmDepthCB.checked) {
+        tileMarineProfile.addTo(osmap);
+    } else {
+        osmap.removeLayer(tileMarineProfile);
+    }
+}
+
 // Sat Pic
 let mbAttr = 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community';
 let mbUrl = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
@@ -288,7 +334,7 @@ const tileMarineProfile = L.tileLayer.wms('https://geoserver.openseamap.org/geos
 	transparent: true,
 	version: '1.1.1',
 	attribution: 'Marine Profile Data &copy; OpenSeaMap'
-}).addTo(osmap);
+}); // .addTo(osmap);
 
 // osmap.fitBounds(polyline.getBounds());
 if (false) {
