@@ -3,7 +3,7 @@ _**Note**_: the links below are just examples, provided to have an idea of the c
 ---
 # Minimal configuration
 - Just a `Raspberry Pi Zero W` and a GPS
-  - [raspberripi.com](https://www.raspberrypi.com/products/raspberry-pi-zero-w/)
+  - [raspberrypi.com](https://www.raspberrypi.com/products/raspberry-pi-zero-w/)
   - [aliexpress](https://fr.aliexpress.com/item/1005012287292738.html?src=google&src=google&albch=shopping&acnt=297-491-5278&isdl=y&slnk=&plac=&mtctp=&albbt=Google_7_shopping&aff_platform=google&aff_short_key=_oFgTQeV&gclsrc=aw.ds&albagn=888888&ds_e_adid=&ds_e_matchtype=&ds_e_device=c&ds_e_network=x&ds_e_product_group_id=&ds_e_product_id=fr1005012287292738&ds_e_product_merchant_id=5852344715&ds_e_product_country=FR&ds_e_product_language=fr&ds_e_product_channel=online&ds_e_product_store_id=&ds_url_v=2&albcp=23484074629&albag=&isSmbAutoCall=false&needSmbHouyi=false&gad_source=1&gad_campaignid=23479465904&gbraid=0AAAABCRGU4k-Jf-MFc_eMMUxxlo3Jc1Rg&gclid=Cj0KCQiA8aTYBhCvARIsAJFINld6EsRalpdUKeVXaV29_vKOUyXSjM7r16t9wrloKFifh-pDYbE5EEcaAkYkEALw_wcB)
   - [Kubii](https://www.kubii.com/fr/cartes-nano-ordinateurs/1851-raspberry-pi-zero-w-kubii-3272496006997.html)
 - The prices are, to say the least, disparate...

@@ -4,7 +4,7 @@ _**Remarque**_ : les liens ci-dessous ne sont que des exemples, fournis pour don
 
 # Configuration minimale
 - Juste un [Raspberry Pi Zero W](https://www.kubii.com/fr/cartes-nano-ordinateurs/3455-raspberry-pi-zero-2-w-3272496326088.html) et un [GPS](https://www.amazon.fr/ARCELI-VK172-R%C3%A9cepteur-Mouse-Windows/dp/B07JL31NVQ/ref=asc_df_B07JL31NVQ?mcid=ade8c2ec4f7430c18b5f4cfd35e002cd&tag=googshopfr-21&linkCode=df0&hvadid=701440269274&hvpos=&hvnetw=g&hvrand=7203167229357855976&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9109278&hvtargid=pla-700879655698&hvcampaign=21355951427&psc=1&hvocijid=7203167229357855976-B07JL31NVQ-&hvexpln=0)
-  - [raspberripi.com](https://www.raspberrypi.com/products/raspberry-pi-zero-w/)
+  - [raspberrypi.com](https://www.raspberrypi.com/products/raspberry-pi-zero-w/)
   - [aliexpress](https://fr.aliexpress.com/item/1005012287292738.html?src=google&src=google&albch=shopping&acnt=297-491-5278&isdl=y&slnk=&plac=&mtctp=&albbt=Google_7_shopping&aff_platform=google&aff_short_key=_oFgTQeV&gclsrc=aw.ds&albagn=888888&ds_e_adid=&ds_e_matchtype=&ds_e_device=c&ds_e_network=x&ds_e_product_group_id=&ds_e_product_id=fr1005012287292738&ds_e_product_merchant_id=5852344715&ds_e_product_country=FR&ds_e_product_language=fr&ds_e_product_channel=online&ds_e_product_store_id=&ds_url_v=2&albcp=23484074629&albag=&isSmbAutoCall=false&needSmbHouyi=false&gad_source=1&gad_campaignid=23479465904&gbraid=0AAAABCRGU4k-Jf-MFc_eMMUxxlo3Jc1Rg&gclid=Cj0KCQiA8aTYBhCvARIsAJFINld6EsRalpdUKeVXaV29_vKOUyXSjM7r16t9wrloKFifh-pDYbE5EEcaAkYkEALw_wcB)
   - [Kubii](https://www.kubii.com/fr/cartes-nano-ordinateurs/1851-raspberry-pi-zero-w-kubii-3272496006997.html)
 - Les prix sont pour le moins disparates...

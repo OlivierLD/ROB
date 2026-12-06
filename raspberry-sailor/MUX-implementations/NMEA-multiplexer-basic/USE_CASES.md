@@ -76,7 +76,7 @@ machine-a [NMEA-multiplexer] $ ../../gradlew shadowJar -x :astro-computer:AstroC
 - The smallest (and cheapest) Navigation Station. Raspberry Pi Zero W, GPS, optional e-ink bonnet. In a separate document, [here](./HOWTO.md).
 - A stronger configuration. Raspberry Pi Zero, ..., 4B, GPS, optional screen, keyboard.... In a separate document, [here](./use_cases/USE_CASES_5.md).
 - This list is not closed - nor closeable.  
-  Also see [here](https://hocus-blogus.blogspot.com/2021/01/several-configurations-for-raspberry-pi.html), several RPi configs...
+  Also see [here](https://hocus-blogus.blogspot.com/2021/01/several-configurations-for-raspberry-pi.html), several RPi configs... They all possibly work for the NMEA-Mux (touchscreens, cameras, several boxes, do take a look!)
 
 # 3D-printed enclosures
 Some are available from another [git repo](https://github.com/OlivierLD/3DPrinting/blob/master/OpenSCAD/RPiA%2BLogger/README.md) (open source again), and more!
