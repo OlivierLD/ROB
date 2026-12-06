@@ -16,6 +16,10 @@
 
 The goal here is to present several use-cases, from the simplest (and cheapest) one, to more elaborated (and expensive) configurations.
 
+If you've not seen them yet, do also check out the doc files in this repo, like:
+- [README.md](../../NMEA-multiplexer/README.md)
+- [manual.md](../../NMEA-multiplexer/manual.md)
+
 The "simplest" configuration would involve
 - A small Raspberry Pi - like the Raspberry Pi Zero W (or similar PCB - I need to test the Orange Pi...), it does not even need a screen.
 - A simple GPS, plugged into the Raspberry Pi with its USB socket.

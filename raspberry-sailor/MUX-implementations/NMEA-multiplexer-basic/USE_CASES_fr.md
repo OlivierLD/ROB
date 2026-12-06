@@ -16,6 +16,10 @@
 
 L'objectif ici est de présenter plusieurs options, allant de la configuration la plus simple (et la moins coûteuse) à des installations plus élaborées (et plus onéreuses).
 
+Si vous ne les avez pas déjà vues, voyez aussi les pages de documentation, comme :
+- [README.md](../../NMEA-multiplexer/README.md)
+- [manual.md](../../NMEA-multiplexer/manual.md)
+
 La configuration « la plus simple » comprendrait :
 - Un petit Raspberry Pi — comme le Raspberry Pi Zero W (ou une carte similaire ; il faudrait que je teste l'Orange Pi...) — qui ne nécessite même pas d'écran.
 - Un simple GPS, branché sur le Raspberry Pi via un port USB.
