@@ -250,6 +250,7 @@ Again, those are only _examples_, intending to demonstrate what can be done.
 It also uses several WebComponents (a [W3C standard](https://www.w3.org/TR/components-intro/)), their source code is here too.  
 Nothing carved in stone. And _this_ is Open Source. Everything is here, but nothing more. Feel free to contribute!
 
+#### Chartless Maps
 Among many others, we've introduced this concept of **Chartless Maps**.  
 The idea is to prepare your own - light - cartography before leaving, with some dedicated UI. You can define
 markers, borders, way-points, etc..., stored in some data files you can then refer to in the Mux's config.  
