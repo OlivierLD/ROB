@@ -29,7 +29,7 @@ Those data can be logged, used for further computations, and/or forwarded to oth
 The Raspberry Pi is able to emit its own network (HotSpot), so other devices (laptops, tablets, cell-phones) can connect to it,
 and use - for example - a web browser to display the data we're interested in. <span style="color: orange;">The web interface does _**not**_ require any external libraries, it's 100% autonomous, and does _**not**_ require an Internet connection</span>.  
 > **_ALL_** graphical user interfaces are designed using HTML5, CSS3, ES6, and other _standards_
-> defined by the [W3C](https://www.w3.org/).
+> defined by the [W3C](https://www.w3.org/). That means that all you need to display the provided web pages is a recent browser and access to the network emitted by the Raspberry Pi.
 
 Many protocols are supported, like HTML, REST, TCP, UDP, GPSd, WebSockets, and more. This allows a smooth communication between the Multiplexer and other programs.
 

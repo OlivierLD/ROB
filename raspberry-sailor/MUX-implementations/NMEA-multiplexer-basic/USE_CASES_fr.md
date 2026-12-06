@@ -28,7 +28,7 @@ Avec une telle configuration, il est possible de lire les données GPS, telles q
 Ces données peuvent être enregistrées, utilisées pour des calculs ultérieurs et/ou transmises à d'autres systèmes ou applications. Le Raspberry Pi est capable de générer son propre réseau (point d'accès ou « hotspot »), permettant ainsi à d'autres appareils (ordinateurs portables, tablettes, téléphones mobiles) de s'y connecter.
 Ils peuvent alors utiliser, par exemple, un navigateur web pour afficher les données qui nous intéressent. <span style="color: orange;">L'interface web ne nécessite _**aucune**_ bibliothèque externe ; elle est totalement autonome et ne requiert _**pas**_ de connexion Internet.</span>
 > **_Toutes_** les interfaces graphiques utilisateur sont conçues en utilisant HTML5, CSS3, ES6 et d'autres _standards_
-> définis par le [W3C](https://www.w3.org/).
+> définis par le [W3C](https://www.w3.org/). Ce qui veut dire que tout ce dont on a besoin pour accéder à l'interface web est un navigateur récent et un accès au réseau émis par le Raspberry Pi.
 
 De nombreux protocoles sont pris en charge, tels que HTML, REST, TCP, UDP, GPSd, WebSockets, etc. Cela permet une communication fluide entre le multiplexeur et d'autres programmes.
 
