@@ -190,6 +190,7 @@ rm -r ${distdir}/web/scratch 2> /dev/null
 rm -r ${distdir}/web/catalog 2> /dev/null
 rm -r ${distdir}/web/samples 2> /dev/null
 rm -r ${distdir}/web/json 2> /dev/null
+rm -r ${distdir}/web/marks/orig 2> /dev/null
 rm -r ${distdir}/web/misc.stuff 2> /dev/null
 rm -r ${distdir}/web/weather.wizard 2> /dev/null
 if [[ "${GO_FOR_IT}" == "false" ]]; then echo -en "Hit return..."; read DUMMY; fi
