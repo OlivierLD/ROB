@@ -18,7 +18,9 @@ The goal here is to present several use-cases, from the simplest (and cheapest) 
 
 If you've not seen them yet, do also check out the doc files in this repo, like:
 - [README.md](../../NMEA-multiplexer/README.md)
-- [manual.md](../../NMEA-multiplexer/manual.md)
+- [manual.md](../../NMEA-multiplexer/manual.md)  
+
+Also, see this article: [Enriching an NMEA stream](https://www.lediouris.net/RaspberryPI/_Articles/readme.html).
 
 The "simplest" configuration would involve
 - A small Raspberry Pi - like the Raspberry Pi Zero W (or similar PCB - I need to test the Orange Pi...), it does not even need a screen.

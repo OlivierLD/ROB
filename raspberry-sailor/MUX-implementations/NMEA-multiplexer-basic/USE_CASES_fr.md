@@ -20,6 +20,8 @@ Si vous ne les avez pas déjà vues, voyez aussi les pages de documentation, com
 - [README.md](../../NMEA-multiplexer/README.md)
 - [manual.md](../../NMEA-multiplexer/manual.md)
 
+Voir aussi cet article : [Enriching an NMEA stream](https://www.lediouris.net/RaspberryPI/_Articles/readme.html).
+
 La configuration « la plus simple » comprendrait :
 - Un petit Raspberry Pi — comme le Raspberry Pi Zero W (ou une carte similaire ; il faudrait que je teste l'Orange Pi...) — qui ne nécessite même pas d'écran.
 - Un simple GPS, branché sur le Raspberry Pi via un port USB.
