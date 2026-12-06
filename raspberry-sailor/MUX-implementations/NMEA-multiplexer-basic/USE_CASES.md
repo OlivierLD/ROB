@@ -11,7 +11,7 @@
 >
 > ---
 > _**BUT**_: If you have an "old laptop", that can run on a 12v adapter, and on which you can install
-> a Linux OS, the software presented here would work smoothly on a boat!  
+> a Linux OS, the software presented here would work smoothly on a boat!    
 > Linux is not the only OS the software can run on, but this is out of the scope of this document. 
 
 The goal here is to present several use-cases, from the simplest (and cheapest) one, to more elaborated (and expensive) configurations.
