@@ -101,6 +101,22 @@ markers:
     latitude: 47.557858
     longitude: -3.012553
     type: red
+    id: TREHO
+#  - label: "La Teignouse"
+#    latitude: 47.45743131518449
+#    longitude: -3.045787811279297
+#    type: default
+#    id: TEIGNE
+  - label: "Er Pondeu"
+    latitude: 47.452208052279744
+    longitude: -3.0742835998535156
+    type: card-s
+    id: PONDEU
+  - label: "Le Pouilloux"
+    latitude: 47.46507665605901
+    longitude: -3.133270740509033
+    type: card-s
+    id: POUILLOUX
 borders:
   - border-name: "Etel, North Sach"
     type: "open"
