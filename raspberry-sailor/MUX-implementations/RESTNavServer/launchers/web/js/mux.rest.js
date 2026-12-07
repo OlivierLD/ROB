@@ -1846,8 +1846,6 @@ let removeChannel = (channel) => {
     });
 };
 
-// TODO Update Replay Speed
-
 let removeForwarder = (channel) => {
     let before = new Date().getTime();
     let deleteData = deleteForwarder(channel);
