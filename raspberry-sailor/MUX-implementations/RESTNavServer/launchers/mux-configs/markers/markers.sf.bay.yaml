@@ -5,6 +5,7 @@ markers:
     longitude: -123.00364195748446
     label: "Farallon Islands"
     type: default
+    id: FARALLON
   - latitude: 38.00606529254891
     longitude: -122.94131376329462
     label: "Drakes Bay"
@@ -33,6 +34,7 @@ markers:
     longitude: -122.42263746760729
     label: "Alcatraz"
     type: default
+    id: ALCATRAZ
   - latitude: 37.8177905790683
     longitude: -122.4785767000867
     label: "Golden Gate"

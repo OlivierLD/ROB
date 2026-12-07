@@ -16,6 +16,7 @@ context:
   init.cache: true
   markers.list:
     - markers: mux-configs/markers/markers.sf.bay.yaml
+  next-waypoint: ALCATRAZ
 channels:
   - type: zda
     description: "ZDA Generator, GP prefix."

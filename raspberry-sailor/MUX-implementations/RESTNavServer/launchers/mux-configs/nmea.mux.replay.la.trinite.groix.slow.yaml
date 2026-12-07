@@ -43,6 +43,8 @@ channels:
 computers:
   - class: nmea.computers.BorderManager
     properties: mux-configs/border.mgr.default.properties
+    active: true
     verbose: false
   - class: nmea.computers.NextWaypointManager
+    active: true
     verbose: false
