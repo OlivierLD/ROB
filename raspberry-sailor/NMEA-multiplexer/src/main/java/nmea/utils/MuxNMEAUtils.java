@@ -210,6 +210,13 @@ public class MuxNMEAUtils {
                     double b2wp = ((Angle360) cache.get(NMEADataCache.B2WP)).getValue();
                     sog = (((Speed) cache.get(NMEADataCache.SOG)).getValue());
                     cog = ((Angle360) cache.get(NMEADataCache.COG)).getValue();
+
+                    if (false) {
+                        System.out.println("-- VMG to Waypoint: --");
+                        System.out.printf("SOG: %.02f, COG: %.02f\n", sog, cog);
+                        System.out.println("----------------------");
+                    }
+
                     if (sog > 0) {
                         double angle = b2wp - cog;
                         vmg = sog * Math.cos(Math.toRadians(angle));
@@ -219,9 +226,12 @@ public class MuxNMEAUtils {
                         vmg = bsp * Math.cos(Math.toRadians(angle));
                     }
                     cache.put(NMEADataCache.VMG_ON_WP, vmg);
+                } else {
+                    System.out.printf("No NMEADataCache.TO_WP [%s] !\n", NMEADataCache.TO_WP);
                 }
             }
         } catch (Exception ex) {
+            // ex.printStackTrace();
             Context.getInstance().getLogger().log(Level.WARNING, ex.getMessage(), ex);
         }
     }

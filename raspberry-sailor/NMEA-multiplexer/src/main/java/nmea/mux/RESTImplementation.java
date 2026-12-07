@@ -3266,7 +3266,7 @@ public class RESTImplementation {
 				return response;
 			}
 		}
-		switch (type) { // TODO More cases?, for TW only, etc...
+		switch (type) { // TODO More cases?, for TW only, VMG on COG/SOG, etc...
 			case "tw-current":
 				try {
 					ExtraDataComputer.ComputerBean twJson = mapper.readValue(new String(request.getContent()), ExtraDataComputer.ComputerBean.class);
