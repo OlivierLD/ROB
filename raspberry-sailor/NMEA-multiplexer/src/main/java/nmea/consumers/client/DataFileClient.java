@@ -13,6 +13,7 @@ import java.util.Arrays;
  */
 public class DataFileClient extends NMEAClient {
 	private boolean loop = true;
+	private long betweenReads = 500; // in ms
 	private boolean zip = false;
 	private String pathInArchive = "";
 
@@ -39,6 +40,12 @@ public class DataFileClient extends NMEAClient {
 	}
 	public void setLoop(boolean loop) {
 		this.loop = loop;
+	}
+	public long getBetweenReads() { return this.betweenReads; }
+	public void setBetweenReads(long l) {
+		if (false) { System.out.printf("Setting BetweenReads to %d\n", l); }
+		this.betweenReads = l;
+		((DataFileReader)this.getReader()).setBetweenRecord(l);
 	}
 	public boolean isZip() {
 		return zip;
@@ -225,6 +232,7 @@ public class DataFileClient extends NMEAClient {
 					pathInArchive));
 		nmeaClient.getReader().setVerbose("true".equals(System.getProperty("file.data.verbose", "false")));
 		((DataFileReader)nmeaClient.getReader()).setLoop(false);
+		// ((DataFileReader)nmeaClient.getReader()).setBetweenRecord(500L);
 		((DataFileReader)nmeaClient.getReader()).setDeviceFilters(nmeaClient.getDeviceFilters());
 		((DataFileReader)nmeaClient.getReader()).setSentenceFilters(nmeaClient.getSentenceFilters());
 		nmeaClient.startWorking();

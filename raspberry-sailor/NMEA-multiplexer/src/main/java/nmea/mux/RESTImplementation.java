@@ -2550,11 +2550,13 @@ public class RESTImplementation {
 						dataFileClient.setVerbose(fileJson.getVerbose());
 						dataFileClient.setActive(fileJson.isActive());
 						dataFileClient.setLoop(fileJson.getLoop());
+						dataFileClient.setBetweenReads(fileJson.getPause()); // Between reads
 						String content = mapper.writeValueAsString(dataFileClient.getBean());
 						RESTProcessorUtil.generateResponseHeaders(response, content.getBytes().length);
 						response.setPayload(content.getBytes());
 					}
 				} catch (Exception ex) {
+					ex.printStackTrace();
 					response.setStatus(HTTPServer.Response.BAD_REQUEST);
 					RESTProcessorUtil.addErrorMessageToResponse(response, ex.getMessage());
 				}

@@ -1,5 +1,5 @@
 /**
- * Consumers (in this package) are input channels.<br/>
+ * Consumers (in this package) are input channels, aka listeners.<br/>
  * They're made of two parts: a client, and a reader.
  * <br/>
  * <ul>

@@ -62,6 +62,12 @@ public class DataFileReader extends NMEAReader {
 		return this.dataFileName;
 	}
 	public long getBetweenRecord() { return this.betweenRecords; }
+	public void setBetweenRecord(long l) {
+		if (verbose && l != this.betweenRecords) {
+			System.out.printf("%s => %d\n", this.getClass().getName(), l);
+		}
+		this.betweenRecords = l;
+	}
 	public boolean getLoop() {
 		return this.loop;
 	}
@@ -125,6 +131,9 @@ public class DataFileReader extends NMEAReader {
 							// To follow that one until it's NMEA valid, see in NMEAParser.dataRead
 							fireDataRead(new NMEAEvent(this, nmeaContent), this.deviceFilters, this.sentenceFilters);
 							try {
+								if (verbose) {
+									System.out.printf("Between Reads, waiting %d ms\n", this.betweenRecords);
+								}
 								Thread.sleep(this.betweenRecords);
 							} catch (Exception ignore) {
 								System.err.println("Err when trying to sleep, ooch:");
