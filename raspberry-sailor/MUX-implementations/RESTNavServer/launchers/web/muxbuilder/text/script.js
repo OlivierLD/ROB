@@ -160,8 +160,8 @@ function setChannelParameters(channel, element) {
       case 'tcp':
         divId = 'tcp-channel-parameters';
         break;
-      case 'rnd':  
-      case 'zda':  
+      case 'rnd':
+      case 'zda':
         // No parameter, just verbose
         divId = 'no-prm-channel-parameters';
         break;
@@ -317,6 +317,12 @@ function getSerialChannelCode(node) {
     code += `    baudrate: ${baudRate}\n`;
     let verbose = node.querySelector('.verbose').checked;
     code += `    verbose: ${verbose}\n`;
+    let active = node.querySelector('.active').checked;
+    code += `    active: ${active}\n`;
+    let description = node.querySelector('.description').value;
+    if (description.trim().length > 0) {
+        code += `    description: ${description}\n`;
+    }
     // filters
     let deviceFilters = node.querySelector('.device-filter').value;
     if (deviceFilters.trim().length > 0) {
@@ -333,12 +339,20 @@ function getSerialChannelCode(node) {
     return code;
 }
 
-function getSerialFwdlCode(node) {
+function getSerialFwdCode(node) {
     let code = "";
     let portName = node.querySelector('.port-name').value;
     code += `    port: ${portName}\n`;
     let baudRate = node.querySelector('.baud-rate').value;
     code += `    baudrate: ${baudRate}\n`;
+    let verbose = node.querySelector('.verbose').checked;
+    code += `    verbose: ${verbose}\n`;
+    let active = node.querySelector('.active').checked;
+    code += `    active: ${active}\n`;
+    let description = node.querySelector('.description').value;
+    if (description.trim().length > 0) {
+        code += `    description: ${description}\n`;
+    }
     return code;
 }
 
@@ -348,8 +362,6 @@ function getTCPChannelCode(node) {
     code += `    server: ${serverName}\n`;
     let baudRate = node.querySelector('.port-num').value;
     code += `    port: ${baudRate}\n`;
-    let verbose = node.querySelector('.verbose').checked;
-    code += `    verbose: ${verbose}\n`;
     // filters
     let deviceFilters = node.querySelector('.device-filter').value;
     if (deviceFilters.trim().length > 0) {
@@ -359,6 +371,14 @@ function getTCPChannelCode(node) {
     if (sentenceFilters.trim().length > 0) {
         code += `    sentence.filters: ${sentenceFilters}\n`;
     }
+    let verbose = node.querySelector('.verbose').checked;
+    code += `    verbose: ${verbose}\n`;
+    let active = node.querySelector('.active').checked;
+    code += `    active: ${active}\n`;
+    let description = node.querySelector('.description').value;
+    if (description.trim().length > 0) {
+        code += `    description: ${description}\n`;
+    }
     return code;
 }
 
@@ -366,6 +386,14 @@ function getTCPFwdCode(node) {
     let code = "";
     let baudRate = node.querySelector('.port-num').value;
     code += `    port: ${baudRate}\n`;
+    let verbose = node.querySelector('.verbose').checked;
+    code += `    verbose: ${verbose}\n`;
+    let active = node.querySelector('.active').checked;
+    code += `    active: ${active}\n`;
+    let description = node.querySelector('.description').value;
+    if (description.trim().length > 0) {
+        code += `    description: ${description}\n`;
+    }
     return code;
 }
 
@@ -387,6 +415,14 @@ function getFileFwdCode(node) {
         let split = node.querySelector('.log-file-split').value;
         code += `    split: ${split}\n`;
     }
+    let verbose = node.querySelector('.verbose').checked;
+    code += `    verbose: ${verbose}\n`;
+    let active = node.querySelector('.active').checked;
+    code += `    active: ${active}\n`;
+    let description = node.querySelector('.description').value;
+    if (description.trim().length > 0) {
+        code += `    description: ${description}\n`;
+    }
     let flush = node.querySelector('.flush').checked;
     code += `    flush: ${flush}\n`;
     return code;
@@ -406,6 +442,14 @@ function getRESTFwdCode(node) {
     code += `    rest.protocol: ${restProtocol}\n`;
     let restHeaders = node.querySelector('.rest-headers').value;
     code += `    http.headers: ${restHeaders}\n`;
+    let verbose = node.querySelector('.verbose').checked;
+    code += `    verbose: ${verbose}\n`;
+    let active = node.querySelector('.active').checked;
+    code += `    active: ${active}\n`;
+    let description = node.querySelector('.description').value;
+    if (description.trim().length > 0) {
+        code += `    description: ${description}\n`;
+    }
     return code;
 }
 
@@ -413,6 +457,14 @@ function getWSFwdCode(node) {
     let code = "";
     let wsUri = node.querySelector('.ws-uri').value;
     code += `    wsuri: ${wsUri}\n`;
+    let verbose = node.querySelector('.verbose').checked;
+    code += `    verbose: ${verbose}\n`;
+    let active = node.querySelector('.active').checked;
+    code += `    active: ${active}\n`;
+    let description = node.querySelector('.description').value;
+    if (description.trim().length > 0) {
+        code += `    description: ${description}\n`;
+    }
     return code;
 }
 
@@ -429,6 +481,14 @@ function getRMIFwdCode(node) {
     code += `    port: ${serverPort}\n`;
     let serverName = node.querySelector('.rmi-name').value;
     code += `    name: ${serverName}\n`;
+    let verbose = node.querySelector('.verbose').checked;
+    code += `    verbose: ${verbose}\n`;
+    let active = node.querySelector('.active').checked;
+    code += `    active: ${active}\n`;
+    let description = node.querySelector('.description').value;
+    if (description.trim().length > 0) {
+        code += `    description: ${description}\n`;
+    }
     return code;
 }
 
@@ -438,6 +498,14 @@ function getDynFwdCode(node) {
     code += `  - class: ${className}\n`;
     let propFileName = node.querySelector('.propfile-name').value;
     code += `    properties: ${propFileName}\n`;
+    let verbose = node.querySelector('.verbose').checked;
+    code += `    verbose: ${verbose}\n`;
+    let active = node.querySelector('.active').checked;
+    code += `    active: ${active}\n`;
+    let description = node.querySelector('.description').value;
+    if (description.trim().length > 0) {
+        code += `    description: ${description}\n`;
+    }
     return code;
 }
 
@@ -459,8 +527,6 @@ function getFileChannelCode(node) {
     let loopOption = node.querySelector('.loop').checked;
     code += `    loop: ${loopOption}\n`;
 
-    let verbose = node.querySelector('.verbose').checked;
-    code += `    verbose: ${verbose}\n`;
     // filters
     let deviceFilters = node.querySelector('.device-filter').value;
     if (deviceFilters.trim().length > 0) {
@@ -470,6 +536,14 @@ function getFileChannelCode(node) {
     if (sentenceFilters.trim().length > 0) {
         code += `    sentence.filters: ${sentenceFilters}\n`;
     }
+    let verbose = node.querySelector('.verbose').checked;
+    code += `    verbose: ${verbose}\n`;
+    let active = node.querySelector('.active').checked;
+    code += `    active: ${active}\n`;
+    let description = node.querySelector('.description').value;
+    if (description.trim().length > 0) {
+        code += `    description: ${description}\n`;
+    }
     return code;
 }
 
@@ -477,6 +551,12 @@ function getNoPrmChannelCode(node) {
     let code = "";
     let verbose = node.querySelector('.verbose').checked;
     code += `    verbose: ${verbose}\n`;
+    let active = node.querySelector('.active').checked;
+    code += `    active: ${active}\n`;
+    let description = node.querySelector('.description').value;
+    if (description.trim().length > 0) {
+        code += `    description: ${description}\n`;
+    }
 
     return code;
 }
@@ -489,6 +569,12 @@ function getCodeDevicePrefix(node) {
 
     let verbose = node.querySelector('.verbose').checked;
     code += `    verbose: ${verbose}\n`;
+    let active = node.querySelector('.active').checked;
+    code += `    active: ${active}\n`;
+    let description = node.querySelector('.description').value;
+    if (description.trim().length > 0) {
+        code += `    description: ${description}\n`;
+    }
 
     return code;
 }
@@ -497,8 +583,6 @@ function getWSChannelCode(node) {
     let code = "";
     let wsUrl = node.querySelector('.ws-url').value;
     code += `    wsuri: ${wsUrl}\n`;
-    let verbose = node.querySelector('.verbose').checked;
-    code += `    verbose: ${verbose}\n`;
     // filters
     let deviceFilters = node.querySelector('.device-filter').value;
     if (deviceFilters.trim().length > 0) {
@@ -508,6 +592,14 @@ function getWSChannelCode(node) {
     if (sentenceFilters.trim().length > 0) {
         code += `    sentence.filters: ${sentenceFilters}\n`;
     }
+    let verbose = node.querySelector('.verbose').checked;
+    code += `    verbose: ${verbose}\n`;
+    let active = node.querySelector('.active').checked;
+    code += `    active: ${active}\n`;
+    let description = node.querySelector('.description').value;
+    if (description.trim().length > 0) {
+        code += `    description: ${description}\n`;
+    }
     return code;
 }
 
@@ -515,8 +607,6 @@ function getLSM303ChannelCode(node) {
     let code = "";
     let devicePrefix = node.querySelector('.device-prefix').value;
     code += `    device.prefix: ${devicePrefix}\n`;
-    let verbose = node.querySelector('.verbose').checked;
-    code += `    verbose: ${verbose}\n`;
     let headingOffset = node.querySelector('.heading-offset').value;
     code += `    heading.offset: ${headingOffset}\n`;
     let dampingSize = node.querySelector('.damping-size').value;
@@ -527,6 +617,14 @@ function getLSM303ChannelCode(node) {
     code += `    feature: ${feature}\n`;
     let calProps = node.querySelector('.calibration-properties').value;
     code += `    lsm303.cal.prop.file: ${calProps}\n`;
+    let verbose = node.querySelector('.verbose').checked;
+    code += `    verbose: ${verbose}\n`;
+    let active = node.querySelector('.active').checked;
+    code += `    active: ${active}\n`;
+    let description = node.querySelector('.description').value;
+    if (description.trim().length > 0) {
+        code += `    description: ${description}\n`;
+    }
 
     return code;
 }
@@ -535,8 +633,6 @@ function getHCM5883LChannelCode(node) {
     let code = "";
     let devicePrefix = node.querySelector('.device-prefix').value;
     code += `    device.prefix: ${devicePrefix}\n`;
-    let verbose = node.querySelector('.verbose').checked;
-    code += `    verbose: ${verbose}\n`;
     let headingOffset = node.querySelector('.heading-offset').value;
     code += `    heading.offset: ${headingOffset}\n`;
     let dampingSize = node.querySelector('.damping-size').value;
@@ -545,6 +641,14 @@ function getHCM5883LChannelCode(node) {
     code += `    read.frequency: ${readFrequency}\n`;
     let calProps = node.querySelector('.calibration-properties').value;
     code += `    hmc5883l.cal.prop.file: ${calProps}\n`;
+    let verbose = node.querySelector('.verbose').checked;
+    code += `    verbose: ${verbose}\n`;
+    let active = node.querySelector('.active').checked;
+    code += `    active: ${active}\n`;
+    let description = node.querySelector('.description').value;
+    if (description.trim().length > 0) {
+        code += `    description: ${description}\n`;
+    }
 
     return code;
 }
@@ -555,7 +659,14 @@ function getTWCurrentComputerCode(node) {
     code += `    prefix: ${devicePrefix}\n`;
     let bufferLengths = node.querySelector('.time-buffer-length').value;
     code += `    time.buffer.length: ${bufferLengths}\n`;
-    // Other props? like verbose
+    let verbose = node.querySelector('.verbose').checked;
+    code += `    verbose: ${verbose}\n`;
+    let active = node.querySelector('.active').checked;
+    code += `    active: ${active}\n`;
+    let description = node.querySelector('.description').value;
+    if (description.trim().length > 0) {
+        code += `    description: ${description}\n`;
+    }
 
     return code;
 }
@@ -651,7 +762,7 @@ function generateTheCode() {
                     code += getConsoleFwdCode(fwd);
                     break;
                 case 'serial':
-                    code += getSerialFwdlCode(fwd);
+                    code += getSerialFwdCode(fwd);
                     break;
                 case 'tcp':
                     code += getTCPFwdCode(fwd);
@@ -676,7 +787,7 @@ function generateTheCode() {
                     code += getDynFwdCode(fwd);
                     break;
                 default:
-                    code += '    # coming\n'; 
+                    code += '    # coming\n';
                     break;
             }
         }
@@ -714,5 +825,5 @@ function showGeneratedDialog() {
 }
 function closeGeneratedDialog() {
     let codeDialog = document.getElementById("generated-code-dialog");
-    codeDialog.close();    
+    codeDialog.close();
 }
