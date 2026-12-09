@@ -139,6 +139,19 @@ function expandCollapseHTTP(cb) {
     }
 }
 
+function generateCodeDevicePrefix(node) {
+  let code = "";
+
+  let devicePrefix = node.querySelector('.device-prefix').value;
+  code += `    device.prefix: ${devicePrefix}\n`;
+
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+
+  return code;
+}
+
+// Consumers
 function generateNoPrmConsumerCode(node) {
   let code = "";
   let verbose = false;
@@ -161,8 +174,10 @@ function generateSerialConsumerCode(node) {
   code += `    port: ${portName}\n`;
   let baudRate = node.querySelector('.baud-rate').value;
   code += `    baudrate: ${baudRate}\n`;
-  let verbose = node.querySelector('.verbose').checked;
-  code += `    verbose: ${verbose}\n`;
+  let resetInterval = node.querySelector('.reset-interval').value;
+  if (resetInterval.trim().length > 0) {
+      code += `    reset.interval: ${resetInterval}\n`;
+  }
   // filters
   let deviceFilters = node.querySelector('.device-filter').value;
   if (deviceFilters.trim().length > 0) {
@@ -172,9 +187,13 @@ function generateSerialConsumerCode(node) {
   if (sentenceFilters.trim().length > 0) {
       code += `    sentence.filters: ${sentenceFilters}\n`;
   }
-  let resetInterval = node.querySelector('.reset-interval').value;
-  if (resetInterval.trim().length > 0) {
-      code += `    reset.interval: ${resetInterval}\n`;
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
   }
   return code;
 }
@@ -186,11 +205,11 @@ function generateTCPConsumerCode(node) {
   let portNum = node.querySelector('.port-num').value;
   code += `    port: ${portNum}\n`;
   let initialRequest = node.querySelector('.initial-request').value;
-  code += `    initial.request: ${initialRequest}\n`;
+  if (initialRequest.trim().length > 0) {
+      code += `    initial.request: ${initialRequest}\n`;
+  }
   let keepTrying = node.querySelector('.keep-trying').checked;
   code += `    keep.trying: ${keepTrying}\n`;
-  let verbose = node.querySelector('.verbose').checked;
-  code += `    verbose: ${verbose}\n`;
   // filters
   let deviceFilters = node.querySelector('.device-filter').value;
   if (deviceFilters.trim().length > 0) {
@@ -199,6 +218,14 @@ function generateTCPConsumerCode(node) {
   let sentenceFilters = node.querySelector('.sentence-filter').value;
   if (sentenceFilters.trim().length > 0) {
       code += `    sentence.filters: ${sentenceFilters}\n`;
+  }
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
   }
   return code;
 }
@@ -215,8 +242,6 @@ function generateDynamicConsumerCode(node) {
   if (dynPropName.trim().length > 0) {
     code += `    properties: ${dynPropName}\n`;
   }
-  let verbose = node.querySelector('.verbose').checked;
-  code += `    verbose: ${verbose}\n`;
   // filters
   let deviceFilters = node.querySelector('.device-filter').value;
   if (deviceFilters.trim().length > 0) {
@@ -225,6 +250,14 @@ function generateDynamicConsumerCode(node) {
   let sentenceFilters = node.querySelector('.sentence-filter').value;
   if (sentenceFilters.trim().length > 0) {
       code += `    sentence.filters: ${sentenceFilters}\n`;
+  }
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
   }
   return code;
 }
@@ -249,8 +282,6 @@ function generateRESTConsumerCode(node) {
   let freq = node.querySelector('.rest-frequency').value;
   code += `    between-loops: ${freq}\n`;
 
-  let verbose = node.querySelector('.verbose').checked;
-  code += `    verbose: ${verbose}\n`;
   // filters
   let deviceFilters = node.querySelector('.device-filter').value;
   if (deviceFilters.trim().length > 0) {
@@ -259,6 +290,14 @@ function generateRESTConsumerCode(node) {
   let sentenceFilters = node.querySelector('.sentence-filter').value;
   if (sentenceFilters.trim().length > 0) {
       code += `    sentence.filters: ${sentenceFilters}\n`;
+  }
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
   }
   return code;
 }
@@ -281,8 +320,6 @@ function generateFileConsumerCode(node) {
   let loopOption = node.querySelector('.loop').checked;
   code += `    loop: ${loopOption}\n`;
 
-  let verbose = node.querySelector('.verbose').checked;
-  code += `    verbose: ${verbose}\n`;
   // filters
   let deviceFilters = node.querySelector('.device-filter').value;
   if (deviceFilters.trim().length > 0) {
@@ -292,18 +329,14 @@ function generateFileConsumerCode(node) {
   if (sentenceFilters.trim().length > 0) {
       code += `    sentence.filters: ${sentenceFilters}\n`;
   }
-  return code;
-}
-
-function generateCodeDevicePrefix(node) {
-  let code = "";
-
-  let devicePrefix = node.querySelector('.device-prefix').value;
-  code += `    device.prefix: ${devicePrefix}\n`;
-
   let verbose = node.querySelector('.verbose').checked;
   code += `    verbose: ${verbose}\n`;
-
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
+  }
   return code;
 }
 
@@ -311,8 +344,6 @@ function generateWSConsumerCode(node) {
   let code = "";
   let wsUrl = node.querySelector('.ws-url').value;
   code += `    wsuri: ${wsUrl}\n`;
-  let verbose = node.querySelector('.verbose').checked;
-  code += `    verbose: ${verbose}\n`;
   // filters
   let deviceFilters = node.querySelector('.device-filter').value;
   if (deviceFilters.trim().length > 0) {
@@ -321,6 +352,14 @@ function generateWSConsumerCode(node) {
   let sentenceFilters = node.querySelector('.sentence-filter').value;
   if (sentenceFilters.trim().length > 0) {
       code += `    sentence.filters: ${sentenceFilters}\n`;
+  }
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
   }
   return code;
 }
@@ -363,12 +402,21 @@ function generateHCM5883LConsumerCode(node) {
   return code;
 }
 
+// Forwarders
 function generateSerialFwdCode(node) {
   let code = "";
   let portName = node.querySelector('.port-name').value;
   code += `    port: ${portName}\n`;
   let baudRate = node.querySelector('.baud-rate').value;
   code += `    baudrate: ${baudRate}\n`;
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
+  }
   return code;
 }
 
@@ -378,13 +426,30 @@ function generateDynamicFwdCode(node) {
   code += `  - class: ${className}\n`;
   let propFile = node.querySelector('.dyn-props-name').value;
   code += `    properties: ${propFile}\n`;
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
+  }
   return code;
 }
 
 function generateTCPFwdCode(node) {
   let code = "";
-  let baudRate = node.querySelector('.port-num').value;
-  code += `    port: ${baudRate}\n`;
+  let portNum = node.querySelector('.port-num').value;
+  code += `    port: ${portNum}\n`;
+
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
+  }
   return code;
 }
 
@@ -418,6 +483,14 @@ function generateFileFwdCode(node) {
   }
   let flush = node.querySelector('.flush').checked;
   code += `    flush: ${flush}\n`;
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
+  }
   return code;
 }
 
@@ -435,6 +508,15 @@ function generateRESTFwdCode(node) {
   code += `    rest.protocol: ${restProtocol}\n`;
   let restHeaders = node.querySelector('.rest-headers').value;
   code += `    http.headers: ${restHeaders}\n`;
+
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
+  }
   return code;
 }
 
@@ -456,6 +538,14 @@ function generateNMEAPublisherCode(node) {
   if (qs.trim().length > 0) {
     code += `    rest.query.string: ${qs}\n`;
   }
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
+  }
   return code;
 }
 
@@ -463,6 +553,14 @@ function generateWSFwdCode(node) {
   let code = "";
   let wsUri = node.querySelector('.ws-uri').value;
   code += `    wsuri: ${wsUri}\n`;
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
+  }
   return code;
 }
 
@@ -470,6 +568,14 @@ function generateGPSDFwdCode(node) {
   let code = "";
   let serverPort = node.querySelector('.port-num').value;
   code += `    port: ${serverPort}\n`;
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
+  }
   return code;
 }
 
@@ -479,21 +585,66 @@ function generateRMIFwdCode(node) {
   code += `    port: ${serverPort}\n`;
   let serverName = node.querySelector('.rmi-name').value;
   code += `    name: ${serverName}\n`;
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
+  }
   return code;
 }
 
+// Computers
 function generateTWCurrentComputerCode(node) {
   let code = "";
   let devicePrefix = node.querySelector('.device-prefix').value;
   code += `    prefix: ${devicePrefix}\n`;
   let bufferLengths = node.querySelector('.time-buffer-length').value;
   code += `    time.buffer.length: ${bufferLengths}\n`;
-  // Other props? like verbose
+
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
+  }
 
   return code;
 }
 
+function generateBordersComputerCode(node) {
+  let code = "";
+  let props = node.querySelector('.properties-file').value;
+  code += `    properties: ${props}\n`;
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
+  }
+  return code;
+}
 
+function generateGenericComputerCode(node) {
+  let code = "";
+  let verbose = node.querySelector('.verbose').checked;
+  code += `    verbose: ${verbose}\n`;
+  let active = node.querySelector('.active').checked;
+  code += `    active: ${active}\n`;
+  let description = node.querySelector('.description').value;
+  if (description.trim().length > 0) {
+      code += `    description: ${description}\n`;
+  }
+  return code;
+}
+
+// Utilities & Co
 function dumpIt(withDialog) { // YAML Generation
 
   let code = '';
@@ -520,11 +671,9 @@ function dumpIt(withDialog) { // YAML Generation
   code += `  damping: ${ document.getElementById('damping').value }\n`;
   let markersFileName = document.getElementById('markers').value;
   if (markersFileName.trim().length > 0) {
-      code += `  markers: ${ document.getElementById('markers').value }\n`;
+      code += `  markers.list:\n  - markers: ${ document.getElementById('markers').value }\n`;
+      code += `  # - markers: (more here if needed)\n`;
   }
-  code += `#  markers-list: \n`;
-  code += `#    - markers: markers.01.yaml\n`;
-  code += `#  next-waypoint: TEIGNOUSE\n`;
 
   // Consumers
   let dropId = "drop-div-consumers";
@@ -539,40 +688,40 @@ function dumpIt(withDialog) { // YAML Generation
     if (prms.classList.contains("serial-channel")) {
       code += "  - type: serial\n";
       code += generateSerialConsumerCode(prms);
-    } else if (prms.classList.contains("tcp-channel")) { 
+    } else if (prms.classList.contains("tcp-channel")) {
       code += "  - type: tcp\n";
       code += generateTCPConsumerCode(prms);
-    } else if (prms.classList.contains("rest-channel")) { 
+    } else if (prms.classList.contains("rest-channel")) {
       code += "  - type: rest\n";
       code += generateRESTConsumerCode(prms);
     } else if (prms.classList.contains("dynamic-consumer")) {
       // code += "  - class: . . .\n";
       code += generateDynamicConsumerCode(prms);
-    } else if (prms.classList.contains("file-channel")) { 
+    } else if (prms.classList.contains("file-channel")) {
       code += "  - type: file\n";
       code += generateFileConsumerCode(prms);
-    } else if (prms.classList.contains("ws-channel")) { 
+    } else if (prms.classList.contains("ws-channel")) {
       code += "  - type: ws\n";
       code += generateWSConsumerCode(prms);
-    } else if (prms.classList.contains("htu21df-channel")) { 
+    } else if (prms.classList.contains("htu21df-channel")) {
       code += "  - type: htu21df\n";
       code += generateCodeDevicePrefix(prms);
-    } else if (prms.classList.contains("bme280-channel")) { 
+    } else if (prms.classList.contains("bme280-channel")) {
       code += "  - type: bme280\n";
       code += generateCodeDevicePrefix(prms);
-    } else if (prms.classList.contains("bmp180-channel")) { 
+    } else if (prms.classList.contains("bmp180-channel")) {
       code += "  - type: bmp180\n";
       code += generateCodeDevicePrefix(prms);
-    } else if (prms.classList.contains("hcm5883l-channel")) { 
+    } else if (prms.classList.contains("hcm5883l-channel")) {
       code += "  - type: hcm5883l\n";
       code += generateHCM5883LConsumerCode(prms);
-    } else if (prms.classList.contains("lsm303-channel")) { 
+    } else if (prms.classList.contains("lsm303-channel")) {
       code += "  - type: lsm303\n";
       code += generateLSM303ConsumerCode(prms);
-    } else if (prms.classList.contains("zda-channel")) { 
+    } else if (prms.classList.contains("zda-channel")) {
       code += "  - type: zda\n";
       code += generateNoPrmConsumerCode(prms);
-    } else if (prms.classList.contains("rnd-channel")) { 
+    } else if (prms.classList.contains("rnd-channel")) {
       code += "  - type: rnd\n";
       code += generateNoPrmConsumerCode(prms);
     } else {
@@ -638,9 +787,12 @@ function dumpIt(withDialog) { // YAML Generation
        code += generateTWCurrentComputerCode(prms);
      } else if (prms.classList.contains("ais-computer")) {
       code += "  - class: nmea.computers.AISManager\n";
-      code += "    verbose: false\n";
       code += "    # You might want to add properties here\n";
-     } else {
+      code += generateGenericComputerCode(prms);
+    } else if (prms.classList.contains("borders-computer")) {
+      code += "  - class: nmea.computers.BorderManager\n";
+      code += generateBordersComputerCode(prms);
+    } else {
        console.log('???');
      }
   }

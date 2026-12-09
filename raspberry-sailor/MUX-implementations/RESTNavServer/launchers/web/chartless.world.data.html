@@ -1201,7 +1201,7 @@ let updateMap = (elmt, context) => {
 	// context.closePath();
 };
 
-let lpad = (str, len, pad) => {
+let lpad = (str, len, pad) => { // TODO Switch to String.padStart()
 	let s = str;
 	while (s.length < len) {
 		s = (pad === undefined ? ' ' : pad) + s;
@@ -1378,8 +1378,9 @@ let showHide = (cb, id) => {
 	}
 };
 
+// TODO Can a ChartlessMap "host" LeafletJS ?
 window.onload = () => {
-	initAjax(false, ping=250); // ping ununsed
+	initAjax(false, ping=250); // ping ununsed...
 	// console.log("Commented initAjax!");
 
 	map = document.getElementById('chartless-map-01');

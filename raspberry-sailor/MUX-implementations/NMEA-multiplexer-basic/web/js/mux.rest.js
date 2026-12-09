@@ -506,7 +506,7 @@ let channelList = () => {
                     html += ("<tr>" +
                     "<td valign='top'><b>file</b></td>" +
                     "<td valign='top'>Name: " + json[i].file + "<br>Archive: " + json[i].zip  +"<br>Path in archive: " + json[i].pathInArchive  +
-                        "<br>Between reads: " + json[i].pause + " ms" +
+                        "<br>Between reads: <input type='number' min='0' step='1' id='replay-speed' value='" + json[i].pause + "'> ms <button onclick='manageFileChannelSpeed(\"replay-speed\", " + JSON.stringify(json[i]) + ");'>Update Value</button>" + // Update replay speed, create a manageChannelBetweenReads
                         "<br>Loop: " + json[i].loop +
                     "</td>" +
                     "<td valign='top'>" + buildList(json[i].deviceFilters) + "</td>" +
@@ -2016,6 +2016,13 @@ let manageChannelVerbose = (cb, channel) => {
     console.log('Clicked checkbox on', channel, ' checked:', cb.checked);
     // PUT on the channel.
     channel.verbose = cb.checked;
+    changeChannel(channel);
+};
+
+let manageFileChannelSpeed = (valueId, channel) => { // pause' is the property to manage.
+    console.log('Updating SpeedValue on', channel, ' value:', document.getElementById(valueId).value);
+    // PUT on the channel.
+    channel.pause = parseInt(document.getElementById(valueId).value);
     changeChannel(channel);
 };
 
