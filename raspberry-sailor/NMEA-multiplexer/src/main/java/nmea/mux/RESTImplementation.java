@@ -551,14 +551,14 @@ public class RESTImplementation {
 				shellCommand = new String[] { "cmd.exe", "/c", String.format("where /r %s *.yaml", userDir) };
 				// System.out.printf("Will execute [%s] on Windows...\n", Arrays.stream(shellCommand).collect(Collectors.joining(" ")));
 			} else {
-				shellCommand = new String[] { "/bin/bash", "-c", String.format("find %s -name '*.yaml'", userDir) };
+				shellCommand = new String[] { "/bin/bash", "-c", String.format("find %s -name '*.yaml' | sort", userDir) };
 			}
 
 			Process process = Runtime.getRuntime().exec(shellCommand);
 
 			int exitCode = 0;
 			if (!onWindows) {
-				exitCode = process.waitFor(); // When OK (ie 0), does NOT return on Windows... Hemce this block.
+				exitCode = process.waitFor(); // When OK (ie 0), does NOT return on Windows... Hence this block.
 			} else {
 				System.out.println("Executing Windows OS Command... No exit code returned.");
 			}
