@@ -16,6 +16,7 @@ context:
   markers.list:
     - markers: mux-configs/markers/markers.stphil.kerpenhir.yaml
     - markers: mux-configs/markers/markers.etel.gx.stphil.yaml
+    - markers: mux-configs/markers/morbihan.yaml
     - markers: mux-configs/markers/markers.lorient.blavet.yaml
     - markers: mux-configs/markers/markers.mer.de.gavres.yaml
     - markers: mux-configs/markers/markers.north.ria.yaml

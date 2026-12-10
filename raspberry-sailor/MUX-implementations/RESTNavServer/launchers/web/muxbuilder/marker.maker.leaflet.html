@@ -184,7 +184,7 @@ input:checked + .slider:before {
 <!--div id="mapid" style="width: 600px; height: 400px;"></div-->
 <div style="margin: 5px;">
   A simple web UI to build the marker.yaml files. Click on the map to define a marker.<br/>
-  <span style="color: coral;">Try 'sat=Y' QS Parameter.</span><br/>
+  <!--span style="color: coral;">Try 'sat=Y' QS Parameter.</span><br/-->
   <small style="color: blue;">
     Click on the map, then give your mark a label and a type, and finally click the "Add Marker" button.<br/>
     Markers can be removed, from the chart, using the associated popup, where there is a "Remove" button.
@@ -195,14 +195,14 @@ input:checked + .slider:before {
 </div>
 <div>
   <div style="display: grid; grid-template-columns: auto auto; margin: 10px 0 5px 0;">
-    <!--div class="switch-container" style="text-align: left;" title="Chart layers">
+    <div class="switch-container" style="text-align: left;" title="Sat Pix Chart layers">
         <label class="switch switch-element">
             <input id="slide-slider-1" type="checkbox" onchange="showSurface(this, 1);">
             <span class="slider round"></span>
         </label>
         <span class="switch-element" id="carto-label-1">Sat Pix</span>
-    </div-->
-    <div class="switch-container" style="text-align: left;" title="Chart layers">
+    </div>
+    <div class="switch-container" style="text-align: left;" title="Open Sea Maps Chart layers">
         <label class="switch switch-element">
             <input id="slide-slider-3" type="checkbox" onchange="showSurface(this, 2);">
             <span class="slider round"></span>
@@ -348,25 +348,19 @@ input:checked + .slider:before {
 
     let map = L.map('mapid').setView([currentLatitude, currentLongitude], zoom);
 
-    let addSatPix = 'Y' === getQSPrm('sat');
-
-    if (!addSatPix) {
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        }).addTo(map);
-    } else {
-      let mbAttr = 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community';
-      let mbUrl = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
-
-      const satLayer = L.tileLayer(mbUrl, {id: 'mapbox.streets', attribution: mbAttr, opacity: 1.0});
-      satLayer.addTo(map);
-      const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    const openStreetTiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 25,
           attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-          opacity: 0.5
-      }).addTo(map);
-    }
+          opacity: 0.75
+    }).addTo(map);
 
+    const satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      id: 'mapbox.streets',
+      attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+      opacity: 1.0
+    });
+
+    // let addSatPix = 'Y' === getQSPrm('sat');
 
     // Open Sea Map
     const tileOpenSeaMap = L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', {
@@ -484,9 +478,9 @@ input:checked + .slider:before {
         switch (option) {
             case 1:
                 if (checkbox.checked) {
-                    satTiles.addTo(map);
+                    satLayer.addTo(map);
                 } else {
-                    map.removeLayer(satTiles);
+                    map.removeLayer(satLayer);
                 }
                 break;
             case 2:

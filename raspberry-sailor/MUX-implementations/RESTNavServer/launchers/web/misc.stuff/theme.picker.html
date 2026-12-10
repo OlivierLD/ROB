@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-
 <!--
   HTML Entities, see https://www.toptal.com/designers/htmlarrows/symbols/
+  Standalone, no external CSS or what not.
+
+  &#8226;  Big Dot (moon-like ?)
+  &#9788;  Sun
+  &#9790;  Crescent Moon
  +-->
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
 	<title>Pick a Theme</title>
-
 	<style>
 
 		:root {
@@ -262,7 +265,6 @@
 		}
 
 	</style>
-
 </head>
 <body class="light">
 
@@ -277,39 +279,46 @@
 <div>
 	<label class="rocker rocker-small">
 		<input id="rocker-1" type="checkbox" onchange="onThemeChange(this);" checked>
-		<span class="switch-left">&#9788</span>
-		<span class="switch-right">&#9790</span>
+		<span class="switch-left">&#9788</span>  <!-- Sun -->
+		<span class="switch-right">&#9790</span> <!-- Moon -->
 	</label>
 </div>
 
 <!-- Switch -->
 <div class="switch-container">
-	<span class="switch-element" style="font-size: 24px; font-weight: bold;">&#9788</span>
+	<span class="switch-element" style="font-size: 24px; font-weight: bold;">&#9788</span> <!-- Sun -->
 	<label class="switch switch-element">
 		<input id="slider-1" type="checkbox" onchange="onThemeChange(this);">
 		<span class="slider"></span>
 	</label>
-	<span class="switch-element" style="font-size: 24px; font-weight: bold; padding-bottom: 6px;">&#9790</span>
+	<span class="switch-element" style="font-size: 24px; font-weight: bold; padding-bottom: 6px;">&#9790</span> <!-- Moon -->
 </div>
 
 <br/>
 
 <div class="switch-container">
-	<span class="switch-element" style="font-size: 24px; font-weight: bold;">&#9788</span>
+	<span class="switch-element" style="font-size: 24px; font-weight: bold;">&#9788</span> <!-- Sun -->
 	<label class="switch switch-element">
 		<input id="slider-2" type="checkbox" onchange="onThemeChange(this);">
 		<span class="slider round"></span>
 	</label>
-	<span class="switch-element" style="font-size: 24px; font-weight: bold; padding-bottom: 6px;">&#9790</span>
+	<span class="switch-element" style="font-size: 24px; font-weight: bold; padding-bottom: 6px;">&#9790</span> <!-- Moon -->
 </div>
+<hr/>
+<i style="margin-left: 10px;">So kewl!</i>
 
 </body>
+
 <script type="text/javascript">
 	function changeScale(value) {
 		console.log('Scale value is now', value);
 		document.documentElement.style.setProperty('--slider-scale', value);
 	}
 
+	/*
+	 * Style based on flip.id. Sets the body's class (defined locally).
+	 * See classes dark, and light.
+	 */
 	function onThemeChange(flip) {
 		console.log(flip.checked);
 
@@ -342,4 +351,5 @@
 		}
 	}
 </script>
+
 </html>
