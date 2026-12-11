@@ -287,6 +287,7 @@ if [[ ${REPLY} =~ ^(yes|y|Y)$ ]]; then
     if [[ "${OPTION}" == "BASIC" ]]; then
       echo -e "Once the server is started, from a browser reach"
       echo -e "    http://localhost:9999/zip/index.html ..."
+      echo -e "    http://localhost:9999/zip/index.prod.html ..."
       echo -en "Hit return..."; read DUMMY
       #
       ./mux.sh nmea.mux.basics.yaml
