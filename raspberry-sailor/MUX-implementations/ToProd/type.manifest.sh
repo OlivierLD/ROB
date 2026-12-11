@@ -37,7 +37,7 @@ fi
 #
 if file_exists ${JAR_FILE_NAME} ; then
   echo -e "Found ${JAR_FILE_NAME}. Moving on."
-  dump_manifest ${JAR_FILE_NAME}
+  dump_manifest ${JAR_FILE_NAME}  # Full path for the jar.
 else
   echo -e "File ${JAR_FILE_NAME} was NOT found. Not Ok."
 fi
