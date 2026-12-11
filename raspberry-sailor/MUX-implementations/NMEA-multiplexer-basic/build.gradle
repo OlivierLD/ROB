@@ -1,3 +1,5 @@
+import java.text.SimpleDateFormat
+
 plugins {
     id 'java'
     id 'idea'
@@ -26,6 +28,20 @@ dependencies {
 configurations.all { // reduce the size of the final jar.
     exclude group: 'org.jetbrains.kotlin'
     exclude group: 'org.scala-lang'
+}
+
+jar {
+    manifest {
+        attributes(
+                "Manifest-Version": "1.0",
+                "Compile-Date"    : new SimpleDateFormat("E MM/dd/yyyy HH:mm:ss.SS z", Locale.ENGLISH).format(new Date()),
+                "Main-Class"      : "nmea.mux.GenericNMEAMultiplexer",
+                'Built-By'        : System.properties['user.name'],
+                'Created-By'      : "Gradle ${gradle.gradleVersion}",
+                'Build-Jdk'       : "${System.properties['java.version']} (${System.properties['java.vendor']} ${System.properties['java.vm.version']})",
+                'Build-OS'        : "${System.properties['os.name']} ${System.properties['os.arch']} ${System.properties['os.version']}",
+        )
+    }
 }
 
 shadowJar {

@@ -12,7 +12,7 @@ file_exists() {
 #
 oops() {
     echo -e "(in type.manifest.sh)"
-    # echo "$*"
+    # echo "$*"  #... Not mandatory. A message's already here.
     # echo
     exit 1
 }

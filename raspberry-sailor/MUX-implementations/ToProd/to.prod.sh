@@ -96,7 +96,7 @@ if [[ -f ${JAR_NAME} ]]; then
   echo -e "There is an existing jar-file:"
   ls -lisah ${JAR_NAME}
   echo -e "With the following MANIFEST:"
-  ./type.manifest.sh ${JAR_NAME}
+  ./type.manifest.sh ${JAR_NAME}   # Full jar path.
   # echo -e "----------------------------"
   echo -en "Do we re-build the Java part y|[n] ? > "
   read REPLY
