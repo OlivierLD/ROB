@@ -25,8 +25,10 @@ echo -e "| repo on the destination machine. We will deploy only what is needed t
 echo -e "| possibly with several configurations - and its web clients.                                        |"
 echo -e "+----------------------------------------------------------------------------------------------------+"
 echo -e "| Now you may start a fresh build...                                                                 |"
-echo -e "| Make sure the java version is compatible with your target. Current version:                        |"
+echo -e "| Make sure the java version is compatible with your target.                                         |"
 echo -e "+----------------------------------------------------------------------------------------------------+"
+echo -e "- Current Java version:"
+echo -e "+----------------------"
 java -version > jvers.txt 2>&1
 while read line; do
   echo -e "| ${line}"
@@ -167,6 +169,7 @@ if [[ "${GO_FOR_IT}" == "false" ]]; then echo -en "Hit return..."; read DUMMY; f
 if [[ "${OPTION}" == "BASIC" ]]; then
   pushd ${SMALL_DIR}
     pushd web
+      echo -e "-- Copying resources from ${PWD}..."
       cp -rf * ${TO_PROD_DIR}/${distdir}/web
       echo -e "Star Wars index... to be fixed"
       cp index.star.wars.html index.html  # Default index becomes star wars. Could depend on the option (big or not)
@@ -175,7 +178,7 @@ if [[ "${OPTION}" == "BASIC" ]]; then
 else
   pushd ${BIG_DIR}/launchers
     pushd web
-      echo -e "Copying web content from ${PWD}"
+      echo -e "-- Copying web content from ${PWD}"
       if [[ "${GO_FOR_IT}" == "false" ]]; then echo -en "Hit return..."; read DUMMY; fi
       cp -rf * ${TO_PROD_DIR}/${distdir}/web
       cp ${SMALL_DIR}/web/index.star.wars.html ${TO_PROD_DIR}/${distdir}/web/index.html
