@@ -257,7 +257,7 @@ fi
 if [[ "${PACKAGE_PYTHON}" == "Y" ]]; then
   # Packaging Python scripts
   PYTHON_SRC_DIR=RaspberryPythonServers
-  # TODO Make sure the Python resources were copied from NMEA-Parser
+  # TODO Make sure the Python resources were copied from NMEA-Parser...
   mkdir ${TO_PROD_DIR}/${distdir}/python
   echo -e "Copying Python stuff from ../../${PYTHON_SRC_DIR}/python into ${TO_PROD_DIR}/${distdir}/python"
   cp -R ${TO_PROD_DIR}/../../${PYTHON_SRC_DIR}/python/ ${TO_PROD_DIR}/${distdir}/python
@@ -360,17 +360,6 @@ echo -e "| Once the server is started, try http://<host>:<port>/zip/index.html f
 echo -e "+--------------------------------------------------------------------------------------------------+"
 echo -e "PS: Current folder is ${PWD} "
 echo -e ""
-if [[ 1 == 2 ]]; then
-  echo -e "For tests, you can run (form the distrib folder, if not dropped):"
-  echo -e "    ./mux.sh nmea.mux.basics.yaml (standard option) - Ctrl+C to stop it"
-  echo -e "       or "
-  echo -e "    ./runNavServer.sh --mux:nmea.mux.basics.yaml (--big option) - Ctrl+C to stop it"
-  echo -e "    Then, for a first basic test, from a browser (on the machine you generated the distrib, or the target one), reach"
-  echo -e "    http://localhost:9999/web/index.html, or http://localhost:9999/zip/index.html ..."
-  echo -e "    Also http://localhost:9999/web/index.star.wars.html, or http://localhost:9999/zip/index.html ..."
-  echo -e "         http://localhost:9999/web/index.prod.html, curl -X GET http://localhost:9999/oplist..."
-fi
 #
-# Also see ROB/raspberry-sailor/MUX-implementations/NMEA-multiplexer-basic/DRY_RUN.md
 # Yo!
 #

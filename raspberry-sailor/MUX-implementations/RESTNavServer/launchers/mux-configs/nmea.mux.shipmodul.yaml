@@ -21,13 +21,13 @@ channels:
   #   active: true
   #   description: "Reads a ShipModul. Notice the BaudRate... Wow!"
   #
-  # Requires a "stty -F /dev/ttyUSB0 raw 460800 cs8 clocal"
+  # Requires a "stty -F /dev/ttyUSB0 raw 460800 cs8 clocal" !!!
   - type: file
     filename: /dev/ttyUSB0
     # sentence.filters: ~GGA,~GSV,~GSA
     active: true
     verbose: false
-    description: "Reads a ShipModul. Requires a 'stty -F /dev/ttyUSB0 raw 460800 cs8 clocal'"
+    description: "Reads a ShipModul. => Requires a 'stty -F /dev/ttyUSB0 raw 460800 cs8 clocal'"
 forwarders:
   - type: "tcp"
     port: 7002

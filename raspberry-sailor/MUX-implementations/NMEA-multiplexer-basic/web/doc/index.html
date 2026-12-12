@@ -1,51 +1,270 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- Multilang, and printable -->
+<!--
+ | MUX Doc home page.
+ | Multilang, and printable
+ +-->
 <head>
 	<meta charset="UTF-8">
 	<title>MUX Doc 101</title>
     <link rel="stylesheet" href="../css/stylesheet.css" type="text/css"/>
     <link rel="icon" type="image/png" href="./book.png">
 
+    <!--link rel="stylesheet" media="print" href="print.css" /-->
     <style type="text/css">
-		body, * {
+
+		:root {
+			--slider-scale: 1;
+		}
+
+		.switch-left,
+		.switch-right {
+			cursor: pointer;
+			position: absolute;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			height: 2.5em;
+			width: 3em;
+			transition: 0.2s;
+		}
+
+		.switch-left {
+			height: 2.4em;
+			width: 2.75em;
+			left: 0.85em;
+			bottom: 0.4em;
+			background-color: #ddd;
+			transform: rotate(15deg) skewX(15deg);
+		}
+
+		.switch-right {
+			right: 0.5em;
+			bottom: 0;
+			background-color: #bd5757;
+			color: #fff;
+		}
+
+		.switch-left::before,
+		.switch-right::before {
+			content: "";
+			position: absolute;
+			width: 0.4em;
+			height: 2.45em;
+			bottom: -0.45em;
+			background-color: #ccc;
+			transform: skewY(-65deg);
+		}
+
+		.switch-left::before {
+			left: -0.4em;
+		}
+
+		.switch-right::before {
+			right: -0.375em;
+			background-color: transparent;
+			transform: skewY(65deg);
+		}
+
+		input:checked + .switch-left {
+			background-color: #4d9c41; /* #0084d0; */
+			color: #fff;
+			bottom: 0px;
+			left: 0.5em;
+			height: 2.5em;
+			width: 3em;
+			transform: rotate(0deg) skewX(0deg);
+		}
+
+		input:checked + .switch-left::before {
+			background-color: transparent;
+			width: 3.0833em;
+		}
+
+		input:checked + .switch-left + .switch-right {
+			background-color: #ddd;
+			color: #888;
+			bottom: 0.4em;
+			right: 0.8em;
+			height: 2.4em;
+			width: 2.75em;
+			transform: rotate(-15deg) skewX(-15deg);
+		}
+
+		input:checked + .switch-left + .switch-right::before {
+			background-color: #ccc;
+		}
+
+		/* Keyboard Users */
+		input:focus + .switch-left {
+			color: #333;
+		}
+
+		input:checked:focus + .switch-left {
+			color: #fff;
+		}
+
+		input:focus + .switch-left + .switch-right {
+			color: #fff;
+		}
+
+		input:checked:focus + .switch-left + .switch-right {
+			color: #333;
+		}
+
+		/* For the switch (slider) */
+		.switch {
+			position: relative;
+			display: inline-block;
+			width: calc(var(--slider-scale) * 60px);
+			height: calc(var(--slider-scale) * 34px);
+		}
+
+		.switch input {
+			opacity: 0;
+			width: 0;
+			height: 0;
+		}
+
+		.slider {
+			position: absolute;
+			cursor: pointer;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background-color: #ccc;
+			-webkit-transition: .4s;
+			transition: .4s;
+		}
+
+		.slider:before {
+			position: absolute;
+			content: "";
+			height: calc(var(--slider-scale) * 26px);
+			width: calc(var(--slider-scale) * 26px);
+			left: calc(var(--slider-scale) * 4px);
+			bottom: calc(var(--slider-scale) * 4px);
+			background-color: white;
+			-webkit-transition: .4s;
+			transition: .4s;
+		}
+
+		input:checked + .slider {
+			background-color: #2196f3;
+		}
+
+		input:focus + .slider {
+			box-shadow: 0 0 1px #2196f3;
+		}
+
+		input:checked + .slider:before {
+			-webkit-transform: translateX(calc(var(--slider-scale) * 26px));
+			-ms-transform: translateX(calc(var(--slider-scale) * 26px));
+			transform: translateX(calc(var(--slider-scale) * 26px));
+		}
+
+		/* Rounded sliders */
+		.slider.round {
+			border-radius: calc(var(--slider-scale) * 34px);
+		}
+
+		.slider.round:before {
+			border-radius: 50%;
+		}
+
+		/* Switch grid */
+		.switch-container {
+			padding: 5px;
+			display: grid;
+			grid-template-columns: 26px calc(var(--slider-scale) * 64px) 26px;
+		}
+		.switch-element {
+			place-self: center;
+		}
+
+		/* Backgrounds and styles, for this demo */
+		.light {
+			background: silver;
+			color: black;
+		}
+		.dark {
 			background: black;
 			color: cyan;
+		}
+		.custom-green {
+            color: darkgreen; !important
+		}
+
+	</style>
+
+    <style type="text/css">
+		body, li, address, * {
             font-weight: normal;
+            font-size: 1.1rem;
 		}
         h1 {
-            color: limegreen;
             font-size: 2em;
-            text-align: center;
+            /*text-align: center;*/
         }
         h2 {
-            color: limegreen;
             font-size: 1.5em;
             text-align: left;
         }
         h3 {
-            color: limegreen;
-        }
-        li {
-            /* color: white; */
-            /* font-size: 1.2em; */
-        }
-        a:link {
-            color: limegreen;
+            font-size: 1.25em;
         }
 
+        a:link, a:visited, a:active {
+            color: darkgreen;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            /*border-bottom: 1px dotted black;*/
+            cursor: pointer;
+        }
+
+        .tooltiptext {
+            visibility: hidden;
+            width: 130px;
+            background-color: gray;
+            color: cyan; /*#fff;*/
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px 0;
+            position: absolute;
+            z-index: 1;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+        }
 	</style>
-
-    <link rel="stylesheet" media="print" href="print.css" />
 
 </head>
 
+
 <section id="en-content" style="display: none;">
-    <h1 class="screen-only">Basic Documentation</h1>
+    <div style="display: grid; grid-template-columns: auto auto;">
+        <div class="tooltip">
+            <div class="switch-container" title="Pickup your theme">
+                <span class="switch-element" style="font-size: 36px; font-weight: bold;">&#9788</span> <!-- Sun -->
+                <label class="switch switch-element">
+                    <input id="slider-1" type="checkbox" onchange="onThemeChange(this);">
+                    <span class="slider round"></span>
+                </label>
+                <span class="switch-element" style="font-size: 36px; font-weight: bold; padding-bottom: 6px;">&#9790</span> <!-- Moon -->
+            </div>
+            <span class="tooltiptext">Pickup your theme!</span>
+        </div>
+        <h1 class="custom-green screen-only" style="text-align: left;">Basic Documentation</h1>
+    </div>
     <span class="screen-only">Translatable and printable</span><br/>
-    <a class="screen-only" href="javascript:void(0)" onclick="navTo('FR');">En fran&ccedil;ais</a>
+    <a class="custom-green screen-only" href="javascript:void(0)" onclick="navTo('FR');">En fran&ccedil;ais</a>
     <hr class="screen-only"/>
-    <h1>Work in Progress...</h1>
+    <h1 class="custom-green">Work in Progress...</h1>
 
     <div>
         Preamble: Some other available solutions already exist to address the exact same problem as the one we are targeting here.
@@ -78,37 +297,50 @@
         </ul>
     </div>
     <div>
-        <h2>NMEA Multiplexer</h2>
+        <h2 class="custom-green">NMEA Multiplexer</h2>
         <ul>
             <li>Runtime</li>
             <li>Admin</li>
         </ul>
     </div>
     <div>
-        <h2>HTTP Server</h2>
+        <h2 class="custom-green">HTTP Server</h2>
         <ul>
             <li>Web Pages</li>
             <li>REST Services</li>
         </ul>
     </div>
     <div>
-        <h3>External links (require Internet connection)</h3>
+        <h3 class="custom-green">External links (require Internet connection)</h3>
         <ul>
-            <li><a href="https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/MUX-implementations/RESTNavServer/README.md" target="_blank">Mux Doc</a></li>
-            <li><a href="https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/NMEA-multiplexer/manual.md" target="_blank">Mux Manual</a></li>
-            <li><a href="https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/MUX-implementations/NMEA-multiplexer-basic/HOWTO.md" target="_blank">Package your own</a></li>
+            <li><a class="custom-green" href="https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/MUX-implementations/RESTNavServer/README.md" target="_blank">Mux Doc</a></li>
+            <li><a class="custom-green" href="https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/NMEA-multiplexer/manual.md" target="_blank">Mux Manual</a></li>
+            <li><a class="custom-green" href="https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/MUX-implementations/NMEA-multiplexer-basic/HOWTO.md" target="_blank">Package your own</a></li>
         </ul>
     </div>
     <hr/>
-    <address>Oliv Soft did it again.</address>
+    <address>Oliv Soft did it, again.</address>
 </section>
 
 <section id="fr-content" style="display: none;">
-    <h1 class="screen-only">Documentation de base</h1>
+    <div style="display: grid; grid-template-columns: auto auto;">
+        <div class="tooltip">
+            <div class="switch-container" title="Choisissez votre thème !">
+                <span class="switch-element" style="font-size: 36px; font-weight: bold;">&#9788</span> <!-- Sun -->
+                <label class="switch switch-element">
+                    <input id="slider-1-fr" type="checkbox" onchange="onThemeChange(this);">
+                    <span class="slider round"></span>
+                </label>
+                <span class="switch-element" style="font-size: 36px; font-weight: bold; padding-bottom: 6px;">&#9790</span> <!-- Moon -->
+            </div>
+            <span class="tooltiptext">Choisissez votre thème !</span>
+        </div>
+        <h1 class="custom-green screen-only" style="text-align: left;">Documentation de base</h1>
+    </div>
     <span class="screen-only">Traduisible et imprimable</span><br/>
-    <a class="screen-only" href="javascript:void(0)" onclick="navTo('EN');">In English</a>
+    <a class="custom-green screen-only" href="javascript:void(0)" onclick="navTo('EN');">In English</a>
     <hr class="screen-only"/>
-    <h1>Travaux en cours... &Ccedil;a vient.</h1>
+    <h1 class="custom-green">Travaux en cours... &Ccedil;a vient.</h1>
 
     <div>
         Préambule : Il existe déjà d'autres solutions pour répondre exactement au même problème que celui que nous abordons ici.
@@ -141,37 +373,34 @@
         </ul>
     </div>
     <div>
-        <h2>NMEA Multiplexer</h2>
+        <h2 class="custom-green">NMEA Multiplexer</h2>
         <ul>
             <li>Environnement d'exécution</li>
             <li>Administration</li>
         </ul>
     </div>
     <div>
-        <h2>Serveur HTTP</h2>
+        <h2 class="custom-green">Serveur HTTP</h2>
         <ul>
             <li>Pages web</li>
             <li>Services REST</li>
         </ul>
     </div>
     <div>
-        <h3>Liens externes (nécessite une connexion Internet)</h3>
+        <h3 class="custom-green">Liens externes (nécessite une connexion Internet)</h3>
         <ul>
-            <li><a href="https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/MUX-implementations/RESTNavServer/README.md" target="_blank">Mux Doc</a></li>
-            <li><a href="https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/NMEA-multiplexer/manual.md" target="_blank">Mux Manual</a> (en anglais)</li>
-            <li><a href="https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/MUX-implementations/NMEA-multiplexer-basic/HOWTO.md" target="_blank">Package your own</a></li>
+            <li><a class="custom-green" href="https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/MUX-implementations/RESTNavServer/README.md" target="_blank">Mux Doc</a></li>
+            <li><a class="custom-green" href="https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/NMEA-multiplexer/manual.md" target="_blank">Mux Manual</a> (en anglais)</li>
+            <li><a class="custom-green" href="https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/MUX-implementations/NMEA-multiplexer-basic/HOWTO.md" target="_blank">Package your own</a></li>
         </ul>
     </div>
     <hr/>
-    <address>Oliv Soft did it again.</address>
+    <address>Oliv Soft did it, again.</address>
 </section>
-<body>
+<body class="light">
 
-    <div id="full-content">
-
-    </div>
+    <div id="full-content"></div>
     <hr class="screen-only"/>
-
     <div style="height: 150px;"><!-- Bottom padding ??? --></div>
 
 </body>
@@ -241,6 +470,24 @@
         }
         translate(langToUse);
     };
+
+	/*
+	 * Style based on flip.checked. Sets the body's class (defined locally).
+	 * See classes dark, and light.
+	 */
+	function onThemeChange(flip) {
+		console.log(flip.checked);
+
+		let body = document.getElementsByTagName("body")[0];
+
+        if (flip.checked === true) { // Day to Night
+            body.className = 'dark';
+            document.querySelectorAll(".custom-green").forEach(n => n.style.color = 'limegreen');
+        } else {                     // Night to Day
+            body.className = 'light';
+            document.querySelectorAll(".custom-green").forEach(n => n.style.color = 'darkgreen');
+        }
+	}
 </script>
 
 </html>

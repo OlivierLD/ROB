@@ -28,7 +28,7 @@ display_help ( ) {
   echo -e "${CYAN}SSD1306${NC}"
   echo -e "  starts the python server for an ssd1306 screen, and a Multiplexer"
   echo -e "${CYAN}NAV-SERVER${NC}"
-  echo -e "  starts only a Multiplexer, with more REST operations."
+  echo -e "  starts only a Multiplexer, with more REST operations. No actuator."
   echo -e "${CYAN}TEST${NC}"
   echo -e "  starts only a Multiplexer, with REST operations. Logged data replay."
   echo -e "${BOLD_GREEN_BLINK}Unmanaged CLI parameters will result in a exit.${NC}"
