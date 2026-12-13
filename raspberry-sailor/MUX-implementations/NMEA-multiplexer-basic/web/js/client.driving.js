@@ -20,6 +20,7 @@ function onMessage(json) {
 			clear("mapCanvas");
 			drawWorldMap("mapCanvas");
 		} catch (absorb) {
+		    // Bam
 		}
 		plotPositionOnChart({lat: json.Position.lat, lng: json.Position.lng});
 	}

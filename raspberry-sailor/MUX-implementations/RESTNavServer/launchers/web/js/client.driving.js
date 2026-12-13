@@ -40,23 +40,36 @@ function lpad(str, len, pad) {
 // }
 
 function onMessage(json) {
-	document.getElementById("raw-json").innerText = JSON.stringify(json, null, 2);
+	let rawJson = document.getElementById("raw-json");
+	if (rawJson !== null) {
+	    rawJson.innerText = JSON.stringify(json, null, 2);
+	} else if (false) {
+	    console.log(`Raw JSON: ${JSON.stringify(json, null, 2)}`);
+	}
 
 	if (json.Position !== undefined) {
 		try {
 			// clear("mapCanvas");
 			// drawWorldMap("mapCanvas");
+    		// plotPositionOnChart({lat: json.Position.lat, lng: json.Position.lng});
 		} catch (absorb) {
+		    // Bam
+		    console.error(absorb);
 		}
-		plotPositionOnChart({lat: json.Position.lat, lng: json.Position.lng});
+		// plotPositionOnChart({lat: json.Position.lat, lng: json.Position.lng});
 	}
 	try {
-		document.getElementById("fixdate").innerHTML = json["GPS Date & Time"].date;
+		let fixDate = document.getElementById("fixdate");
+		if (fixDate != undefined && json["GPS Date & Time"].date) {
+		    fixDate.innerHTML = json["GPS Date & Time"].date;
+		}
 	} catch (err) {
 		console.log("Err", err);
 	}
 	try {
-		nmeaID.innerHTML = '<b>' + json.NMEA + '</b>';
+	    if (typeof nmeaID != 'undefined') {
+		    nmeaID.innerHTML = '<b>' + json.NMEA + '</b>';
+		}
 	} catch (err) {
 		console.log("Err", err);
 	}

@@ -195,11 +195,13 @@ let resizeDisplays = function (width) {
 	}
 };
 
-let lpad = function (str, pad, len) {
-	while (str.length < len)
-		str = pad + str;
-	return str;
-};
+if (lpad == 'undefined') {
+    let lpad = function (str, pad, len) {
+        while (str.length < len)
+            str = pad + str;
+        return str;
+    };
+}
 
 var DEFAULT_TIMEOUT = 60000;
 

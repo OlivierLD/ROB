@@ -96,6 +96,7 @@ Also see
 - [this](https://www.raspberrypi.com/documentation/computers/configuration.html#networking)
 - and [here](https://www.raspberrypi.com/documentation/computers/configuration.html#host-a-wireless-network-from-your-raspberry-pi)
 - or [that one](https://gist.github.com/narate/d3f001c97e1c981a59f94cd76f041140?permalink_comment_id=3099250)
+- some [examples](https://networkmanager.dev/docs/api/1.44.4/nmcli-examples.html)
 
 Do a
 ```commandline

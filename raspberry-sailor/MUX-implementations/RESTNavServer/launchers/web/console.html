@@ -59,6 +59,8 @@
     <script type="text/javascript" src="widgets/TimeDisplay.js"></script>
     <script type="text/javascript" src="widgets/DirectionEvolution.js"></script>
     <script type="text/javascript" src="widgets/SpeedEvolution.js"></script>
+    <script type="text/javascript" src="js/cache.client.js"></script>
+    <script type="text/javascript" src="js/client.driving.js"></script>
     <script type="text/javascript" src="js/routes.utils.js"></script>
     <script type="text/javascript" src="widgets/WorldMapData.js"></script>
     <script type="text/javascript" src="widgets/worldmap.js"></script>
@@ -203,11 +205,11 @@
 	    if (dateField !== undefined) {
 		    dateField.innerText = mess;
 	    }
-        try {
-		  getAstroData(lastKnownPosition, date.format(DURATION_FMT), onAstroData);
-		} catch (err) {
-		  console.log("Bam!", err);
-		}
+      try {
+        getAstroData(lastKnownPosition, date.format(DURATION_FMT), onAstroData);
+      } catch (err) {
+        console.log("Bam!", err);
+      }
     });
     events.subscribe('hdg', function(val) {
 //    displayHDG.animate(val);
@@ -635,33 +637,36 @@
     worldMap.setWithTropics(cb.checked);
   };
 
-		</script>
+	</script>
   </head>
   <body>  <!-- style="background-color: rgba(255, 255, 255, 0.2); background-image: none;" -->
-		<div style="display: none;">
-			<img src="images/moon-white.png" id="moon-png" />
-			<img src="images/sun-white.png" id="sun-png" />
-		</div>
-		<div style="margin-bottom: 0px;">
-      <span id="showDisplays" onclick="showDisplays();" class="selectedButton">Displays</span>
-      <span id="showOverview" onclick="showOverview();" class="unselectedButton">Overview</span>
-      <span id="showMap" onclick="showMap();" class="unselectedButton">Map</span>
-      <span id="showTWDEvolution" onclick="showTWDEvolution();" class="unselectedButton">TW Evolution</span>
-			<span id="showCurrentEvolution" onclick="showCurrentEvolution();" class="unselectedButton">Current Evolution</span>
-			<span>
-				&nbsp;&nbsp;Color Scheme:&nbsp;
-				<select id="css-select" onchange="cssSelectManager();" title="Page StyleSheet">
-					<option value="black.01.css">Night</option>
-					<option value="white.01.css">Day</option>
-					<option value="black.02.css">Night/cyan</option>
-					<option value="black.03.css">Night/orange</option>
-					<option value="white.02.css">Day/Flat</option>
-					<!-- More here if needed -->
-				</select>
-				&nbsp;&nbsp;
-				<input type="checkbox" id="with-border" checked onclick="changeBorder(this.checked);">With Border
-			</span>
-		</div>
+    <div style="padding-bottom: 5px;">
+        @Deprecated. Use the <a href="./webcomponents/console.html">WebComponents</a> version.
+    </div>
+    <div style="display: none;">
+        <img src="images/moon-white.png" id="moon-png" />
+        <img src="images/sun-white.png" id="sun-png" />
+    </div>
+    <div style="margin-bottom: 0px;">
+        <span id="showDisplays" onclick="showDisplays();" class="selectedButton">Displays</span>
+        <span id="showOverview" onclick="showOverview();" class="unselectedButton">Overview</span>
+        <span id="showMap" onclick="showMap();" class="unselectedButton">Map</span>
+        <span id="showTWDEvolution" onclick="showTWDEvolution();" class="unselectedButton">TW Evolution</span>
+        <span id="showCurrentEvolution" onclick="showCurrentEvolution();" class="unselectedButton">Current Evolution</span>
+        <span>
+            &nbsp;&nbsp;Color Scheme:&nbsp;
+            <select id="css-select" onchange="cssSelectManager();" title="Page StyleSheet">
+                <option value="black.01.css">Night</option>
+                <option value="white.01.css">Day</option>
+                <option value="black.02.css">Night/cyan</option>
+                <option value="black.03.css">Night/orange</option>
+                <option value="white.02.css">Day/Flat</option>
+                <!-- More here if needed -->
+            </select>
+            &nbsp;&nbsp;
+            <input type="checkbox" id="with-border" checked onclick="changeBorder(this.checked);">With Border
+        </span>
+	</div>
     <hr style="margin-top: 1px;">
     <div id="displays" style="display: inline;">
       <!-- Analog Displays -->

@@ -19,7 +19,11 @@ channels:
     filename: ../../../NMEA-multiplexer/sample-data/logged.data.zip
     zip: true
     path.in.zip: 2010-07-10.tacking.back.in.nmea
+    between-records: 1000
+    loop: true
+    active: true
     verbose: false
+    description: Replay DonPedro data
 #forwarders:
 #  - class: nmea.forwarders.CharacterConsoleWriter
 #    properties: char.console.properties
@@ -27,4 +31,6 @@ computers:
   - type: tw-current
     #                   30s 60s 10m
     time.buffer.length: 30, 60, 600
-
+    active: true
+    verbose: false
+    description: "True Wind and Current computer"

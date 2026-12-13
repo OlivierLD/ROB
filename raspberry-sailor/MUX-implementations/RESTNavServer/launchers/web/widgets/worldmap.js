@@ -15,6 +15,7 @@ if (typeof(getDir) !== 'function') {
 }
 
 if (typeof(decToSex) !== 'function') {
+// if (decToSex == 'undefined') {
 	let decToSex = (val, ns_ew) => {
 		let absVal = Math.abs(val);
 		let intValue = Math.floor(absVal);
@@ -1837,4 +1838,3 @@ function WorldMap (cName, prj) {
 		return rad * (180 / Math.PI);
 	};
 };
-

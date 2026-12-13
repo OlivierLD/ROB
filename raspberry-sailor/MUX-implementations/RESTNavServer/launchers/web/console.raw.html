@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<!--
+  Basic display. No fancy UI.
+  ... Inspired by images/DPConsole.jpeg
+-->
+<html>
+  <head>
+    <!--meta charset="utf-8"-->
+    <meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1">
+    <title>NMEA Console Data</title>
+
+    <link rel="icon" type="image/ico" href="icons/hammerhead.02.ico">
+
+    <link rel="stylesheet" href="css/stylesheet.css" type="text/css"/>
+
+    <style type="text/css">
+
+      body {
+        color: white;
+        background-color: black;
+      }
+
+      .one-line-display {
+        text-align: left;
+        width: 98%;
+        padding: 10px;
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: bold;
+        font-size: 48px;
+        background: black;
+        color: white;
+        border: 1px solid silver;
+        border-radius: 5px;
+      }
+      .one-cell-display {
+        padding: 5px;
+        margin: 4px;
+        border: 1px solid silver;
+        border-radius: 5px;
+      }
+      .cell-label {
+        text-align: left;
+        width: 95%;
+        padding: 10px;
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: bold;
+        font-size: 20px;
+        background: black;
+        color: white;
+      }
+      .cell-value {
+        text-align: center;
+        width: 95%;
+        padding: 10px;
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: bold;
+        font-size: 54px;
+        background: black;
+        color: white;
+      }
+    </style>
+
+    <script type="text/javascript" src="js/date.proto.js"></script>
+    <script type="text/javascript" src="js/pub.sub.js"></script>
+    <script type="text/javascript" src="js/ajax.manager.js"></script>
+    <script type="text/javascript">
+
+  var lastKnownPosition;
+
+  var getQSPrm = function(prm) {
+    var value;
+    var loc = document.location.toString();
+    if (loc.indexOf("?") > -1) {
+      var qs = loc.substring(loc.indexOf("?") + 1);
+      var prms = qs.split('&');
+      for (var i=0; i<prms.length; i++) {
+        var nv = prms[i].split('=');
+        if (nv.length === 2) {
+          if (nv[0] === prm) {
+            return nv[1];
+          }
+        }
+      }
+    }
+    return value;
+  };
+
+  var LATITUDE  = 0;
+  var LONGITUDE = 1;
+  var DURATION_FMT = "Y-m-dTH:i:s";
+
+  var toDMS = function (val, flavor) {
+	  var str = "";
+	  var value = val;
+	  if (val < 0) {
+		  value = -val;
+		  str = (flavor === LATITUDE ? "S" : "W");
+	  } else {
+		  str = (flavor === LATITUDE ? "N" : "E");
+	  }
+	  var deg = Math.floor(value).toFixed(0);
+	  str += (" " + deg + "&deg;");
+	  var min = (value - deg) * 60;
+	  str += (min.toFixed(2) + "'");
+	  return str;
+  };
+
+  var flavor = 'Ajax'; // Default, WebSocket not implemented here (we run on a small http server).
+
+  var VERBOSE = false;
+
+  window.onload = () => {
+
+    var type = getQSPrm('type');
+    if (type === 'WS') {
+      initWS();
+      flavor = 'WebSocket';
+    } else {
+      initAjax(); // Default
+    }
+    document.getElementById("console-type").innerHTML = 'The HTML5 ' + flavor + ' Console.';
+    // resizeComponents();
+    var theme = getQSPrm('theme');
+    if (theme !== undefined) {
+      changeTheme(theme);
+    }
+    /**
+	   *  SUBSCRIBERS HERE.
+	   *
+     * The following subscriptions make the distinction between Ajax & WebSockets
+     * (See the initAjax & initWS methods)
+     * Do see the onMessage function in ajax.manager.js
+     */
+    events.subscribe('pos', function(val) {
+      if (VERBOSE) console.log(`Position: ${JSON.stringify(val, null, 2)}`);
+      document.getElementById('position').innerHTML = `Position : ${toDMS(val.lat, 0)} / ${toDMS(val.lng, 1)}`;
+    });
+    events.subscribe('gps-time', function(val) {
+      if (VERBOSE) console.log(`GPS-TIME: ${val}`);
+      var date = new Date(val);
+	    var mess = "UTC Time : " + new Date(date).format("Y-M-d H:i:s UTC");
+	    var dateField = document.getElementById("utc-time");
+      dateField.innerHTML = mess;
+
+    });
+    events.subscribe('solar-time', function(val) {
+      if (VERBOSE) console.log(`SOLAR-TIME: ${val}`);
+      var date = new Date(val);
+	    var mess = "Solar Date/Time : " + new Date(date).format("Y-M-d H:i:s");
+	    var dateField = document.getElementById("solar-time");
+      dateField.innerHTML = mess;
+    });
+    events.subscribe('bsp', function(val) {
+      if (VERBOSE) console.log(`BSP: ${val}`);
+      let value = `${val.toFixed(2)} kt`;
+      document.getElementById('bsp-value').innerHTML = value;
+    });
+    events.subscribe('log', function(val) {
+      if (VERBOSE) console.log(`LOG: ${val}`);
+      let value = `${val.toFixed(0)}`;
+      document.getElementById('log-value').innerHTML = value;
+    });
+    events.subscribe('day-log', function(val) {
+      console.log(`DAY-LOG: ${val}`);
+    });
+    events.subscribe('hdg', function(val) {
+      if (VERBOSE) console.log(`HDG: ${val}`);
+      let value = `${val.toFixed(0)}&deg; t`;
+      document.getElementById('hdg-value').innerHTML = value;
+    });
+    events.subscribe('twd', function(val) {
+      if (VERBOSE) console.log(`TWD: ${val}`);
+      let value = `${val.toFixed(0)}&deg; t`;
+      document.getElementById('twd-value').innerHTML = value;
+    });
+    events.subscribe('twa', function(val) {
+      if (VERBOSE) console.log(`TWA: ${val}`);
+      let value = `${val.toFixed(0)}&deg;`;
+      document.getElementById('twa-value').innerHTML = value;
+    });
+    events.subscribe('tws', function(val) {
+      if (VERBOSE) console.log(`TWS: ${val}`);
+      let value = `${val.toFixed(2)} kt`;
+      document.getElementById('tws-value').innerHTML = value;
+    });
+    events.subscribe('wt', function(val) {
+      console.log(`WATER Temp: ${val}`);
+    });
+    events.subscribe('at', function(val) {
+      console.log(`AIR Temp: ${val}`);
+    });
+    events.subscribe('volt', function(val) {
+      console.log(`VOLT: ${val}`);
+    });
+    events.subscribe('prmsl', function(val) {
+      console.log(`PRMSL: ${val}`);
+    });
+    events.subscribe('hum', function(val) {
+      console.log(`REL-HUM: ${val}`);
+    });
+    events.subscribe('aws', function(val) {
+      if (VERBOSE) console.log(`AWS: ${val}`);
+      let value = `${val.toFixed(2)} kt`;
+      document.getElementById('aws-value').innerHTML = value;
+    });
+    events.subscribe('awa', function(val) {
+      if (VERBOSE) console.log(`AWA: ${val}`);
+      let value = `${val.toFixed(0)}&deg;`;
+      document.getElementById('awa-value').innerHTML = value;
+    });
+    events.subscribe('cdr', function(val) {
+      console.log(`CDR: ${val}`);
+    });
+	  events.subscribe('csp', function(val) {
+      console.log(`CSP: ${val}`);
+	  });
+	  events.subscribe("csp-30000", function(val) {
+      console.log(`CSP-30s: ${val}`);
+		});
+	  events.subscribe("cdr-30000", function(val) {
+      console.log(`CDR-30s: ${val}`);
+	  });
+	  events.subscribe("csp-60000", function(val) {
+      console.log(`CSP-1m: ${val}`);
+	  });
+	  events.subscribe("cdr-60000", function(val) {
+      console.log(`CDR-1m: ${val}`);
+	  });
+	  events.subscribe("csp-600000", function(val) {
+      console.log(`CSP-10m: ${val}`);
+	  });
+	  events.subscribe("cdr-600000", function(val) {
+      console.log(`CDR-10m: ${val}`);
+	  });
+    events.subscribe('cog', function(val) {
+      console.log(`COG: ${val}`);
+    });
+    events.subscribe('cmg', function(val) {
+      console.log(`CMG: ${val}`);
+    });
+    events.subscribe('leeway', function(val) {
+      console.log(`LEEWAY: ${val}`);
+    });
+    events.subscribe('sog', function(val) {
+      console.log(`SOG: ${val}`);
+    });
+    events.subscribe('wp', function(val) {
+      console.log(`WP: ${JSON.stringify(val, null, 2)}`);
+    });
+    events.subscribe('vmg', function(val) {
+      console.log(`VMG: ${JSON.stringify(val, null, 2)}`);
+    });
+    events.subscribe('depth', function(val) {
+      console.log(`DBT (m): ${JSON.stringify(val, null, 2)}`);
+    });
+    // TODO Set and drift ?
+
+  };
+
+  const months = [ "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+	  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" ];
+
+  var displayErr = function(err) {
+    if (err !== undefined) {
+	    document.getElementById("err-mess").innerHTML = ("<small>" + err + "</small>");
+    }
+  };
+
+  var changeTheme = function(value) {
+
+	  var cssLink = document.getElementById("theme");
+	  var newCssLoc = cssLink.href.substring(0, cssLink.href.lastIndexOf("/")) + "/" + value;
+	  cssLink.href = newCssLoc;
+	  console.log("Replacing " + cssLink.href + " with " + newCssLoc);
+	  events.publish('color-scheme-changed', value); // Name is not used...
+	  // Repaint the displays ?
+	  setTimeout(function() {
+		  displayBaro.repaint();
+		  displayHum.repaint();
+		  thermometer.repaint();
+		  athermometer.repaint();
+	  }, 1000);
+  };
+
+  var resetTWBuffer = function() {
+    if (twdEvolution !== undefined) twdEvolution.resetDirection();
+    if (twsEvolution !== undefined) twsEvolution.resetSpeed();
+  };
+
+  var resetTW2Buffer = function() {
+    if (twdEvolution !== undefined) twdEvolution.reset2Direction();
+    if (twsEvolution !== undefined) twsEvolution.reset2Speed();
+  };
+
+  var resetCurrBuffer = function() {
+	  if (currentDirEvolution !== undefined) currentDirEvolution.resetDirection();
+	  if (currentSpeedEvolution !== undefined) currentSpeedEvolution.resetSpeed();
+
+	  if (currentDirEvolution30s !== undefined) currentDirEvolution30s.resetDirection();
+	  if (currentSpeedEvolution30s !== undefined) currentSpeedEvolution30s.resetSpeed();
+	  if (currentDirEvolution1m !== undefined) currentDirEvolution1m.resetDirection();
+	  if (currentSpeedEvolution1m !== undefined) currentSpeedEvolution1m.resetSpeed();
+	  if (currentDirEvolution10m !== undefined) currentDirEvolution10m.resetDirection();
+	  if (currentSpeedEvolution10m !== undefined) currentSpeedEvolution10m.resetSpeed();
+  };
+
+  var resetCurr2Buffer = function() {
+	  if (currentDirEvolution !== undefined) currentDirEvolution.reset2Direction();
+	  if (currentSpeedEvolution !== undefined) currentSpeedEvolution.reset2Speed();
+
+	  if (currentDirEvolution30s !== undefined) currentDirEvolution30s.reset2Direction();
+	  if (currentSpeedEvolution30s !== undefined) currentSpeedEvolution30s.reset2Speed();
+	  if (currentDirEvolution1m !== undefined) currentDirEvolution1m.reset2Direction();
+	  if (currentSpeedEvolution1m !== undefined) currentSpeedEvolution1m.reset2Speed();
+	  if (currentDirEvolution10m !== undefined) currentDirEvolution10m.reset2Direction();
+	  if (currentSpeedEvolution10m !== undefined) currentSpeedEvolution10m.reset2Speed();
+  };
+
+
+	</script>
+  </head>
+  <body>  <!-- style="background-color: rgba(255, 255, 255, 0.2); background-image: none;" -->
+    <div>
+      <div style="display: grid; grid-template-columns: auto;">
+        <div id="position" class="one-line-display"></div>
+        <div id="utc-time" class="one-line-display"></div>
+        <div id="solar-time" class="one-line-display"></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 25% 25% 25% 25%;">
+        <!-- line 1 -->
+        <div id="bsp" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">BSP</div>
+          <div class="cell-value" id="bsp-value">00.00 kt</div>
+        </div>
+        <div id="hdg" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">HDG</div>
+          <div class="cell-value" id="hdg-value">000&deg;</div>
+        </div>
+        <div id="twd" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">TWD</div>
+          <div class="cell-value" id="twd-value">000&deg;</div>
+        </div>
+        <div id="tws" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">TWS</div>
+          <div class="cell-value" id="tws-value">00.00 kt</div>
+        </div>
+        <!-- line 2 -->
+        <div id="awa" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">AWA</div>
+          <div class="cell-value" id="awa-value">000&deg;</div>
+        </div>
+        <div id="aws" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">AWS</div>
+          <div class="cell-value" id="aws-value">00.00 kt</div>
+        </div>
+        <div id="twa" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">TWA</div>
+          <div class="cell-value" id="twa-value">000&deg;</div>
+        </div>
+        <div id="log" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">LOG</div>
+          <div class="cell-value" id="log-value">0000</div>
+        </div>
+      </div>
+    </div>
+    <hr/>
+    <div id="err-mess"></div>
+    <hr/>
+    <address><span id="console-type"></span></address>
+  </body>
+</html>

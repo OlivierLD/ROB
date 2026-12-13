@@ -62,7 +62,7 @@ function getNMEAData() {
 
 const FETCH_VERBOSE = false;
 
-function fetchNMEA() { 
+function fetchNMEA() {
 	try {
 		let getData = getNMEAData();
 		getData.then((value) => {
@@ -91,7 +91,9 @@ const FULL = 'full';
 const POS = 'pos';
 const BSP = 'bsp';
 const LOG = 'log';
+const DAYLOG = 'day-log';
 const GPS_TIME = 'gps-time';
+const SOLAR_TIME = 'solar-time';
 const GPS_SAT = 'gps-sat';
 const HDG = 'hdg';
 const TWD = 'twd';
@@ -126,7 +128,9 @@ const ROUTES = 'routes';
 const BORDERS_THREATS = 'borders-threats';
 const TRUE_HDG = 'true-hdg';
 const TO_WP = 'to-wp';
+const DEPTH = 'depth';
 
+// "Set and Drift" ?
 
 function onMessage(json) {
 	try {
@@ -175,6 +179,12 @@ function onMessage(json) {
 			errMess += ((errMess.length > 0 ? ", " : "Cannot read ") + "log (" + err + ")");
 		}
 		try {
+			let daylog = json["Small Distance"];
+			events.publish(DAYLOG, daylog);
+		} catch (err) {
+			errMess += ((errMess.length > 0 ? ", " : "Cannot read ") + "log (" + err + ")");
+		}
+		try {
 			// let gpsDate = json["GPS Date & Time"].date;
 			let gdt = json["GPS Date & Time"];
 			let gpsDate = new Date(gdt.fmtDate.year,
@@ -186,6 +196,19 @@ function onMessage(json) {
 			events.publish(GPS_TIME, gpsDate);
 		} catch (err) {
 			errMess += ((errMess.length > 0 ? ", " : "Cannot read ") + "GPS Date (" + err + ")");
+		}
+		try {
+			// let gpsDate = json["GPS Date & Time"].date;
+			let solt = json["Solar Time"];
+			let solarDate = new Date(solt.fmtDate.year,
+			                       solt.fmtDate.month - 1,
+			                       solt.fmtDate.day,
+			                       solt.fmtDate.hour,
+			                       solt.fmtDate.min,
+			                       solt.fmtDate.sec).getTime();
+			events.publish(SOLAR_TIME, solarDate);
+		} catch (err) {
+			errMess += ((errMess.length > 0 ? ", " : "Cannot read ") + "SolarTime (" + err + ")");
 		}
 
         try {
@@ -433,6 +456,15 @@ function onMessage(json) {
 		    }
 		} catch (err) {
 			errMess += ((errMess.length > 0 ? ", " : "Cannot read ") + "True Heading (" + err + ")");
+		}
+
+		try {
+		    let depth = json["Depth"].depthInMeters;
+		    if (depth) {
+                events.publish(DEPTH, depth);
+		    }
+		} catch (err) {
+			errMess += ((errMess.length > 0 ? ", " : "Cannot read ") + "Depth (" + err + ")");
 		}
 
 		if (errMess !== undefined && forwardAjaxErrors) {
