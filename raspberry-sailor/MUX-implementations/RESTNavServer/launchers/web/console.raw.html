@@ -126,7 +126,7 @@
 	  return str;
   };
 
-  var flavor = 'Ajax'; // Default, WebSocket not implemented here (we run on a small http server).
+  var flavor = 'Ajax'; // Default is Ajax, WebSocket not implemented here (we run on a small http server).
 
   var VERBOSE = false;
 
@@ -145,9 +145,9 @@
     if (theme !== undefined) {
       changeTheme(theme);
     }
-    /**
-	   *  SUBSCRIBERS HERE.
-	   *
+    /*
+     * SUBSCRIBERS HERE.
+     * -----------------
      * The following subscriptions make the distinction between Ajax & WebSockets
      * (See the initAjax & initWS methods)
      * Do see the onMessage function in ajax.manager.js
@@ -162,7 +162,6 @@
 	    var mess = "UTC Time : " + new Date(date).format("Y-M-d H:i:s UTC");
 	    var dateField = document.getElementById("utc-time");
       dateField.innerHTML = mess;
-
     });
     events.subscribe('solar-time', function(val) {
       if (VERBOSE) console.log(`SOLAR-TIME: ${val}`);

@@ -1056,7 +1056,6 @@ let updateMap = (elmt, context) => {
 	// Populate AIS threats
 	document.getElementById('ais-threats').innerHTML = aisThreatsCode;
 
-
 	// The boat position and heading, last to stay on top
 	if (true && pos) {
 
@@ -1066,7 +1065,7 @@ let updateMap = (elmt, context) => {
 
 		context.save();
 
-		context.strokeStyle = 'orange'; // Only hard-coded one...
+		context.strokeStyle = 'orangered'; // Boat Color. Only hard-coded one...
 		// drawArrow(context, boatXY.x, boatXY.y, 5 * boatRadius, cog, context.strokeStyle);
 		drawBoat(context, boatXY.x, boatXY.y, 5 * boatRadius, (hdg ? hdg : cog), context.strokeStyle);
 
@@ -1127,8 +1126,9 @@ let updateMap = (elmt, context) => {
 	// 	console.log("No pos available...");
 	}
 
-	// The points of the track
-	let trackColorOnSpeed = true; // Make the color depend on the speed...
+	// The points of the track, 2 hard-coded options below.
+	let trackColorOnSpeed = true;  // Make the color depend on the speed...
+	let trackWidthOnSpeed = false; // Make the track width depend on the speed...
 
 	if (!trackColorOnSpeed) {
 		context.strokeStyle = 'red'; // elmt.colorConfig.markerAndTrackColor;
@@ -1168,11 +1168,13 @@ let updateMap = (elmt, context) => {
 			// color = `rgba(${(255 * Math.min(1.0, pos.sog / 10.0)).toFixed(0)}, 128, 255, 0.75)`; // Color depending on speed
 			// color = `rgba(${(255 * Math.min(1.0, pos.sog / 10.0)).toFixed(0)}, ${(0 * Math.min(1.0, pos.sog / 10.0)).toFixed(0)}, ${(255 * Math.min(1.0, pos.sog / 10.0)).toFixed(0)}, 0.75)`; // Color depending on speed
 			// color = `rgb(${(255 * Math.min(1.0, pos.sog / 10.0)).toFixed(0)}, ${(0 * Math.min(1.0, pos.sog / 10.0)).toFixed(0)}, ${(255 * Math.min(1.0, pos.sog / 10.0)).toFixed(0)})`; // Color depending on speed
-			let lineWidth = 2 * (10 * Math.min(1.0, pos.sog / 10.0)).toFixed(1);
-			if (false && i === (trackBuffer.length - 1)) { // The last one
-				console.log(`Track point ${i}/${trackBuffer.length} at ${pos.lat} / ${pos.lng}, SOG: ${pos.sog}, width: ${lineWidth}, color: ${color}`);
+			if (trackWidthOnSpeed) { // Line width matches boat speed ?
+				let lineWidth = 2 * (10 * Math.min(1.0, pos.sog / 10.0)).toFixed(1);
+				if (false && i === (trackBuffer.length - 1)) { // The last one
+					console.log(`Track point ${i}/${trackBuffer.length} at ${pos.lat} / ${pos.lng}, SOG: ${pos.sog}, width: ${lineWidth}, color: ${color}`);
+				}
+				context.lineWidth = lineWidth;
 			}
-			context.lineWidth = lineWidth;
 			context.strokeStyle = color;
 		} else {
 			context.strokeStyle = 'red'; // elmt.colorConfig.markerAndTrackColor;
