@@ -58,6 +58,27 @@
         background: black;
         color: white;
       }
+      .small-cell-value {
+        text-align: center;
+        width: 95%;
+        /* padding: 10px; */
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: bold;
+        font-size: 36px;
+        background: black;
+        color: white;
+      }
+      .small-cell-value-2 {
+        text-align: left;
+        padding-left: 5px;
+        width: 95%;
+        /* padding: 10px; */
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: bold;
+        font-size: 26px;
+        background: black;
+        color: white;
+      }
     </style>
 
     <script type="text/javascript" src="js/date.proto.js"></script>
@@ -157,11 +178,13 @@
     });
     events.subscribe('log', function(val) {
       if (VERBOSE) console.log(`LOG: ${val}`);
-      let value = `${val.toFixed(0)}`;
+      let value = `${val.toFixed(0)} nm`;
       document.getElementById('log-value').innerHTML = value;
     });
     events.subscribe('day-log', function(val) {
-      console.log(`DAY-LOG: ${val}`);
+      if (VERBOSE) console.log(`DAY-LOG: ${val}`);
+      let value = `${val.toFixed(2)} nm`;
+      document.getElementById('day-log-value').innerHTML = value;
     });
     events.subscribe('hdg', function(val) {
       if (VERBOSE) console.log(`HDG: ${val}`);
@@ -184,16 +207,16 @@
       document.getElementById('tws-value').innerHTML = value;
     });
     events.subscribe('wt', function(val) {
-      console.log(`WATER Temp: ${val}`);
+      if (VERBOSE) console.log(`WATER Temp: ${val}`);
     });
     events.subscribe('at', function(val) {
-      console.log(`AIR Temp: ${val}`);
+      if (VERBOSE) console.log(`AIR Temp: ${val}`);
     });
     events.subscribe('volt', function(val) {
-      console.log(`VOLT: ${val}`);
+      if (VERBOSE) console.log(`VOLT: ${val}`);
     });
     events.subscribe('prmsl', function(val) {
-      console.log(`PRMSL: ${val}`);
+      if (VERBOSE) console.log(`PRMSL: ${val}`);
     });
     events.subscribe('hum', function(val) {
       console.log(`REL-HUM: ${val}`);
@@ -209,49 +232,77 @@
       document.getElementById('awa-value').innerHTML = value;
     });
     events.subscribe('cdr', function(val) {
-      console.log(`CDR: ${val}`);
+      if (VERBOSE) console.log(`CDR: ${val}`);
     });
 	  events.subscribe('csp', function(val) {
-      console.log(`CSP: ${val}`);
+      if (VERBOSE) console.log(`CSP: ${val}`);
 	  });
 	  events.subscribe("csp-30000", function(val) {
-      console.log(`CSP-30s: ${val}`);
+      if (VERBOSE) console.log(`CSP-30s: ${val}`);
 		});
 	  events.subscribe("cdr-30000", function(val) {
-      console.log(`CDR-30s: ${val}`);
+      if (VERBOSE) console.log(`CDR-30s: ${val}`);
 	  });
 	  events.subscribe("csp-60000", function(val) {
-      console.log(`CSP-1m: ${val}`);
+      if (VERBOSE) console.log(`CSP-1m: ${val}`);
 	  });
 	  events.subscribe("cdr-60000", function(val) {
-      console.log(`CDR-1m: ${val}`);
+      if (VERBOSE) console.log(`CDR-1m: ${val}`);
 	  });
 	  events.subscribe("csp-600000", function(val) {
-      console.log(`CSP-10m: ${val}`);
+      if (VERBOSE) console.log(`CSP-10m: ${val}`);
+      let value = `${val.toFixed(2)} kt`;
+      document.getElementById('csp-value').innerHTML = value;
 	  });
 	  events.subscribe("cdr-600000", function(val) {
-      console.log(`CDR-10m: ${val}`);
+      if (VERBOSE) console.log(`CDR-10m: ${val}`);
+      let value = `${val.toFixed(0)}&deg;`;
+      document.getElementById('cdr-value').innerHTML = value;
 	  });
     events.subscribe('cog', function(val) {
-      console.log(`COG: ${val}`);
+      if (VERBOSE) console.log(`COG: ${val}`);
+      let value = `${val.toFixed(0)}&deg;`;
+      document.getElementById('cog-value').innerHTML = value;
     });
     events.subscribe('cmg', function(val) {
-      console.log(`CMG: ${val}`);
+      if (VERBOSE) console.log(`CMG: ${val}`);
+      let value = `CMG   : ${val.toFixed(0)}&deg;`;
+      document.getElementById('cmg-value').innerHTML = value;
     });
     events.subscribe('leeway', function(val) {
-      console.log(`LEEWAY: ${val}`);
+      if (VERBOSE) console.log(`LEEWAY: ${val}`);
+      let value = `Leeway: ${val.toFixed(0)}&deg;`;
+      document.getElementById('leeway-value').innerHTML = value;
     });
     events.subscribe('sog', function(val) {
-      console.log(`SOG: ${val}`);
+      if (VERBOSE) console.log(`SOG: ${val}`);
+      let value = `${val.toFixed(2)} kt`;
+      document.getElementById('sog-value').innerHTML = value;
     });
     events.subscribe('wp', function(val) {
-      console.log(`WP: ${JSON.stringify(val, null, 2)}`);
+      if (VERBOSE) console.log(`WP: ${JSON.stringify(val, null, 2)}`);
+    });
+    events.subscribe('to-wp', function(val) {
+      if (VERBOSE) console.log(`TO-WP: ${JSON.stringify(val, null, 2)}`);
+      let value = `${val.to_wp}`;
+      document.getElementById('wpt-value').innerHTML = value;
+      let distValue = `${val.d2wp.toFixed(1)} nm`;
+      document.getElementById('wpt-dist-value').innerHTML = distValue;
+      let dirValue = `${val.b2wp.toFixed(0)}&deg;`;
+      document.getElementById('wpt-hdg-value').innerHTML = dirValue;
     });
     events.subscribe('vmg', function(val) {
-      console.log(`VMG: ${JSON.stringify(val, null, 2)}`);
+      if (VERBOSE) console.log(`VMG: ${JSON.stringify(val, null, 2)}`);
+      let value = `Wind: ${val.onwind.toFixed(2)} kts`;
+      document.getElementById('on-wind-value').innerHTML = value;
+      value = `WPT : ${val.onwp.toFixed(2)} kts`;
+      document.getElementById('on-wp-value').innerHTML = value;
+    });
+    events.subscribe('xte', function(val) {
+      if (VERBOSE) console.log(`XTE: ${JSON.stringify(val, null, 2)}`);
     });
     events.subscribe('depth', function(val) {
-      console.log(`DBT (m): ${JSON.stringify(val, null, 2)}`);
+      if (VERBOSE) console.log(`DBT (m): ${JSON.stringify(val, null, 2)}`);
     });
     // TODO Set and drift ?
 
@@ -359,8 +410,49 @@
         </div>
         <div id="log" class="one-cell-display" style="display: grid;">
           <div class="cell-label">LOG</div>
-          <div class="cell-value" id="log-value">0000</div>
+          <div class="small-cell-value" id="log-value">0000</div>
+          <div class="small-cell-value" id="day-log-value">00.00</div>
         </div>
+        <!-- line 3 -->
+        <div id="cog" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">COG</div>
+          <div class="cell-value" id="cog-value">000&deg;</div>
+        </div>
+        <div id="sog" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">SOG</div>
+          <div class="cell-value" id="sog-value">00.00 kt</div>
+        </div>
+        <div id="cdr" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">CDR</div>
+          <div class="cell-value" id="cdr-value">000&deg;</div>
+        </div>
+        <div id="csp" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">CSP</div>
+          <div class="cell-value" id="csp-value">00.00 kt</div>
+        </div>
+        <!-- line 4 -->
+        <div id="cog" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">WPT</div>
+          <div class="small-cell-value" id="wpt-value"> - </div>
+          <div class="small-cell-value" id="wpt-dist-value">00.00 nm</div>
+          <div class="small-cell-value" id="wpt-hdg-value">000&deg;</div>
+        </div>
+        <div id="vmg" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">VMG</div>
+          <div class="small-cell-value-2" id="on-wind-value">Wind: 00.00 kt</div>
+          <div class="small-cell-value-2" id="on-wp-value">WPT : 00.00 kt</div>
+        </div>
+        <div id="cmg" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">CMG</div>
+          <div class="small-cell-value" id="cmg-value">CMG   : - </div>
+          <div class="small-cell-value" id="leeway-value">Leeway: -</div>
+        </div>
+        <!--div id="cdr" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">CSP</div>
+          <div class="cell-value" id="csp-value">00.00 kt</div>
+        </div-->
+
+        <!-- End of cells -->
       </div>
     </div>
     <hr/>

@@ -23,7 +23,7 @@ channels:
     loop: true
     active: true
     verbose: false
-    description: Replay DonPedro data
+    description: Replay DonPedro data, tacking back in Oyster POint.
 #forwarders:
 #  - class: nmea.forwarders.CharacterConsoleWriter
 #    properties: char.console.properties

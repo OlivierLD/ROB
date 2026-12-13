@@ -96,7 +96,8 @@ let updateMenu = () => {
 	document.querySelectorAll("#_24").forEach(elmt => elmt.innerHTML = (currentLang === "FR" ? "Marker Builder" : "Marker Builder"));
 
 	document.querySelectorAll("#_3").forEach(elmt => elmt.innerHTML = (currentLang === "FR" ? "Consoles" : "Consoles"));
-	document.querySelectorAll("#_31").forEach(elmt => elmt.innerHTML = (currentLang === "FR" ? "Console compl&egrave;te" : "Full Console"));
+	document.querySelectorAll("#_30").forEach(elmt => elmt.innerHTML = (currentLang === "FR" ? "Console compl&egrave;te (brut)" : "Full Console (raw)"));
+	document.querySelectorAll("#_31").forEach(elmt => elmt.innerHTML = (currentLang === "FR" ? "Console compl&egrave;te (graphique)" : "Full Console (graphical)"));
 	document.querySelectorAll("#_32").forEach(elmt => elmt.innerHTML = (currentLang === "FR" ? "Console Raymarine" : "Raymarine Console"));
 	document.querySelectorAll("#_33").forEach(elmt => elmt.innerHTML = (currentLang === "FR" ? "Vu du Cockpit" : "Cockpit View"));
 	// document.querySelectorAll("#_34").forEach(elmt => elmt.innerHTML = (currentLang === "FR" ? "Simulateur" : "Simulator"));

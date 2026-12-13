@@ -129,6 +129,7 @@ const BORDERS_THREATS = 'borders-threats';
 const TRUE_HDG = 'true-hdg';
 const TO_WP = 'to-wp';
 const DEPTH = 'depth';
+const XTE = 'xte';
 
 // "Set and Drift" ?
 
@@ -371,6 +372,12 @@ function onMessage(json) {
 		} catch (err) {
 		}
 
+		try {
+			let xte = json["XTE"];
+			events.publish(XTE, xte);
+		} catch (err) {
+			errMess += ((errMess.length > 0 ? ", " : "Cannot read ") + "XTE");
+		}
 		try {
 			events.publish(VMG, {
 				'onwind': json["VMG on Wind"],

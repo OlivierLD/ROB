@@ -3,7 +3,7 @@
 # For demo and examples purpose.
 # Describes different scenarios.
 # Uses runNavServer.sh
-# 
+#
 # For parameters --no-rmc-time --no-date : see in runNavServer.sh
 #
 # Escape codes (for colors): https://en.wikipedia.org/wiki/ANSI_escape_code
@@ -217,7 +217,7 @@ while [[ "${GO}" == "true" ]]; do
     echo -e "|  ${RED}9${NC}. Replay logged sailing data (Bora-Bora - Tongareva), TCP & GPSd forwarders (Big file)|  ${RED}9b${NC}. Replay logged sailing data (China Camp - Oyster Point),                            |"
     echo -e "|                                                                                         |             (there is some current in that one, it's in the SF Bay)                     |"
     echo -e "|  ${RED}9c${NC}. Replay logged sailing data (Nuku-Hiva - Rangiroa), ANSI console display (Big file) |  ${RED}9d${NC}. Replay logged sailing data (Oyster Point), heading back in.                        |"
-    echo -e "|                                                                                         |             (requires a NodeJS WebSocket server to be running)                          |"
+    echo -e "|                                                                                         |             (may require a NodeJS WebSocket server to be running, check the yaml)       |"
     echo -e "|  ${RED}9e${NC}. Replay logged sailing data (Bora-Bora - Tongareva), forwarders TCP, WS, GPSd       |  ${RED}9f${NC}. Replay logged sailing data (Bora-Bora - Tongareva), ANSI Console                   |"
     echo -e "| ${RED}10${NC}. Full Nav Server Home Page. NMEA, Tides, Weather Wizard, Almanacs, etc. Data replay. | ${RED}11${NC}. Same as 10, with proxy.                                                             |"
     echo -e "|     - See or modify nmea.mux.properties for details.                                    |     - See or modify nmea.mux.properties for details.                                    |"
