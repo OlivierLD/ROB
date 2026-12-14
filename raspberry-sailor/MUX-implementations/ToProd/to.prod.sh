@@ -182,6 +182,9 @@ else
       if [[ "${GO_FOR_IT}" == "false" ]]; then echo -en "Hit return..."; read DUMMY; fi
       cp -rf * ${TO_PROD_DIR}/${distdir}/web
       cp ${SMALL_DIR}/web/index.star.wars.html ${TO_PROD_DIR}/${distdir}/web/index.html
+      # Add the (minmal) doc
+      mkdir ${TO_PROD_DIR}/${distdir}/web/doc
+      cp -rf ${SMALL_DIR}/web/doc/*  ${TO_PROD_DIR}/${distdir}/web/doc
     popd
   popd
 fi
