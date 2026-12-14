@@ -72,7 +72,7 @@
 			document.body.style.cursor = 'default';
 			console.log('Received the file name %s', value);
 			messManager('Requested document ' + value + ' is ready.');
-			document.getElementById("doc-url").innerHTML = "<a href='" + "." + value + "' target='pdf'>here</a>!";
+			document.getElementById("doc-url").innerHTML = "<a href='" + "/web/" + value + "' target='pdf'>here</a>!"; // web folder must exist.
 			document.getElementById("doc-url").className = '';
 
 		};

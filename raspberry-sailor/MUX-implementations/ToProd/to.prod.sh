@@ -182,7 +182,7 @@ else
       if [[ "${GO_FOR_IT}" == "false" ]]; then echo -en "Hit return..."; read DUMMY; fi
       cp -rf * ${TO_PROD_DIR}/${distdir}/web
       cp ${SMALL_DIR}/web/index.star.wars.html ${TO_PROD_DIR}/${distdir}/web/index.html
-      # Add the (minmal) doc
+      # Add the (minimal) doc
       mkdir ${TO_PROD_DIR}/${distdir}/web/doc
       cp -rf ${SMALL_DIR}/web/doc/*  ${TO_PROD_DIR}/${distdir}/web/doc
     popd
@@ -205,17 +205,33 @@ echo -e "Now in ${PWD}..."
 if [[ "${GO_FOR_IT}" == "false" ]]; then echo -en "Hit return..."; read DUMMY; fi
 find . -name '.DS_Store' -exec rm {} \;
 #
-if [[ "${OPTION}" == "BASIC" ]]; then
+ZIP_THE_WEB=Y
+if [[ "${OPTION}" == "BIG" ]]; then
+  # Do we create a web.zip ?
+  echo -en "Do we zip the web folder y|[n] ? > "
+  read REPLY
+  if [[ ! ${REPLY} =~ ^(yes|y|Y)$ ]]; then
+    echo -e "... Leaving the web folder unzipped."
+    ZIP_THE_WEB=N
+  fi
+fi
+#
+# if [[ "${OPTION}" == "BASIC" ]]; then
+if [[ "${ZIP_THE_WEB}" == "Y" ]]; then
   echo -e "Zipping from $(pwd) ..."
   zip -r ${TO_PROD_DIR}/${distdir}/web.zip *
   cd ..
+  echo -e "-------------------------------------------------"
   echo -e "web.zip created, removing the web folder."
   if [[ "${GO_FOR_IT}" == "false" ]]; then echo -en "Hit return..."; read DUMMY; fi
-  rm -r ${TO_PROD_DIR}/${distdir}/web
-  echo -e "web folder removed."
+  rm -r ${TO_PROD_DIR}/${distdir}/web/*  # Leave teh web folder, for generated pdf's.
+  echo -e "web folder content removed."
+  echo -e "-------------------------------------------------"
 else
   cd ..
+  echo -e "-------------------------------------------------"
   echo -e "NO web.zip created."
+  echo -e "-------------------------------------------------"
 fi
 if [[ "${GO_FOR_IT}" == "false" ]]; then echo -en "Hit return..."; read DUMMY; fi
 cd ${TO_PROD_DIR}
@@ -265,7 +281,7 @@ if [[ "${PACKAGE_PYTHON}" == "Y" ]]; then
   PYTHON_SRC_DIR=RaspberryPythonServers
   # TODO Make sure the Python resources were copied from NMEA-Parser...
   mkdir ${TO_PROD_DIR}/${distdir}/python
-  echo -e "Copying Python stuff from ../../${PYTHON_SRC_DIR}/python into ${TO_PROD_DIR}/${distdir}/python"
+  echo -e "Now copying Python stuff from ../../${PYTHON_SRC_DIR}/python into ${TO_PROD_DIR}/${distdir}/python"
   cp -R ${TO_PROD_DIR}/../../${PYTHON_SRC_DIR}/python/ ${TO_PROD_DIR}/${distdir}/python
   rm -rf ${TO_PROD_DIR}/${distdir}/python/__pycache__
   echo -e "Done with Python"
@@ -299,8 +315,13 @@ if [[ ${REPLY} =~ ^(yes|y|Y)$ ]]; then
       ./mux.sh nmea.mux.basics.yaml
     else
       echo -e "Once the server is started, from a browser reach"
-      echo -e "    http://localhost:9999/web/index.html"
-      echo -e "    http://localhost:9999/web/index.prod.html ..."
+      if [[ "${ZIP_THE_WEB}" == "Y" ]]; then
+        echo -e "    http://localhost:9999/zip/index.html"
+        echo -e "    http://localhost:9999/zip/index.prod.html ..."
+      else
+        echo -e "    http://localhost:9999/web/index.html"
+        echo -e "    http://localhost:9999/web/index.prod.html ..."
+      fi
       echo -e " or curl -X GET http://localhost:9999/oplist ..."
       echo -en "Hit return..."; read DUMMY
       #

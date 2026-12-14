@@ -66,7 +66,7 @@
 
 		let dataManager = function(value) { // Callback when tide data are ready
 			console.log('Received the file name %s', value);
-			document.getElementById("doc-url").innerHTML = ("<a href='" + "." + value + "' target='pdf'>here</a>!");
+			document.getElementById("doc-url").innerHTML = ("<a href='" + "/web/" + value + "' target='pdf'>here</a>!");
 		};
 
 		let getStarted = function() {
