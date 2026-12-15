@@ -11,7 +11,16 @@ channels:
   - type: serial
     port: /dev/tty.usbmodem14201
     baudrate: 4800
+    active: false
     verbose: false
+  - type: file
+    filename: /dev/ttyACM0
+    # sentence.filters: ~GGA,~GSV,~GSA
+    active: true
+    verbose: false
+    description: "Reads a GPS. => Requires a 'stty -F /dev/ttyACM0 raw 4800 cs8 clocal'"
 forwarders:
   - type: "tcp"
     port: 7002
+    active: false
+    verbose: false

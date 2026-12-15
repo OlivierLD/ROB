@@ -327,7 +327,8 @@ while [[ "${GO}" == "true" ]]; do
 	        displayHelp ${HELP_ON} ${PROP_FILE} ${URL_OPTION_3}
 	        ;;
 	      "4")
-	        PROP_FILE=mux-configs/nmea.mux.gps.properties
+	        # PROP_FILE=mux-configs/nmea.mux.gps.properties
+	        PROP_FILE=mux-configs/nmea.mux.gps.yaml
 	      	displayHelp ${HELP_ON} ${PROP_FILE} ${URL_OPTION_4}
 	        ;;
 	      "5")
@@ -652,7 +653,9 @@ while [[ "${GO}" == "true" ]]; do
 	    GO=false
 	    ;;
 	  "4")
-	    PROP_FILE=mux-configs/nmea.mux.gps.properties
+	    # PROP_FILE=mux-configs/nmea.mux.gps.properties
+	    PROP_FILE=mux-configs/nmea.mux.gps.yaml
+	    stty -F /dev/ttyACM0 raw 4800 cs8 clocal > stty.log
 	    echo -e "Launching Nav Server with ${PROP_FILE}"
       # Ask to launch a browser in interactive mode (and not provided already)
       if [[ "${INTERACTIVE}" == "Y" ]] && [[ "${LAUNCH_BROWSER}" == "N" ]] && [[ "${LNCH_BRWSR_PROVIDED}" == "N" ]]; then
