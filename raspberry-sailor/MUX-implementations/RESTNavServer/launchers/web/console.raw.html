@@ -268,6 +268,11 @@
       let value = `CMG   : ${val.toFixed(0)}&deg;`;
       document.getElementById('cmg-value').innerHTML = value;
     });
+    events.subscribe('depth', function(val) {
+      if (true || VERBOSE) console.log(`DBT: ${val}`);
+      let value = `${val.toFixed(2)} m`;
+      document.getElementById('dbt-value').innerHTML = value;
+    });
     events.subscribe('leeway', function(val) {
       if (VERBOSE) console.log(`LEEWAY: ${val}`);
       let value = `Leeway: ${val.toFixed(0)}&deg;`;
@@ -446,11 +451,10 @@
           <div class="small-cell-value" id="cmg-value">CMG   : - </div>
           <div class="small-cell-value" id="leeway-value">Leeway: -</div>
         </div>
-        <!--div id="cdr" class="one-cell-display" style="display: grid;">
-          <div class="cell-label">CSP</div>
-          <div class="cell-value" id="csp-value">00.00 kt</div>
-        </div-->
-
+        <div id="dbt" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">DBT</div>
+          <div class="cell-value" id="dbt-value">00.00 m</div>
+        </div>
         <!-- End of cells -->
       </div>
     </div>
