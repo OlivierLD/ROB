@@ -224,13 +224,13 @@ if [[ "${ZIP_THE_WEB}" == "Y" ]]; then
   echo -e "-------------------------------------------------"
   echo -e "web.zip created, removing the web folder."
   if [[ "${GO_FOR_IT}" == "false" ]]; then echo -en "Hit return..."; read DUMMY; fi
-  rm -r ${TO_PROD_DIR}/${distdir}/web/*  # Leave teh web folder, for generated pdf's.
-  echo -e "web folder content removed."
+  rm -r ${TO_PROD_DIR}/${distdir}/web/*  # Leave the web folder, for generated pdf's.
+  echo -e "web folder CONTENT removed."
   echo -e "-------------------------------------------------"
 else
   cd ..
   echo -e "-------------------------------------------------"
-  echo -e "NO web.zip created."
+  echo -e "NO web.zip created. Web folder's content remains."
   echo -e "-------------------------------------------------"
 fi
 if [[ "${GO_FOR_IT}" == "false" ]]; then echo -en "Hit return..."; read DUMMY; fi
@@ -332,7 +332,7 @@ if [[ ${REPLY} =~ ^(yes|y|Y)$ ]]; then
   echo -en "Hit return..."; read DUMMY
 fi
 #
-echo -en "Can we drop the ${distdir} directory ? > "
+echo -en "Can we drop the ${distdir} directory ? y|[n] > "
 read REPLY
 if [[ ${REPLY} =~ ^(yes|y|Y)$ ]]; then
   echo -e "Ok, moving on, dropping ${distdir}."

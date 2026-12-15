@@ -6,11 +6,11 @@
     <title>GPS/Leaflet Demo</title>
     <link rel="icon" type="image/jpg" href="icons/palm.04.jpg">
     <style>
-      * { font-family:tahoma; font-size:12px; padding:0px; margin:0px; }
+      * { font-family:tahoma; font-size:16px; padding:0px; margin:0px; }
       p { line-height:18px; }
     </style>
 
-    <link rel="icon" type="image/ico" href="icons/palm.01.ico">
+    <!--link rel="icon" type="image/ico" href="icons/palm.01.ico"-->
 
     <!--
      | Requires the leafletjs resources to be in a "leaflet" directory under "web" if you want them locally
@@ -22,8 +22,11 @@
     <!--link rel="stylesheet" href="https://unpkg.com/leaflet@1.0.3/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.0.3/dist/leaflet.js"></scrip-->
 
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.6.0/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.6.0/dist/leaflet.js"></script>
+    <!--link rel="stylesheet" href="https://unpkg.com/leaflet@1.6.0/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.6.0/dist/leaflet.js"></script-->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+
     <script type="text/javascript" src="widgets/CompassRose.js"></script>
     <script type="text/javascript" src="widgets/SatellitesPlotter.js"></script>
     <script type="text/javascript" src="widgets/AnalogDisplay.js"></script>
@@ -41,11 +44,23 @@
     </table>
     <table cellspacing="10" border="0">
       <tr>
-        <td valign="top"><div id="mapid" style="width: 800px; height: 400px;"></div></td>
+        <td>
+            <div>
+              Layers:
+              <input type="checkbox" id="with-sat" onchange="setLayers();">Sat Picture
+              <input type="checkbox" id="with-street-map" onchange="setLayers();" checked>Street Map
+              <input type="checkbox" id="with-open-sea-map" onchange="setLayers();" checked>OpenSeaMap
+              <input type="checkbox" id="with-open-sea-map-depth" onchange="setLayers();">OpenSeaMap Depth
+            </div>
+            <div><small>Play with layers. Last checked on top! Zoom In to see OpenSeaMap details.</small></div>
+        </td>
+      </tr>
+      <tr>
+        <td valign="top"><div id="mapid" style="width: 1024px; height: 600px;"></div></td>
         <td valign="top">
           <canvas id="satCanvas" width="240" height="240" title="Satellites in sight"></canvas>
           <br>
-          <textarea id="raw-json" placeholder="Raw Data" style="width: 100%; font-family: Courier" rows="10"></textarea>
+          <textarea id="raw-json" placeholder="Raw Data" style="width: 100%; font-family: Courier" rows="19"></textarea>
         </td>
         <td rowspan="4" valign="top">
           <div id="satData"></div>
@@ -87,6 +102,47 @@
       let polyline;
       let lastLatlng;
 
+      let satTiles;
+      let tilesOSM;
+      let tileOpenSeaMap;
+      let tileMarineProfile;
+
+      function setLayers() {
+          let satCB = document.getElementById("with-sat");
+          let smCB  = document.getElementById("with-street-map");
+          let osmCB  = document.getElementById("with-open-sea-map");
+          let osmDepthCB = document.getElementById("with-open-sea-map-depth");
+
+          if (satCB.checked) {
+              satTiles.addTo(leafletMap);
+          } else {
+              leafletMap.removeLayer(satTiles);
+          }
+
+          if (smCB.checked) {
+              if (satCB.checked) {
+                  tilesOSM.setOpacity(0.5);
+              } else {
+                  tilesOSM.setOpacity(1.0);
+              }
+              tilesOSM.addTo(leafletMap);
+          } else {
+              leafletMap.removeLayer(tilesOSM);
+          }
+
+          if (osmCB.checked) {
+              tileOpenSeaMap.addTo(leafletMap);
+          } else {
+              leafletMap.removeLayer(tileOpenSeaMap);
+          }
+
+          if (osmDepthCB.checked) {
+              tileMarineProfile.addTo(leafletMap);
+          } else {
+              leafletMap.removeLayer(tileMarineProfile);
+          }
+      }
+
       (() => {
         statusFld = document.getElementById("status");
         satData = document.getElementById("satData");
@@ -94,17 +150,35 @@
 
         leafletMap = L.map('mapid').setView([37.7491332457, -122.5069999], 8);
 
-     /* L.tileLayer('https://api.tiles.mapbox.com/v4/{id}/{z}/{x}/{y}.png?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw', {
-          maxZoom: 20,
-          attribution: 'Map data &copy; <a href="http://openstreetmap.org">OpenStreetMap</a> contributors, ' +
-                  '<a href="http://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>, ' +
-                  'Imagery � <a href="http://mapbox.com">Mapbox</a>',
-          id: 'mapbox.streets'
-        }).addTo(leafletMap); */
+        // Sat Pic
+        let mbAttr = 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community';
+        let mbUrl = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        satTiles = L.tileLayer(mbUrl, {
+            maxZoom: 19,
+            attribution: mbAttr
+        }); // .addTo(leafletMap);
+
+        // Open Street Map
+        tilesOSM = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+            opacity: 1 // 0.5
         }).addTo(leafletMap);
+
+        // Open Sea Map
+        tileOpenSeaMap = L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', {
+            attribution: 'Map data: &copy; <a href="https://www.openseamap.org">OpenSeaMap</a> contributors, with <a href="https://olivierld.github.io/" target="OS">OlivSoft</a>&apos;s contribution!'
+        }).addTo(leafletMap);
+
+        // Marine Profile Layer, depth
+        tileMarineProfile = L.tileLayer.wms('https://geoserver.openseamap.org/geoserver/gwc/service/wms', {
+            layers: 'gebco2021:gebco_2021',
+            format: 'image/png',
+            transparent: true,
+            version: '1.1.1',
+            attribution: 'Marine Profile Data &copy; OpenSeaMap'
+        }); // .addTo(leafletMap);
 
         rose = new CompassRose('roseCanvas', 400, 50);
         displayBSP = new AnalogDisplay('bspCanvas', 100,   15,  5,  1);
