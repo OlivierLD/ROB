@@ -56,7 +56,7 @@ function onMessage(json) {
 		    // Bam
 		    console.error(absorb);
 		}
-		// plotPositionOnChart({lat: json.Position.lat, lng: json.Position.lng});
+		plotPositionOnChart({lat: json.Position.lat, lng: json.Position.lng});
 	}
 	try {
 		let fixDate = document.getElementById("fixdate");
