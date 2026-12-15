@@ -8,11 +8,11 @@ context:
   http.port: 9999
   init.cache: true
 channels:
-  - type: serial
-    port: /dev/tty.usbmodem14201
-    baudrate: 4800
-    active: false
-    verbose: false
+#  - type: serial
+#    port: /dev/tty.usbmodem14201
+#    baudrate: 4800
+#    active: false
+#    verbose: false
   - type: file
     filename: /dev/ttyACM0
     # sentence.filters: ~GGA,~GSV,~GSA
