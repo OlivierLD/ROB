@@ -8,6 +8,11 @@
     <style>
       * { font-family:tahoma; font-size:16px; padding:0px; margin:0px; }
       p { line-height:18px; }
+
+      .left {
+        font-family: Courier;
+        font-size: 10px;
+      }
     </style>
 
     <!--link rel="icon" type="image/ico" href="icons/palm.01.ico"-->
@@ -58,9 +63,16 @@
       <tr>
         <td valign="top"><div id="mapid" style="width: 1024px; height: 600px;"></div></td>
         <td valign="top">
-          <canvas id="satCanvas" width="240" height="240" title="Satellites in sight"></canvas>
+          <div style="border: 2px solid black; border-radius: 5px;">
+            <div style="padding-left: 10px; color: black; text-align: left; font-style: italic;">Mouse Position</div>
+            <div style="display: grid; grid-template-columns: 50% 50%;">
+              <div id="curr-pos" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
+              <div id="curr-pos-raw" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
+            </div>
+          </div>
+          <canvas id="satCanvas" width="250" height="250" title="Satellites in sight"></canvas>
           <br>
-          <textarea id="raw-json" placeholder="Raw Data" style="width: 100%; font-family: Courier" rows="19"></textarea>
+          <textarea id="raw-json" placeholder="Raw Data" style="width: 100%; font-family: Courier" rows="15"></textarea>
         </td>
         <td rowspan="4" valign="top">
           <div id="satData"></div>
@@ -226,6 +238,35 @@
           leafletMap.setView(lastLatlng);
         }
       };
+
+      leafletMap.addEventListener('mousemove', (event) => {
+        // let lat = Math.round(event.latlng.lat * 100000) / 100000;
+        // let lng = Math.round(event.latlng.lng * 100000) / 100000;
+        let lat = event.latlng.lat;
+        let lng = event.latlng.lng;
+        while (lng > 180) {
+            lng -= 360;
+        }
+        while (lng < -180) {
+            lng += 360;
+        }
+        if (true) {
+            document.getElementById('curr-pos').innerHTML = `<span class="left">${decToSex(lat, "NS")}</span><br/><span class="left">${decToSex(lng, "EW")}</span>`;
+            document.getElementById('curr-pos-raw').innerHTML = `<span class="left">${lat}</span><br/><span class="left">${lng}</span>`;
+        }
+
+        if (true) {
+            if (tooltip != null) {
+                osmap.removeLayer(tooltip);
+            }
+            tooltip = L.tooltip()
+                        .setLatLng(L.latLng([lat, lng]))
+                        .setContent(`${decToSex(lat, "NS")}<br/>${decToSex(lng, "EW")}`)
+                        .addTo(osmap);
+        }
+
+    });
+
     </script>
 
     <script type="text/javascript">
