@@ -29,6 +29,7 @@ Data are fetched from the `NMEA Data Cache` using REST Requests.
 Build, run, watch:
 - `../../../gradlew shadowJar`
 - `./mux.sh nmea.mux.replay.big.log.yaml`
+  - or also `./mux.sh nmea.mux.bora.tgrva.yaml`
 - then reach <http://localhost:8080/web/basic.html> in your browser.
 - and also <http://localhost:8080/web/index.html>, and <http://localhost:8080/web/admin.html>.
 

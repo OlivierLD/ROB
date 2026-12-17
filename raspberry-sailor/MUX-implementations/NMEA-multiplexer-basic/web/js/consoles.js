@@ -139,12 +139,14 @@ let switchLanguage = (langToUse) => {
                 flagElement.alt = "US Flag";
                 flagElement.title = "Switch to English";
             });
+		    document.querySelector('html').lang = 'fr';
         } else {
             document.querySelectorAll("#lang-flag").forEach(flagElement => {
                 flagElement.src = "./france.gif";
                 flagElement.alt = "Drapeau français";
                 flagElement.title = "En français";
             });
+		    document.querySelector('html').lang = 'en';
         }
     } else { // Flip language
         if (currentLang === "FR") { // Then switch to EN
@@ -153,6 +155,7 @@ let switchLanguage = (langToUse) => {
                 flagElement.alt = "Drapeau français";
                 flagElement.title = "En français";
             });
+    		document.querySelector('html').lang = 'en';
             currentLang = "EN";
         } else {
             document.querySelectorAll("#lang-flag").forEach(flagElement => {
@@ -160,6 +163,7 @@ let switchLanguage = (langToUse) => {
                 flagElement.alt = "US Flag";
                 flagElement.title = "Switch to English";
             });
+		    document.querySelector('html').lang = 'fr';
             currentLang = "FR";
         }
     }

@@ -130,10 +130,12 @@ let getQueryParameterByName = (name, url) => {
 let switchLanguage = (lang) => {
 	switch (lang) {
 		case 'FR':
+		  document.querySelector('html').lang = 'fr';
 		  document.getElementById("en-content").style.display = 'none'
 		  document.getElementById("fr-content").style.display = 'block'
 		  break;
 		default: // EN
+		  document.querySelector('html').lang = 'en';
 		  document.getElementById("en-content").style.display = 'block'
 		  document.getElementById("fr-content").style.display = 'none'
 		  break;

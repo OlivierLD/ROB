@@ -25,6 +25,10 @@ body {
     padding-top: 60px;
 }
 
+.sidenav-open {
+    width: 350px;
+}
+
 .sidenav a {
     padding: 8px 8px 8px 32px;
     text-decoration: none;
@@ -58,13 +62,22 @@ body {
 	font-style: italic;
 }
 
-@media screen and (max-width: 600px) { /*(max-height: 600px) {*/
+@media screen and (width < 1000px) { /*(max-height: 600px) {*/
   .sidenav {
     padding-top: 15px;
     font-size: 50px;
   }
+  .sidenav .closebtn {
+    font-size: 48px;
+  }
   .sidenav a {
   	font-size: 50px;
+  }
+  .sidenav-open {
+    width: 550px;
+  }
+  .description {
+    font-size: 40px;
   }
   body {
   	font-size: 50px;
@@ -135,11 +148,12 @@ h2 span {
 	<script type="text/javascript">
         
 let openNav = function() {
-    document.getElementById("side-nav").style.width = "350px";
+    document.getElementById("side-nav").classList.toggle('sidenav-open'); // .style.width = "350px"; // Not the same depending on screen width !
 };
 
 let closeNav = function() {
-    document.getElementById("side-nav").style.width = "0";
+    document.getElementById("side-nav").classList.toggle('sidenav-open');
+    // document.getElementById("side-nav").style.width = "0";
 };
 	</script>
 </body>
