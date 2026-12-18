@@ -38,7 +38,7 @@ forwarders:
   - type: nmea-cache-publisher
     between-loops: 1  # in seconds
     rest.protocol: http
-    rest.machine-name: localhost   # The machine to send the stop-signal to
+    rest.machine-name: localhost   # The machine to send the cache or stop-signal to
     # rest.machine-name: 192.168.1.103
     rest.port: 8080
     rest.resource: /eink2-13/nmea-data

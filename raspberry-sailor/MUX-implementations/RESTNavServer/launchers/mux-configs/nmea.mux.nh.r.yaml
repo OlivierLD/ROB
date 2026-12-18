@@ -14,11 +14,14 @@ context:
   deviation.file.name: "dp_2011_04_15.csv"
   max.leeway: 10.0
   damping: 30
+  markers.list:
+    - markers: mux-configs/markers/markers.nuku-hiva.yaml
 channels:
   - type: file
     filename: ./sample.data/logged.data.zip
     zip: true
     path.in.zip: 2010-11-08.Nuku-Hiva-Tuamotu.nmea
+    active: true
     verbose: false
 forwarders:
 #  - type: console
