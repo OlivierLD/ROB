@@ -148,6 +148,7 @@ def button_listener(button, state) -> None:
         print(f"(button_listener) Current index in list is now {current_value}")
 
 
+# TODO Implement long-click and double-click
 def button_manager(button, callback) -> None:
     global keep_looping
     global screen_saver_on
