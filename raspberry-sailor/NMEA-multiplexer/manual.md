@@ -1524,6 +1524,7 @@ HTTP server serving the REST requests can also serve HTML requests, and behave l
 
 #### Other resources
 - [Case Studies](./casestudy.md)
+- [Several configurations](../MUX-implementations/NMEA-multiplexer-basic/USE_CASES.md)
 
 -----------------
 See the code for more details. _This_ is Open Source 😜  

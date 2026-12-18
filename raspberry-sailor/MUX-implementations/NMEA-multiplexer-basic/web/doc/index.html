@@ -199,7 +199,7 @@
 	</style>
 
     <style type="text/css">
-		body, li, address, * {
+		body, li, address, pre, * {
             font-weight: normal;
             font-size: 1.1rem;
 		}
@@ -244,7 +244,6 @@
 	</style>
 
 </head>
-
 
 <section id="en-content" style="display: none;">
     <div style="display: grid; grid-template-columns: auto auto;">
@@ -293,7 +292,28 @@
             </li>
             <li>Keep the runtime energy consumption as small as possible</li>
             <li>Keep the cost of the hardware as low as possible</li>
-            <li>Keep it as compliant as possible with existing standards (vast topic!), to allow communication with the outside world</li>
+            <li>Keep it as compliant as possible with existing standards (vast topic!), to allow communication with the outside world (TCP, UDP, REST, etc)</li>
+        </ul>
+    </div>
+
+    <div>
+        <h2 class="custom-green">System access</h2>
+        This is not user-friendly, but it can be useful. And it is available, unless explicitly removed.<br/>
+        <i>Si no me conoces, no me toques !</i> (If you do not know me, do not touch me!)
+        <ul>
+            <li>
+                SSH (Secured SHell). From another machine (like a laptop), this connects you to a terminal on the remote machine (the Raspberry Pi).
+                <pre>
+$ ssh pi@192.168.10.50
+. . .
+                </pre>
+            </li>
+            <li>
+                SCP (Secured CoPy). Copy (in or out) file(s) between remote and local machine.
+                <pre>
+$ scp -r pi@192.168.10.50:~/nmea-dist/logged/* .
+                </pre>
+            </li>
         </ul>
     </div>
     <div>
@@ -362,14 +382,34 @@
                 <ul>
                     <li>Toutes les interfaces utilisateur sont implémentées en HTML et dans les technologies associées, et servies par un serveur HTTP (et REST) intégré.
                         entièrement écrit pour répondre aux requêtes liées au Multiplexeur.</li>
-                    <li>Si vous possédez un téléphone portable, une tablette ou un ordinateur portable, vous disposez probablement d'un navigateur (Chrome, Firefox, Edge, etc.).
+                    <li>Si vous possédez un téléphone portable, une tablette ou un ordinateur portable, vous disposez probablement d'un navigateur (Chrome, Firefox, Edge, etc.),
                         et c'est tout ce dont vous avez besoin pour accéder aux interfaces utilisateur vous permettant de visualiser tout ce dont vous avez besoin depuis le multiplexeur.</li>
                     <li>Les composants utilisés ici sont 100 % conformes aux standards du W3C (HTML5, CSS3, ES6, WebComponents,...) et n'utilisent absolument <b><i>AUCUNE</i></b> librairie externe.</li>
                 </ul>
             </li>
             <li>Réduire au maximum la consommation d'énergie lors de l'exécution</li>
             <li>Maintenir le coût du matériel aussi bas que possible.</li>
-            <li>Rester aussi conforme que possible aux normes existantes (vaste sujet !), afin de permettre la communication avec l'extérieur.</li>
+            <li>Rester aussi conforme que possible aux normes existantes (vaste sujet !), afin de permettre la communication avec l'extérieur (TCP, UDP, REST, etc).</li>
+        </ul>
+    </div>
+    <div>
+        <h2 class="custom-green">Acc&egrave;s au Syst&egrave;me</h2>
+        Ceci n'est pas tr&egrave;s convivial, mais peut &ecirc;tre utile.. Et c'est disponible, sauf si explicitement supprim&eacute;.<br/>
+        <i>Si no me conoces, no me toques !</i> (Si tu ne me connais pas, tu ne me touches pas&nbsp;!)
+        <ul>
+            <li>
+                SSH (Secured SHell). D'une autre machine (comme un laptop), ceci vous connecte &agrave; un terminal sur une machine distante (comme le Raspberry Pi).
+                <pre>
+$ ssh pi@192.168.10.50
+. . .
+                </pre>
+            </li>
+            <li>
+                SCP (Secured CoPy). Copie (dans les deux sens) des fichiers entre une machine locale et une machine distante.
+                <pre>
+$ scp -r pi@192.168.10.50:~/nmea-dist/logged/* .
+                </pre>
+            </li>
         </ul>
     </div>
     <div>
@@ -387,7 +427,7 @@
         </ul>
     </div>
     <div>
-        <h3 class="custom-green">Liens externes (nécessite une connexion Internet)</h3>
+        <h3 class="custom-green">Liens externes (nécessitent une connexion Internet)</h3>
         <ul>
             <li><a class="custom-green" href="https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/MUX-implementations/RESTNavServer/README.md" target="_blank">Mux Doc</a></li>
             <li><a class="custom-green" href="https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/NMEA-multiplexer/manual.md" target="_blank">Mux Manual</a> (en anglais)</li>
