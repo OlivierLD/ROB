@@ -1,0 +1,79 @@
+#
+# Generated Fri Dec 18 2026 20:28:44 GMT+0100 (Central European Standard Time)
+#
+borders:
+  - border-name: "Rangiroa"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: -14.971900436842777
+        longitude: -147.62620925903323
+      - rank: 2
+        latitude: -15.217607480701806
+        longitude: -147.3307800292969
+      - rank: 3
+        latitude: -15.234171051278274
+        longitude: -147.32048034667972
+      - rank: 4
+        latitude: -15.242121102078473
+        longitude: -147.27653503417972
+      - rank: 5
+        latitude: -15.225558157227768
+        longitude: -147.2428894042969
+      - rank: 6
+        latitude: -15.279217362695253
+        longitude: -147.21199035644534
+      - rank: 7
+        latitude: -15.284930266632687
+        longitude: -147.26760864257815
+      - rank: 8
+        latitude: -15.321522275439765
+        longitude: -147.31018066406253
+      - rank: 9
+        latitude: -15.321356715146365
+        longitude: -147.36030578613284
+      - rank: 10
+        latitude: -15.310926152484328
+        longitude: -147.38965988159183
+      - rank: 11
+        latitude: -15.316389845403837
+        longitude: -147.48115539550784
+      - rank: 12
+        latitude: -15.239471118534402
+        longitude: -147.6157379150391
+      - rank: 13
+        latitude: -15.250070852311827
+        longitude: -147.73796081542972
+      - rank: 14
+        latitude: -15.207834362973022
+        longitude: -147.8134918212891
+      - rank: 15
+        latitude: -15.17006280340254
+        longitude: -147.90069580078128
+      - rank: 16
+        latitude: -15.13029597231275
+        longitude: -147.93743133544925
+      - rank: 17
+        latitude: -15.06101759740868
+        longitude: -147.93743133544925
+      - rank: 18
+        latitude: -15.005479173500854
+        longitude: -147.89176940917972
+      - rank: 19
+        latitude: -14.918578202803706
+        longitude: -147.84851074218753
+      - rank: 20
+        latitude: -14.93516507560736
+        longitude: -147.77984619140628
+      - rank: 21
+        latitude: -14.943126319719273
+        longitude: -147.70706176757815
+markers:
+  - label: "Tiputa"
+    latitude: -14.972024812251808
+    longitude: -147.628870010376
+    type: default
+  - label: "Avatoru"
+    latitude: -14.940845785165108
+    longitude: -147.71229743957522
+    type: default

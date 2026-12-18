@@ -16,6 +16,7 @@ context:
   damping: 30
   markers.list:
     - markers: mux-configs/markers/markers.nuku-hiva.yaml
+    - markers: mux-configs/markers/markers.rangiroa.yaml
 channels:
   - type: file
     filename: ./sample.data/logged.data.zip
