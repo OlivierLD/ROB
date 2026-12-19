@@ -1,0 +1,117 @@
+#
+# Generated Sat Dec 19 2026 15:28:36 GMT+0100 (Central European Standard Time)
+#
+borders:
+  - border-name: "Honolulu"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: 21.57380331806443
+        longitude: -158.28140258789065
+      - rank: 2
+        latitude: 21.587850568754245
+        longitude: -158.1083679199219
+      - rank: 3
+        latitude: 21.68741921777021
+        longitude: -158.03009033203125
+      - rank: 4
+        latitude: 21.711662713668247
+        longitude: -157.96829223632815
+      - rank: 5
+        latitude: 21.525265977956906
+        longitude: -157.8392028808594
+      - rank: 6
+        latitude: 21.50306751132946
+        longitude: -157.85465240478518
+      - rank: 7
+        latitude: 21.453547937020918
+        longitude: -157.8168869018555
+      - rank: 8
+        latitude: 21.42414771483351
+        longitude: -157.79594421386722
+      - rank: 9
+        latitude: 21.41455940542162
+        longitude: -157.78289794921878
+      - rank: 10
+        latitude: 21.425106511152265
+        longitude: -157.76401519775393
+      - rank: 11
+        latitude: 21.445878885015052
+        longitude: -157.77774810791018
+      - rank: 12
+        latitude: 21.462175138370323
+        longitude: -157.76607513427737
+      - rank: 13
+        latitude: 21.456743256313636
+        longitude: -157.7231597900391
+      - rank: 14
+        latitude: 21.418394804719878
+        longitude: -157.74238586425784
+      - rank: 15
+        latitude: 21.401134715004922
+        longitude: -157.7355194091797
+      - rank: 16
+        latitude: 21.38003628223611
+        longitude: -157.7066802978516
+      - rank: 17
+        latitude: 21.351260790104988
+        longitude: -157.70633697509768
+      - rank: 18
+        latitude: 21.310006065681044
+        longitude: -157.64797210693362
+      - rank: 19
+        latitude: 21.297851300364446
+        longitude: -157.64865875244143
+      - rank: 20
+        latitude: 21.258821313974902
+        longitude: -157.7077102661133
+      - rank: 21
+        latitude: 21.27833760146653
+        longitude: -157.70908355712893
+      - rank: 22
+        latitude: 21.283776105685106
+        longitude: -157.7241897583008
+      - rank: 23
+        latitude: 21.258501353280636
+        longitude: -157.7949142456055
+      - rank: 24
+        latitude: 21.25754146702697
+        longitude: -157.81654357910156
+      - rank: 25
+        latitude: 21.297211548022535
+        longitude: -157.8841781616211
+      - rank: 26
+        latitude: 21.325677831020226
+        longitude: -157.8941345214844
+      - rank: 27
+        latitude: 21.312244991710884
+        longitude: -157.9154205322266
+      - rank: 28
+        latitude: 21.305528111237457
+        longitude: -157.91130065917972
+      - rank: 29
+        latitude: 21.302329488780998
+        longitude: -157.9487228393555
+      - rank: 30
+        latitude: 21.318321904588437
+        longitude: -157.96142578125003
+      - rank: 31
+        latitude: 21.318002073338626
+        longitude: -157.97721862792972
+      - rank: 32
+        latitude: 21.29497239289695
+        longitude: -158.1025314331055
+      - rank: 33
+        latitude: 21.379556737036964
+        longitude: -158.17840576171878
+      - rank: 34
+        latitude: 21.47032258184854
+        longitude: -158.23059082031253
+      - rank: 35
+        latitude: 21.543150044902468
+        longitude: -158.23883056640628
+markers:
+  - label: "Honoluu"
+    latitude: 21.29913079669394
+    longitude: -157.87010192871097
+    type: default

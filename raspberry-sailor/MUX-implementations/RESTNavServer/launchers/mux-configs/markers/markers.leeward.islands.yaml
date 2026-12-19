@@ -1,0 +1,1325 @@
+#
+# Generated Sat Dec 19 2026 12:55:34 GMT+0100 (Central European Standard Time)
+#
+borders:
+  - border-name: "Tahiti"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: -17.494442439871335
+        longitude: -149.49302673339847
+      - rank: 2
+        latitude: -17.508194514707142
+        longitude: -149.47036743164065
+      - rank: 3
+        latitude: -17.517361986216436
+        longitude: -149.40444946289065
+      - rank: 4
+        latitude: -17.54224278890785
+        longitude: -149.3680572509766
+      - rank: 5
+        latitude: -17.544861622189853
+        longitude: -149.3467712402344
+      - rank: 6
+        latitude: -17.574320887786584
+        longitude: -149.31175231933597
+      - rank: 7
+        latitude: -17.612283531613894
+        longitude: -149.3028259277344
+      - rank: 8
+        latitude: -17.648275216099957
+        longitude: -149.31243896484378
+      - rank: 9
+        latitude: -17.721545126833544
+        longitude: -149.30694580078128
+      - rank: 10
+        latitude: -17.74051192640698
+        longitude: -149.25956726074222
+      - rank: 11
+        latitude: -17.737241931787548
+        longitude: -149.2314147949219
+      - rank: 12
+        latitude: -17.756207069329303
+        longitude: -149.1593170166016
+      - rank: 13
+        latitude: -17.784977921813393
+        longitude: -149.12773132324222
+      - rank: 14
+        latitude: -17.824203433903612
+        longitude: -149.12498474121097
+      - rank: 15
+        latitude: -17.875183691417657
+        longitude: -149.14970397949222
+      - rank: 16
+        latitude: -17.882372039041343
+        longitude: -149.1874694824219
+      - rank: 17
+        latitude: -17.859499014379264
+        longitude: -149.25476074218753
+      - rank: 18
+        latitude: -17.828779181645388
+        longitude: -149.29527282714847
+      - rank: 19
+        latitude: -17.76863141454526
+        longitude: -149.3131256103516
+      - rank: 20
+        latitude: -17.745662046859966
+        longitude: -149.33235168457034
+      - rank: 21
+        latitude: -17.738795186675542
+        longitude: -149.31879043579104
+      - rank: 22
+        latitude: -17.734871148360117
+        longitude: -149.3251419067383
+      - rank: 23
+        latitude: -17.729638963575272
+        longitude: -149.32050704956058
+      - rank: 24
+        latitude: -17.73389012535088
+        longitude: -149.33269500732425
+      - rank: 25
+        latitude: -17.746643005389448
+        longitude: -149.3387031555176
+      - rank: 26
+        latitude: -17.7553079055984
+        longitude: -149.34402465820315
+      - rank: 27
+        latitude: -17.773126853093462
+        longitude: -149.3987846374512
+      - rank: 28
+        latitude: -17.774598062973446
+        longitude: -149.41251754760745
+      - rank: 29
+        latitude: -17.77835776653408
+        longitude: -149.46916580200198
+      - rank: 30
+        latitude: -17.75236515634322
+        longitude: -149.55705642700198
+      - rank: 31
+        latitude: -17.741084169327326
+        longitude: -149.57868576049808
+      - rank: 32
+        latitude: -17.6903927111272
+        longitude: -149.58692550659183
+      - rank: 33
+        latitude: -17.634615581930966
+        longitude: -149.615592956543
+      - rank: 34
+        latitude: -17.614983157122715
+        longitude: -149.61696624755862
+      - rank: 35
+        latitude: -17.561964946102943
+        longitude: -149.6210861206055
+      - rank: 36
+        latitude: -17.544779784222595
+        longitude: -149.59465026855472
+      - rank: 37
+        latitude: -17.54592551240111
+        longitude: -149.582633972168
+      - rank: 38
+        latitude: -17.53921471575673
+        longitude: -149.56855773925784
+      - rank: 39
+        latitude: -17.533465329583912
+        longitude: -149.56993103027347
+      - rank: 40
+        latitude: -17.53285150534349
+        longitude: -149.57362174987796
+      - rank: 41
+        latitude: -17.529905120070758
+        longitude: -149.57529544830325
+      - rank: 42
+        latitude: -17.53256505332031
+        longitude: -149.57847118377688
+      - rank: 43
+        latitude: -17.535756921723873
+        longitude: -149.57460880279544
+      - rank: 44
+        latitude: -17.539153335372507
+        longitude: -149.5765829086304
+      - rank: 45
+        latitude: -17.537311914182474
+        longitude: -149.5802736282349
+      - rank: 46
+        latitude: -17.535675079646115
+        longitude: -149.57877159118655
+      - rank: 47
+        latitude: -17.534611129273816
+        longitude: -149.58023071289065
+      - rank: 48
+        latitude: -17.533424408032527
+        longitude: -149.57829952239993
+      - rank: 49
+        latitude: -17.5320739916565
+        longitude: -149.57932949066165
+      - rank: 50
+        latitude: -17.535061262885492
+        longitude: -149.5833206176758
+      - rank: 51
+        latitude: -17.534283758672586
+        longitude: -149.58400726318362
+      - rank: 52
+        latitude: -17.522088782829762
+        longitude: -149.56791400909427
+      - rank: 53
+        latitude: -17.52298911108426
+        longitude: -149.56744194030765
+      - rank: 54
+        latitude: -17.52871836803702
+        longitude: -149.57452297210696
+      - rank: 55
+        latitude: -17.53010973170564
+        longitude: -149.5727634429932
+      - rank: 56
+        latitude: -17.528268218682854
+        longitude: -149.56877231597903
+      - rank: 57
+        latitude: -17.52634484067822
+        longitude: -149.5679569244385
+      - rank: 58
+        latitude: -17.526222071177088
+        longitude: -149.56718444824222
+      - rank: 59
+        latitude: -17.528390986799316
+        longitude: -149.56619739532474
+      - rank: 60
+        latitude: -17.527818068211666
+        longitude: -149.56216335296634
+      - rank: 61
+        latitude: -17.52585376217524
+        longitude: -149.56203460693362
+      - rank: 62
+        latitude: -17.524503289438577
+        longitude: -149.55679893493655
+      - rank: 63
+        latitude: -17.524585136557235
+        longitude: -149.55388069152835
+      - rank: 64
+        latitude: -17.525485452425738
+        longitude: -149.5509195327759
+      - rank: 65
+        latitude: -17.526222071177088
+        longitude: -149.54898834228518
+      - rank: 66
+        latitude: -17.524298671480423
+        longitude: -149.5450830459595
+      - rank: 67
+        latitude: -17.520861055284335
+        longitude: -149.5432806015015
+      - rank: 68
+        latitude: -17.522538947515358
+        longitude: -149.54087734222415
+      - rank: 69
+        latitude: -17.522129706938237
+        longitude: -149.54023361206058
+      - rank: 70
+        latitude: -17.523188615036087
+        longitude: -149.53755140304568
+      - rank: 71
+        latitude: -17.52446748131256
+        longitude: -149.5367252826691
+      - rank: 72
+        latitude: -17.5253371052321
+        longitude: -149.53652143478396
+      - rank: 73
+        latitude: -17.52573610775321
+        longitude: -149.53548073768619
+      - rank: 74
+        latitude: -17.525091564782972
+        longitude: -149.53480482101443
+      - rank: 75
+        latitude: -17.52498925616443
+        longitude: -149.5342040061951
+      - rank: 76
+        latitude: -17.52443678862749
+        longitude: -149.53405380249026
+      - rank: 77
+        latitude: -17.5240480141672
+        longitude: -149.53329205513003
+      - rank: 78
+        latitude: -17.523693768292258
+        longitude: -149.5333752036095
+      - rank: 79
+        latitude: -17.52375003844134
+        longitude: -149.5342576503754
+      - rank: 80
+        latitude: -17.523642613596138
+        longitude: -149.53474849462512
+      - rank: 81
+        latitude: -17.523414975023496
+        longitude: -149.53484237194064
+      - rank: 82
+        latitude: -17.52321291357933
+        longitude: -149.534367620945
+      - rank: 83
+        latitude: -17.523131065841724
+        longitude: -149.53370511531833
+      - rank: 84
+        latitude: -17.523141296810948
+        longitude: -149.53301578760147
+      - rank: 85
+        latitude: -17.52331522319944
+        longitude: -149.53291922807696
+      - rank: 86
+        latitude: -17.523420090500167
+        longitude: -149.53292459249496
+      - rank: 87
+        latitude: -17.523678421884934
+        longitude: -149.5332571864128
+      - rank: 88
+        latitude: -17.52368097961957
+        longitude: -149.53332692384723
+      - rank: 89
+        latitude: -17.524026273465562
+        longitude: -149.53320086002353
+      - rank: 90
+        latitude: -17.523939310632926
+        longitude: -149.53223794698715
+      - rank: 91
+        latitude: -17.52398023432406
+        longitude: -149.53214138746262
+      - rank: 92
+        latitude: -17.524259026724344
+        longitude: -149.5321145653725
+      - rank: 93
+        latitude: -17.524340873953186
+        longitude: -149.53215748071673
+      - rank: 94
+        latitude: -17.524484106514805
+        longitude: -149.5315942168236
+      - rank: 95
+        latitude: -17.52349554376444
+        longitude: -149.52938675880435
+      - rank: 96
+        latitude: -17.52304538145186
+        longitude: -149.529322385788
+      - rank: 97
+        latitude: -17.52272822097016
+        longitude: -149.52863574028018
+      - rank: 98
+        latitude: -17.522226901658872
+        longitude: -149.5280456542969
+      - rank: 99
+        latitude: -17.52145957350029
+        longitude: -149.52768087387088
+      - rank: 100
+        latitude: -17.52087640192992
+        longitude: -149.52724099159244
+      - rank: 101
+        latitude: -17.52039553975177
+        longitude: -149.52609300613406
+      - rank: 102
+        latitude: -17.520733166520728
+        longitude: -149.5258677005768
+      - rank: 103
+        latitude: -17.52225759471772
+        longitude: -149.52593207359317
+      - rank: 104
+        latitude: -17.523086305344602
+        longitude: -149.52522397041324
+      - rank: 105
+        latitude: -17.523904781261333
+        longitude: -149.5229816436768
+      - rank: 106
+        latitude: -17.52357739133765
+        longitude: -149.5222628116608
+      - rank: 107
+        latitude: -17.52363621925811
+        longitude: -149.52142059803012
+      - rank: 108
+        latitude: -17.523820376103156
+        longitude: -149.5207124948502
+      - rank: 109
+        latitude: -17.524298671480423
+        longitude: -149.51946258544925
+      - rank: 110
+        latitude: -17.522088782829762
+        longitude: -149.5172739028931
+      - rank: 111
+        latitude: -17.522948187169607
+        longitude: -149.51534271240237
+      - rank: 112
+        latitude: -17.521597692808264
+        longitude: -149.5115661621094
+      - rank: 113
+        latitude: -17.518241875429784
+        longitude: -149.51027870178225
+      - rank: 114
+        latitude: -17.51811910044676
+        longitude: -149.5074033737183
+      - rank: 115
+        latitude: -17.515172475942563
+        longitude: -149.5049571990967
+      - rank: 116
+        latitude: -17.51193931903051
+        longitude: -149.50766086578372
+      - rank: 117
+        latitude: -17.512348582581616
+        longitude: -149.50555801391604
+      - rank: 118
+        latitude: -17.510015767984978
+        longitude: -149.5023822784424
+      - rank: 119
+        latitude: -17.510998009362453
+        longitude: -149.50049400329593
+      - rank: 120
+        latitude: -17.499865629385635
+        longitude: -149.49324131011966
+      - rank: 121
+        latitude: -17.494790347452206
+        longitude: -149.49615955352786
+  - border-name: "Moorea"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: -17.473648636978265
+        longitude: -149.7755813598633
+      - rank: 2
+        latitude: -17.494933603321385
+        longitude: -149.7529220581055
+      - rank: 3
+        latitude: -17.50934047395625
+        longitude: -149.769401550293
+      - rank: 4
+        latitude: -17.536513959191915
+        longitude: -149.77420806884768
+      - rank: 5
+        latitude: -17.551572209727528
+        longitude: -149.79000091552737
+      - rank: 6
+        latitude: -17.594121365260545
+        longitude: -149.8081970214844
+      - rank: 7
+        latitude: -17.591830511877436
+        longitude: -149.84321594238284
+      - rank: 8
+        latitude: -17.578084781819392
+        longitude: -149.8579788208008
+      - rank: 9
+        latitude: -17.561064811428224
+        longitude: -149.87274169921878
+      - rank: 10
+        latitude: -17.539132875239815
+        longitude: -149.90329742431643
+      - rank: 11
+        latitude: -17.51228719310776
+        longitude: -149.91428375244143
+      - rank: 12
+        latitude: -17.490021909105057
+        longitude: -149.91634368896487
+      - rank: 13
+        latitude: -17.492109395360885
+        longitude: -149.87059593200686
+      - rank: 14
+        latitude: -17.49726661158476
+        longitude: -149.86321449279788
+      - rank: 15
+        latitude: -17.517894012762202
+        longitude: -149.8539447784424
+      - rank: 16
+        latitude: -17.517975862861597
+        longitude: -149.85016822814944
+      - rank: 17
+        latitude: -17.51555103801826
+        longitude: -149.8492240905762
+      - rank: 18
+        latitude: -17.508941435395396
+        longitude: -149.8520350456238
+      - rank: 19
+        latitude: -17.50080699674207
+        longitude: -149.85428810119632
+      - rank: 20
+        latitude: -17.486112924309865
+        longitude: -149.84690666198733
+      - rank: 21
+        latitude: -17.484516560807208
+        longitude: -149.84390258789065
+      - rank: 22
+        latitude: -17.485212413287375
+        longitude: -149.82922554016116
+      - rank: 23
+        latitude: -17.48787300116139
+        longitude: -149.82596397399905
+      - rank: 24
+        latitude: -17.499497266918677
+        longitude: -149.82364654541018
+      - rank: 25
+        latitude: -17.506045821627453
+        longitude: -149.82386112213138
+      - rank: 26
+        latitude: -17.50743735909363
+        longitude: -149.8196125030518
+      - rank: 27
+        latitude: -17.500725138904667
+        longitude: -149.81785297393802
+      - rank: 28
+        latitude: -17.484311897806396
+        longitude: -149.81630802154544
+      - rank: 29
+        latitude: -17.480054855183194
+        longitude: -149.803261756897
+      - rank: 30
+        latitude: -17.48058699095889
+        longitude: -149.79618072509768
+      - rank: 31
+        latitude: -17.476698270575184
+        longitude: -149.77957248687747
+  - border-name: "Huahine"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: -16.688241447677992
+        longitude: -151.03042602539062
+      - rank: 2
+        latitude: -16.683144011007883
+        longitude: -150.9972953796387
+      - rank: 3
+        latitude: -16.70994513950609
+        longitude: -150.97927093505862
+      - rank: 4
+        latitude: -16.721289269171614
+        longitude: -150.9773826599121
+      - rank: 5
+        latitude: -16.74052342505673
+        longitude: -150.97137451171878
+      - rank: 6
+        latitude: -16.7452905651597
+        longitude: -150.97721099853518
+      - rank: 7
+        latitude: -16.75219448752509
+        longitude: -150.9943771362305
+      - rank: 8
+        latitude: -16.754166990784867
+        longitude: -151.00931167602542
+      - rank: 9
+        latitude: -16.750386341580377
+        longitude: -151.01549148559573
+      - rank: 10
+        latitude: -16.754331365133787
+        longitude: -151.0166931152344
+      - rank: 11
+        latitude: -16.767152126857543
+        longitude: -151.0075950622559
+      - rank: 12
+        latitude: -16.752851990882984
+        longitude: -150.977897644043
+      - rank: 13
+        latitude: -16.75400261629399
+        longitude: -150.96382141113284
+      - rank: 14
+        latitude: -16.7730691100256
+        longitude: -150.94631195068362
+      - rank: 15
+        latitude: -16.7911476394686
+        longitude: -150.96090316772464
+      - rank: 16
+        latitude: -16.79394144051149
+        longitude: -150.97549438476565
+      - rank: 17
+        latitude: -16.801665264709378
+        longitude: -150.97085952758792
+      - rank: 18
+        latitude: -16.808731466782802
+        longitude: -150.97652435302737
+      - rank: 19
+        latitude: -16.8194124352764
+        longitude: -150.97223281860354
+      - rank: 20
+        latitude: -16.821877188700785
+        longitude: -150.98442077636722
+      - rank: 21
+        latitude: -16.820234023312697
+        longitude: -150.98922729492188
+      - rank: 22
+        latitude: -16.81047743546053
+        longitude: -150.99038600921634
+      - rank: 23
+        latitude: -16.80949147865331
+        longitude: -150.99935531616214
+      - rank: 24
+        latitude: -16.809244988650626
+        longitude: -151.00102901458743
+      - rank: 25
+        latitude: -16.80649249519363
+        longitude: -151.00158691406253
+      - rank: 26
+        latitude: -16.80526002249101
+        longitude: -151.00373268127444
+      - rank: 27
+        latitude: -16.797782849813544
+        longitude: -151.01128578186038
+      - rank: 28
+        latitude: -16.78927823493291
+        longitude: -151.00141525268558
+      - rank: 29
+        latitude: -16.783526105559133
+        longitude: -151.00677967071536
+      - rank: 30
+        latitude: -16.78122520503776
+        longitude: -151.00725173950198
+      - rank: 31
+        latitude: -16.780156920323666
+        longitude: -151.0096120834351
+      - rank: 32
+        latitude: -16.78274544600566
+        longitude: -151.01184368133548
+      - rank: 33
+        latitude: -16.788867374326397
+        longitude: -151.009955406189
+      - rank: 34
+        latitude: -16.792606173083037
+        longitude: -151.01102828979495
+      - rank: 35
+        latitude: -16.79424957781514
+        longitude: -151.01579189300537
+      - rank: 36
+        latitude: -16.78981235239245
+        longitude: -151.02334499359134
+      - rank: 37
+        latitude: -16.78545719698717
+        longitude: -151.02244377136233
+      - rank: 38
+        latitude: -16.78406023919472
+        longitude: -151.01626396179202
+      - rank: 39
+        latitude: -16.780239096284145
+        longitude: -151.01866722106936
+      - rank: 40
+        latitude: -16.78282762084657
+        longitude: -151.02274417877197
+      - rank: 41
+        latitude: -16.783485018294183
+        longitude: -151.02596282958987
+      - rank: 42
+        latitude: -16.778513393650965
+        longitude: -151.02750778198245
+      - rank: 43
+        latitude: -16.77836958439079
+        longitude: -151.0203838348389
+      - rank: 44
+        latitude: -16.771713150980784
+        longitude: -151.01609230041507
+      - rank: 45
+        latitude: -16.768641662532065
+        longitude: -151.00935459136966
+      - rank: 46
+        latitude: -16.767881487162906
+        longitude: -151.00980520248416
+      - rank: 47
+        latitude: -16.769175838000432
+        longitude: -151.0114145278931
+      - rank: 48
+        latitude: -16.77003873366384
+        longitude: -151.02164983749392
+      - rank: 49
+        latitude: -16.76471748135979
+        longitude: -151.0262417793274
+      - rank: 50
+        latitude: -16.760752127042522
+        longitude: -151.02778673172
+      - rank: 51
+        latitude: -16.754875854150544
+        longitude: -151.0260057449341
+      - rank: 52
+        latitude: -16.75744417756432
+        longitude: -151.02718591690066
+      - rank: 53
+        latitude: -16.759971373965904
+        longitude: -151.0318422317505
+      - rank: 54
+        latitude: -16.761779428840548
+        longitude: -151.0350823402405
+      - rank: 55
+        latitude: -16.763957290304706
+        longitude: -151.03684186935428
+      - rank: 56
+        latitude: -16.76638167279253
+        longitude: -151.0361981391907
+      - rank: 57
+        latitude: -16.7733053746273
+        longitude: -151.03583335876468
+      - rank: 58
+        latitude: -16.77398334968008
+        longitude: -151.0366916656494
+      - rank: 59
+        latitude: -16.773839536992156
+        longitude: -151.04008197784427
+      - rank: 60
+        latitude: -16.770655085311503
+        longitude: -151.0434937477112
+      - rank: 61
+        latitude: -16.766217308854685
+        longitude: -151.04525327682498
+      - rank: 62
+        latitude: -16.76419099801333
+        longitude: -151.04424476623538
+      - rank: 63
+        latitude: -16.763893084839975
+        longitude: -151.0419273376465
+      - rank: 64
+        latitude: -16.76349244225042
+        longitude: -151.04182004928592
+      - rank: 65
+        latitude: -16.763279279503063
+        longitude: -151.04334354400638
+      - rank: 66
+        latitude: -16.761717790889115
+        longitude: -151.0462832450867
+      - rank: 67
+        latitude: -16.75816330190838
+        longitude: -151.047055721283
+      - rank: 68
+        latitude: -16.750602087169337
+        longitude: -151.0464334487915
+      - rank: 69
+        latitude: -16.750108954035298
+        longitude: -151.044716835022
+      - rank: 70
+        latitude: -16.74762272169699
+        longitude: -151.04445934295657
+      - rank: 71
+        latitude: -16.746718629160878
+        longitude: -151.0459399223328
+      - rank: 72
+        latitude: -16.73341358930129
+        longitude: -151.042013168335
+      - rank: 73
+        latitude: -16.739413814984133
+        longitude: -151.03068351745608
+      - rank: 74
+        latitude: -16.728810548392566
+        longitude: -151.03789329528811
+      - rank: 75
+        latitude: -16.721741376302827
+        longitude: -151.03566169738772
+      - rank: 76
+        latitude: -16.7228099888979
+        longitude: -151.03257179260257
+      - rank: 77
+        latitude: -16.721299544345584
+        longitude: -151.03199243545535
+      - rank: 78
+        latitude: -16.71815531527757
+        longitude: -151.03392362594604
+      - rank: 79
+        latitude: -16.715668666045246
+        longitude: -151.03364467620852
+      - rank: 80
+        latitude: -16.71418899161699
+        longitude: -151.03617668151858
+      - rank: 81
+        latitude: -16.710613064377007
+        longitude: -151.03945970535278
+      - rank: 82
+        latitude: -16.705166839567582
+        longitude: -151.0407900810242
+  - border-name: "Taha'a"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: -16.605185654527777
+        longitude: -151.5466117858887
+      - rank: 2
+        latitude: -16.5777117683673
+        longitude: -151.5158843994141
+      - rank: 3
+        latitude: -16.58231844228467
+        longitude: -151.4781188964844
+      - rank: 4
+        latitude: -16.602060080971313
+        longitude: -151.4443016052246
+      - rank: 5
+        latitude: -16.604527643267335
+        longitude: -151.44275665283206
+      - rank: 6
+        latitude: -16.60798217724261
+        longitude: -151.44584655761722
+      - rank: 7
+        latitude: -16.614891058813644
+        longitude: -151.44086837768558
+      - rank: 8
+        latitude: -16.61291711801203
+        longitude: -151.4367485046387
+      - rank: 9
+        latitude: -16.61719396410133
+        longitude: -151.43400192260745
+      - rank: 10
+        latitude: -16.63133977614077
+        longitude: -151.4374351501465
+      - rank: 11
+        latitude: -16.62525391504981
+        longitude: -151.45854949951175
+      - rank: 12
+        latitude: -16.632820091536924
+        longitude: -151.45923614501956
+      - rank: 13
+        latitude: -16.636438592181733
+        longitude: -151.44138336181643
+      - rank: 14
+        latitude: -16.648116014779504
+        longitude: -151.44859313964847
+      - rank: 15
+        latitude: -16.643161420601793
+        longitude: -151.4599657058716
+      - rank: 16
+        latitude: -16.63658250840919
+        longitude: -151.46327018737796
+      - rank: 17
+        latitude: -16.63974863808356
+        longitude: -151.4778184890747
+      - rank: 18
+        latitude: -16.635431175565177
+        longitude: -151.48532867431643
+      - rank: 19
+        latitude: -16.63440319397024
+        longitude: -151.4879894256592
+      - rank: 20
+        latitude: -16.637199291017662
+        longitude: -151.49120807647708
+      - rank: 21
+        latitude: -16.63974863808356
+        longitude: -151.4874315261841
+      - rank: 22
+        latitude: -16.643490360284538
+        longitude: -151.48550033569336
+      - rank: 23
+        latitude: -16.649370061869497
+        longitude: -151.45687580108643
+      - rank: 24
+        latitude: -16.654961778492847
+        longitude: -151.45408630371094
+      - rank: 25
+        latitude: -16.657387545963566
+        longitude: -151.45721912384036
+      - rank: 26
+        latitude: -16.66018330764332
+        longitude: -151.45627498626712
+      - rank: 27
+        latitude: -16.661786740774183
+        longitude: -151.4460611343384
+      - rank: 28
+        latitude: -16.671407057497174
+        longitude: -151.45073890686038
+      - rank: 29
+        latitude: -16.668035890438404
+        longitude: -151.4568328857422
+      - rank: 30
+        latitude: -16.669063691566965
+        longitude: -151.45936489105227
+      - rank: 31
+        latitude: -16.676545917378885
+        longitude: -151.45623207092288
+      - rank: 32
+        latitude: -16.682219058332763
+        longitude: -151.46438598632815
+      - rank: 33
+        latitude: -16.68053357750759
+        longitude: -151.46807670593265
+      - rank: 34
+        latitude: -16.682465712817002
+        longitude: -151.47211074829104
+      - rank: 35
+        latitude: -16.68078023416615
+        longitude: -151.47708892822266
+      - rank: 36
+        latitude: -16.68497334867654
+        longitude: -151.48339748382568
+      - rank: 37
+        latitude: -16.68394563303989
+        longitude: -151.4847707748413
+      - rank: 38
+        latitude: -16.66704919616153
+        longitude: -151.48258209228518
+      - rank: 39
+        latitude: -16.666268059584457
+        longitude: -151.48541450500488
+      - rank: 40
+        latitude: -16.668241451105754
+        longitude: -151.48631572723392
+      - rank: 41
+        latitude: -16.662074535042834
+        longitude: -151.4885473251343
+      - rank: 42
+        latitude: -16.65520846811366
+        longitude: -151.48833274841311
+      - rank: 43
+        latitude: -16.65422170772398
+        longitude: -151.49026393890384
+      - rank: 44
+        latitude: -16.659361029033846
+        longitude: -151.4929246902466
+      - rank: 45
+        latitude: -16.658579861083947
+        longitude: -151.49498462677005
+      - rank: 46
+        latitude: -16.655455157416707
+        longitude: -151.49708747863772
+      - rank: 47
+        latitude: -16.658250947309504
+        longitude: -151.49781703948977
+      - rank: 48
+        latitude: -16.66618583449615
+        longitude: -151.49562835693362
+      - rank: 49
+        latitude: -16.67658702770129
+        longitude: -151.49790287017825
+      - rank: 50
+        latitude: -16.676052592820717
+        longitude: -151.50086402893066
+      - rank: 51
+        latitude: -16.671489280341955
+        longitude: -151.50416851043704
+      - rank: 52
+        latitude: -16.671735948664296
+        longitude: -151.5083742141724
+      - rank: 53
+        latitude: -16.669228139235237
+        longitude: -151.5114212036133
+      - rank: 54
+        latitude: -16.663431273624493
+        longitude: -151.5121936798096
+      - rank: 55
+        latitude: -16.658497632693308
+        longitude: -151.51416778564456
+      - rank: 56
+        latitude: -16.658703203603697
+        longitude: -151.51661396026614
+      - rank: 57
+        latitude: -16.66191008122801
+        longitude: -151.518030166626
+      - rank: 58
+        latitude: -16.66030664913015
+        longitude: -151.52223587036136
+      - rank: 59
+        latitude: -16.654509513362797
+        longitude: -151.52858734130862
+      - rank: 60
+        latitude: -16.65233040276758
+        longitude: -151.52850151062015
+      - rank: 61
+        latitude: -16.643202538093007
+        longitude: -151.51391029357913
+      - rank: 62
+        latitude: -16.640571000873344
+        longitude: -151.51167869567874
+      - rank: 63
+        latitude: -16.641886773999087
+        longitude: -151.5173435211182
+      - rank: 64
+        latitude: -16.643572595117018
+        longitude: -151.5206050872803
+      - rank: 65
+        latitude: -16.642832480354514
+        longitude: -151.52210712432864
+      - rank: 66
+        latitude: -16.645422869519347
+        longitude: -151.5233087539673
+      - rank: 67
+        latitude: -16.644682761902025
+        longitude: -151.5248537063599
+      - rank: 68
+        latitude: -16.645422869519347
+        longitude: -151.5301752090454
+      - rank: 69
+        latitude: -16.64739647585821
+        longitude: -151.5334796905518
+      - rank: 70
+        latitude: -16.64455941035459
+        longitude: -151.53665542602542
+      - rank: 71
+        latitude: -16.643079185592892
+        longitude: -151.5433931350708
+      - rank: 72
+        latitude: -16.637733834340153
+        longitude: -151.5471696853638
+      - rank: 73
+        latitude: -16.635266698880294
+        longitude: -151.54549598693848
+      - rank: 74
+        latitude: -16.6314425761902
+        longitude: -151.54854297637942
+      - rank: 75
+        latitude: -16.619352912720714
+        longitude: -151.54905796051028
+      - rank: 76
+        latitude: -16.618324844977707
+        longitude: -151.54159069061282
+      - rank: 77
+        latitude: -16.613595662451285
+        longitude: -151.54232025146487
+      - rank: 78
+        latitude: -16.6115394598054
+        longitude: -151.5479421615601
+  - border-name: "Ra'iatea"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: -16.72100156407555
+        longitude: -151.46584510803225
+      - rank: 2
+        latitude: -16.723056590954084
+        longitude: -151.44850730895996
+      - rank: 3
+        latitude: -16.736454823193746
+        longitude: -151.43477439880374
+      - rank: 4
+        latitude: -16.739167234090278
+        longitude: -151.4349460601807
+      - rank: 5
+        latitude: -16.741468643353763
+        longitude: -151.43769264221194
+      - rank: 6
+        latitude: -16.746400140994997
+        longitude: -151.43683433532718
+      - rank: 7
+        latitude: -16.763577193637815
+        longitude: -151.4228439331055
+      - rank: 8
+        latitude: -16.77212404868236
+        longitude: -151.42147064208987
+      - rank: 9
+        latitude: -16.774507237837373
+        longitude: -151.42404556274414
+      - rank: 10
+        latitude: -16.778780467702575
+        longitude: -151.42018318176272
+      - rank: 11
+        latitude: -16.774835951238064
+        longitude: -151.4158916473389
+      - rank: 12
+        latitude: -16.777136929125067
+        longitude: -151.4129734039307
+      - rank: 13
+        latitude: -16.78264272740455
+        longitude: -151.41469001770022
+      - rank: 14
+        latitude: -16.786011868555303
+        longitude: -151.4118576049805
+      - rank: 15
+        latitude: -16.785190132321137
+        longitude: -151.41014099121094
+      - rank: 16
+        latitude: -16.78847705592687
+        longitude: -151.40765190124515
+      - rank: 17
+        latitude: -16.792585630433866
+        longitude: -151.40868186950684
+      - rank: 18
+        latitude: -16.79669411603389
+        longitude: -151.4005279541016
+      - rank: 19
+        latitude: -16.811976901612418
+        longitude: -151.4133167266846
+      - rank: 20
+        latitude: -16.823643575603086
+        longitude: -151.4199256896973
+      - rank: 21
+        latitude: -16.81920703771086
+        longitude: -151.4128875732422
+      - rank: 22
+        latitude: -16.807457926551052
+        longitude: -151.40396118164065
+      - rank: 23
+        latitude: -16.809429856182668
+        longitude: -151.39554977416995
+      - rank: 24
+        latitude: -16.816249288088905
+        longitude: -151.3976097106934
+      - rank: 25
+        latitude: -16.82002862663751
+        longitude: -151.3976097106934
+      - rank: 26
+        latitude: -16.8193713557811
+        longitude: -151.39383316040042
+      - rank: 27
+        latitude: -16.825286711427257
+        longitude: -151.3912582397461
+      - rank: 28
+        latitude: -16.827915699106335
+        longitude: -151.39177322387698
+      - rank: 29
+        latitude: -16.8230684746984
+        longitude: -151.38241767883304
+      - rank: 30
+        latitude: -16.827504922186296
+        longitude: -151.37040138244632
+      - rank: 31
+        latitude: -16.831037574588514
+        longitude: -151.37057304382327
+      - rank: 32
+        latitude: -16.8336664824525
+        longitude: -151.37503623962405
+      - rank: 33
+        latitude: -16.837116868639335
+        longitude: -151.37331962585452
+      - rank: 34
+        latitude: -16.83588459507605
+        longitude: -151.3583850860596
+      - rank: 35
+        latitude: -16.841224389255977
+        longitude: -151.35958671569827
+      - rank: 36
+        latitude: -16.846399738321324
+        longitude: -151.37057304382327
+      - rank: 37
+        latitude: -16.84549611614346
+        longitude: -151.35340690612796
+      - rank: 38
+        latitude: -16.86307490001988
+        longitude: -151.35623931884768
+      - rank: 39
+        latitude: -16.8764632509018
+        longitude: -151.3689422607422
+      - rank: 40
+        latitude: -16.87810592798808
+        longitude: -151.38413429260257
+      - rank: 41
+        latitude: -16.883773054242084
+        longitude: -151.38198852539065
+      - rank: 42
+        latitude: -16.882048294693682
+        longitude: -151.39237403869632
+      - rank: 43
+        latitude: -16.887468914494665
+        longitude: -151.39117240905765
+      - rank: 44
+        latitude: -16.892314488284473
+        longitude: -151.3957214355469
+      - rank: 45
+        latitude: -16.896502934844882
+        longitude: -151.41597747802737
+      - rank: 46
+        latitude: -16.87925579344659
+        longitude: -151.42490386962893
+      - rank: 47
+        latitude: -16.893792774159593
+        longitude: -151.42765045166018
+      - rank: 48
+        latitude: -16.893957027430698
+        longitude: -151.43288612365725
+      - rank: 49
+        latitude: -16.907671670933627
+        longitude: -151.43443107604983
+      - rank: 50
+        latitude: -16.918429166031927
+        longitude: -151.44979476928714
+      - rank: 51
+        latitude: -16.908246514446542
+        longitude: -151.47099494934085
+      - rank: 52
+        latitude: -16.89050767870762
+        longitude: -151.46266937255862
+      - rank: 53
+        latitude: -16.86636047273278
+        longitude: -151.47477149963382
+      - rank: 54
+        latitude: -16.862253497917653
+        longitude: -151.46661758422852
+      - rank: 55
+        latitude: -16.856257154449455
+        longitude: -151.47279739379886
+      - rank: 56
+        latitude: -16.860528541885117
+        longitude: -151.48112297058108
+      - rank: 57
+        latitude: -16.804458910940532
+        longitude: -151.49047851562503
+      - rank: 58
+        latitude: -16.756796963330984
+        longitude: -151.4923667907715
+      - rank: 59
+        latitude: -16.730166813068802
+        longitude: -151.48189544677737
+  - border-name: "Bora Bora"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: -16.464278857774417
+        longitude: -151.7440223693848
+      - rank: 2
+        latitude: -16.472592124841796
+        longitude: -151.74522399902347
+      - rank: 3
+        latitude: -16.473744430749647
+        longitude: -151.7399883270264
+      - rank: 4
+        latitude: -16.474567502202394
+        longitude: -151.73569679260257
+      - rank: 5
+        latitude: -16.48057581786783
+        longitude: -151.7318344116211
+      - rank: 6
+        latitude: -16.47983507669367
+        longitude: -151.7223930358887
+      - rank: 7
+        latitude: -16.48304493465259
+        longitude: -151.71818733215335
+      - rank: 8
+        latitude: -16.48732466249535
+        longitude: -151.7205905914307
+      - rank: 9
+        latitude: -16.49053439628866
+        longitude: -151.7136383056641
+      - rank: 10
+        latitude: -16.490287495578848
+        longitude: -151.72428131103518
+      - rank: 11
+        latitude: -16.494237869137624
+        longitude: -151.72196388244632
+      - rank: 12
+        latitude: -16.50534786234014
+        longitude: -151.72067642211914
+      - rank: 13
+        latitude: -16.512754169880335
+        longitude: -151.72110557556155
+      - rank: 14
+        latitude: -16.518761299765334
+        longitude: -151.72050476074222
+      - rank: 15
+        latitude: -16.521559077330668
+        longitude: -151.72479629516604
+      - rank: 16
+        latitude: -16.52847105992552
+        longitude: -151.7238521575928
+      - rank: 17
+        latitude: -16.52937618218258
+        longitude: -151.7198181152344
+      - rank: 18
+        latitude: -16.52937618218258
+        longitude: -151.72393798828128
+      - rank: 19
+        latitude: -16.52805963931504
+        longitude: -151.72737121582034
+      - rank: 20
+        latitude: -16.531762393246908
+        longitude: -151.72943115234378
+      - rank: 21
+        latitude: -16.53242065317735
+        longitude: -151.7312335968018
+      - rank: 22
+        latitude: -16.53266750007253
+        longitude: -151.7337226867676
+      - rank: 23
+        latitude: -16.53892084944278
+        longitude: -151.735954284668
+      - rank: 24
+        latitude: -16.545256273044405
+        longitude: -151.7337226867676
+      - rank: 25
+        latitude: -16.54443350251517
+        longitude: -151.7356109619141
+      - rank: 26
+        latitude: -16.54056643401717
+        longitude: -151.7385292053223
+      - rank: 27
+        latitude: -16.535958761841812
+        longitude: -151.7411041259766
+      - rank: 28
+        latitude: -16.536699288004737
+        longitude: -151.74779891967776
+      - rank: 29
+        latitude: -16.530116733600334
+        longitude: -151.74573898315433
+      - rank: 30
+        latitude: -16.525344241299944
+        longitude: -151.73732757568362
+      - rank: 31
+        latitude: -16.51958417972603
+        longitude: -151.7330360412598
+      - rank: 32
+        latitude: -16.515222875997637
+        longitude: -151.7362976074219
+      - rank: 33
+        latitude: -16.516868662554792
+        longitude: -151.74307823181155
+      - rank: 34
+        latitude: -16.510943765352362
+        longitude: -151.750545501709
+      - rank: 35
+        latitude: -16.50534786234014
+        longitude: -151.7534637451172
+      - rank: 36
+        latitude: -16.50049246233084
+        longitude: -151.75234794616702
+      - rank: 37
+        latitude: -16.498270458960512
+        longitude: -151.75998687744143
+      - rank: 38
+        latitude: -16.49448476480749
+        longitude: -151.76221847534183
+      - rank: 39
+        latitude: -16.491521995978207
+        longitude: -151.7586994171143
+      - rank: 40
+        latitude: -16.48748926552305
+        longitude: -151.7600727081299
+      - rank: 41
+        latitude: -16.486748550796204
+        longitude: -151.75689697265628
+      - rank: 42
+        latitude: -16.49275648850301
+        longitude: -151.75063133239746
+      - rank: 43
+        latitude: -16.487983073766383
+        longitude: -151.74376487731936
+      - rank: 44
+        latitude: -16.48024659991798
+        longitude: -151.75183296203616
+      - rank: 45
+        latitude: -16.473909045319918
+        longitude: -151.76324844360352
+      - rank: 46
+        latitude: -16.469546711956585
+        longitude: -151.75887107849124
+      - rank: 47
+        latitude: -16.470040565945915
+        longitude: -151.7553520202637
+      - rank: 48
+        latitude: -16.46715973326834
+        longitude: -151.7538928985596
+
+markers:
+  - label: "Papeete"
+    latitude: -17.53708685030994
+    longitude: -149.56821441650393
+    type: default
+  - label: "Arue"
+    latitude: -17.523490428289893
+    longitude: -149.53356027603152
+    type: default
+  - label: "Pointe Venus"
+    latitude: -17.495099882313657
+    longitude: -149.4943463802338
+    type: default
+  - label: "Port Phaeton"
+    latitude: -17.732469676265932
+    longitude: -149.32743787765506
+    type: default
+  - label: "Mt Rotui"
+    latitude: -17.510936619432023
+    longitude: -149.83849525451663
+    type: default
+  - label: "Opunohu"
+    latitude: -17.504306384804327
+    longitude: -149.85643386840823
+    type: default
+  - label: "Fare"
+    latitude: -16.71469763099603
+    longitude: -151.0349535942078
+    type: default
+  - label: "Tapu'amu"
+    latitude: -16.61602195325477
+    longitude: -151.5452814102173
+    type: default
+  - label: "Taravana Yacht Club"
+    latitude: -16.684104929325382
+    longitude: -151.48439526557922
+    type: default
+  - label: "Uturoa"
+    latitude: -16.7298020610174
+    longitude: -151.4427995681763
+    type: default
+  - label: "Bora-Bora Yacht Club"
+    latitude: -16.488343141482996
+    longitude: -151.75953626632693
+    type: default

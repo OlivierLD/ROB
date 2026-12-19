@@ -17,6 +17,10 @@ context:
   markers.list:
     - markers: mux-configs/markers/markers.nuku-hiva.yaml
     - markers: mux-configs/markers/markers.rangiroa.yaml
+    - markers: mux-configs/markers/markers.leeward.islands.yaml
+    - markers: mux-configs/markers/markers.cook.islands.yaml
+    - markers: mux-configs/markers/markers.kiritimati.yaml
+    - markers: mux-configs/markers/markers.hawaii.yaml
 channels:
   - type: file
     filename: ./sample.data/logged.data.zip

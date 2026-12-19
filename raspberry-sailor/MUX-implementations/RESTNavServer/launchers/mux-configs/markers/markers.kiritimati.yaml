@@ -1,0 +1,96 @@
+#
+# Generated Sat Dec 19 2026 15:14:53 GMT+0100 (Central European Standard Time)
+#
+borders:
+  - border-name: "Kiritimati"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: 2.042680852868409
+        longitude: -157.49588012695315
+      - rank: 2
+        latitude: 2.0392498033036963
+        longitude: -157.42515563964847
+      - rank: 3
+        latitude: 2.0214082279133416
+        longitude: -157.41210937500003
+      - rank: 4
+        latitude: 1.9919005775725065
+        longitude: -157.37365722656253
+      - rank: 5
+        latitude: 1.9802346161036195
+        longitude: -157.3125457763672
+      - rank: 6
+        latitude: 1.9603336690193076
+        longitude: -157.30155944824222
+      - rank: 7
+        latitude: 1.9514124778637396
+        longitude: -157.30499267578128
+      - rank: 8
+        latitude: 1.9239623630103437
+        longitude: -157.34069824218753
+      - rank: 9
+        latitude: 1.8402368107035079
+        longitude: -157.3386383056641
+      - rank: 10
+        latitude: 1.8210205490583546
+        longitude: -157.31872558593753
+      - rank: 11
+        latitude: 1.7619979021324415
+        longitude: -157.1745300292969
+      - rank: 12
+        latitude: 1.6995416705457844
+        longitude: -157.16766357421878
+      - rank: 13
+        latitude: 1.6906191851095436
+        longitude: -157.21023559570315
+      - rank: 14
+        latitude: 1.7009143569590812
+        longitude: -157.24388122558597
+      - rank: 15
+        latitude: 1.7179870623665547
+        longitude: -157.2533226013184
+      - rank: 16
+        latitude: 1.7764105839400375
+        longitude: -157.36541748046878
+      - rank: 17
+        latitude: 1.7722926862858364
+        longitude: -157.39219665527344
+      - rank: 18
+        latitude: 1.7880779107102263
+        longitude: -157.44163513183597
+      - rank: 19
+        latitude: 1.810726038750336
+        longitude: -157.4711608886719
+      - rank: 20
+        latitude: 1.8443545541897737
+        longitude: -157.48489379882815
+      - rank: 21
+        latitude: 1.8580802968676837
+        longitude: -157.51029968261722
+      - rank: 22
+        latitude: 1.8443545541897737
+        longitude: -157.5425720214844
+      - rank: 23
+        latitude: 1.8711196536213228
+        longitude: -157.56317138671875
+      - rank: 24
+        latitude: 1.8944529969913317
+        longitude: -157.53776550292972
+      - rank: 25
+        latitude: 1.906548466980333
+        longitude: -157.53295898437503
+      - rank: 26
+        latitude: 1.935542934452665
+        longitude: -157.49107360839847
+      - rank: 27
+        latitude: 1.980835072011687
+        longitude: -157.4788856506348
+      - rank: 28
+        latitude: 2.0288708338835373
+        longitude: -157.49673843383792
+markers:
+  - label: "Ronton"
+    latitude: 1.983869515502341
+    longitude: -157.47616052627566
+    type: default

@@ -261,6 +261,8 @@ input:checked + .slider:before {
         </tr>
       </table>
       <button onclick="addMarker();">Add Marker</button>
+      <br/>
+      <button onclick="resetAll();">Reset All</button>
     </div>
     <div id="markers-code" style="border: 1px solid silver; border-radius: 5px;">
     <pre>markers:
@@ -435,6 +437,15 @@ input:checked + .slider:before {
       });
 
       document.getElementById('markers-code').innerHTML = `<pre>${content}</pre>`;
+    }
+
+    function resetAll() {
+      markerList = [];
+      // Remove existing markers
+      leafletMakerList.forEach(mark => map.removeLayer(mark));
+      leafletMakerList = [];
+
+      generateYamlContent();
     }
 
     function addMarker() {

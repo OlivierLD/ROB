@@ -1,0 +1,75 @@
+#
+# Generated Sat Dec 19 2026 15:21:22 GMT+0100 (Central European Standard Time)
+#
+borders:
+  - border-name: "Tongareva"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: -8.918100058613868
+        longitude: -158.047513961792
+      - rank: 2
+        latitude: -8.92700322304787
+        longitude: -158.0300045013428
+      - rank: 3
+        latitude: -8.922254895712324
+        longitude: -158.01155090332034
+      - rank: 4
+        latitude: -8.916658573470556
+        longitude: -157.9988479614258
+      - rank: 5
+        latitude: -8.918693609665912
+        longitude: -157.98914909362796
+      - rank: 6
+        latitude: -8.937178002013383
+        longitude: -157.95507431030276
+      - rank: 7
+        latitude: -8.934464755392433
+        longitude: -157.93456077575686
+      - rank: 8
+        latitude: -8.940739107538803
+        longitude: -157.92760848999026
+      - rank: 9
+        latitude: -8.962783271009048
+        longitude: -157.92082786560061
+      - rank: 10
+        latitude: -8.978382947864278
+        longitude: -157.9164505004883
+      - rank: 11
+        latitude: -8.992625545068842
+        longitude: -157.9091548919678
+      - rank: 12
+        latitude: -8.997542502142513
+        longitude: -157.90246009826663
+      - rank: 13
+        latitude: -9.026195163060006
+        longitude: -157.8820323944092
+      - rank: 14
+        latitude: -9.033315589868357
+        longitude: -157.88237571716311
+      - rank: 15
+        latitude: -9.080230594024044
+        longitude: -157.9226303100586
+      - rank: 16
+        latitude: -9.08565487846256
+        longitude: -157.96760559082034
+      - rank: 17
+        latitude: -9.030052078370636
+        longitude: -158.00537109375003
+      - rank: 18
+        latitude: -9.02632231477172
+        longitude: -158.02974700927737
+      - rank: 19
+        latitude: -8.977153649845071
+        longitude: -158.05755615234378
+      - rank: 20
+        latitude: -8.963122401546256
+        longitude: -158.04880142211917
+      - rank: 21
+        latitude: -8.92323000368913
+        longitude: -158.0534362792969
+markers:
+  - label: "Omoka"
+    latitude: -8.978928712459528
+    longitude: -158.0518484115601
+    type: default
