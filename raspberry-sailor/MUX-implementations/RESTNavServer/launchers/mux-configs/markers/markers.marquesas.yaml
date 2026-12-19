@@ -590,6 +590,72 @@ borders:
       - rank: 195
         latitude: -8.922848440008513
         longitude: -140.01139640808108
+  - border-name: "Ua pou"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: -9.335675280503985
+        longitude: -140.07053375244143
+      - rank: 2
+        latitude: -9.364978120316776
+        longitude: -140.02075195312503
+      - rank: 3
+        latitude: -9.375309746563117
+        longitude: -140.024528503418
+      - rank: 4
+        latitude: -9.38326997012152
+        longitude: -140.03688812255862
+      - rank: 5
+        latitude: -9.388012144108314
+        longitude: -140.0248718261719
+      - rank: 6
+        latitude: -9.413923590775275
+        longitude: -140.0303649902344
+      - rank: 7
+        latitude: -9.431027468498899
+        longitude: -140.03826141357425
+      - rank: 8
+        latitude: -9.43661568045055
+        longitude: -140.04495620727542
+      - rank: 9
+        latitude: -9.436785018792811
+        longitude: -140.03826141357425
+      - rank: 10
+        latitude: -9.448638495956073
+        longitude: -140.03740310668948
+      - rank: 11
+        latitude: -9.45304111213198
+        longitude: -140.04735946655276
+      - rank: 12
+        latitude: -9.468619147693643
+        longitude: -140.05285263061526
+      - rank: 13
+        latitude: -9.464894029494706
+        longitude: -140.07328033447268
+      - rank: 14
+        latitude: -9.401560854968274
+        longitude: -140.13130187988284
+      - rank: 15
+        latitude: -9.385979791772325
+        longitude: -140.1263236999512
+      - rank: 16
+        latitude: -9.381745686135483
+        longitude: -140.1350784301758
+      - rank: 17
+        latitude: -9.382952411510324
+        longitude: -140.12859821319583
+      - rank: 18
+        latitude: -9.377913775969283
+        longitude: -140.12761116027835
+      - rank: 19
+        latitude: -9.378548902127935
+        longitude: -140.1221609115601
+      - rank: 20
+        latitude: -9.357525608980602
+        longitude: -140.11070251464847
+      - rank: 21
+        latitude: -9.342620107208415
+        longitude: -140.0926780700684
 markers:
   - label: "Taiohae"
     latitude: -8.916488986609014
@@ -611,4 +677,8 @@ markers:
   - label: "Hatieu"
     latitude: -8.823225523877243
     longitude: -140.0849533081055
+    type: default
+  - label: "Vaiheu"
+    latitude: -9.385614602198896
+    longitude: -140.12755751609805
     type: default

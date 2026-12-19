@@ -15,7 +15,7 @@ context:
   max.leeway: 10.0
   damping: 30
   markers.list:
-    - markers: mux-configs/markers/markers.nuku-hiva.yaml
+    - markers: mux-configs/markers/markers.marquesas.yaml
     - markers: mux-configs/markers/markers.rangiroa.yaml
     - markers: mux-configs/markers/markers.leeward.islands.yaml
     - markers: mux-configs/markers/markers.cook.islands.yaml
