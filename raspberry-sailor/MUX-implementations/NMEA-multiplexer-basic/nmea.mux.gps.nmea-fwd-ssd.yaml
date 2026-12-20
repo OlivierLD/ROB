@@ -23,7 +23,7 @@ channels:
     active: true
     verbose: false
 #    sentence.filters: ~GGA,~GSV,~GSA
-#    sentence.filters: ~GLL
+    sentence.filters: ~GLL
 #    sentence.filters: RMC,GLL
 forwarders:
   - type: nmea-cache-publisher
