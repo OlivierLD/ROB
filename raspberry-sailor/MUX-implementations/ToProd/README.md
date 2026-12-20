@@ -26,4 +26,8 @@ that can be run from a `/etc/rc.local` to create the required HotSpot (see `mk-h
 when the Raspberry Pi boots.  
 See also the other scripts in the same folder
 
+# What you'll get
+You will - when deployed on the destination machine - a Web UI like
+[this](https://htmlpreview.github.io/?https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/MUX-implementations/RESTNavServer/launchers/web/index.html)
+
 ---
