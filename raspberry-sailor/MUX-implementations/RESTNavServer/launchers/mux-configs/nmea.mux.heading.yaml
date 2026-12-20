@@ -21,9 +21,10 @@ channels:
     path.in.zip: 2010-07-10.tacking.back.in.nmea
     between-records: 1000
     loop: true
+    sentence.filters: ~GLL
     active: true
     verbose: false
-    description: Replay DonPedro data, tacking back in Oyster POint.
+    description: Replay DonPedro data, tacking back in Oyster Point.
 #forwarders:
 #  - class: nmea.forwarders.CharacterConsoleWriter
 #    properties: char.console.properties
