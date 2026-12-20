@@ -27,6 +27,7 @@ channels:
     filename: ./sample.data/logged.data.zip
     zip: true
     path.in.zip: 2010-11-08.Nuku-Hiva-Tuamotu.nmea
+    sentence.filters: ~GLL
     active: true
     verbose: false
     description: A big file, with all kinds of data.

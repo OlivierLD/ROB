@@ -704,7 +704,7 @@ public class NMEADataCache
 								}
 								this.previousPosition = pos;
 							}
-							if (!"true".equals(System.getProperty("do.not.use.GLL.date.time"))) { // Not good when replaying, contains only H:M:S, no Y:N:D
+							if (!"true".equals(System.getProperty("do.not.use.GLL.date.time"))) { // Not good when replaying, contains only H:M:S, no Y:M:D
 								Date date = gll.getGllTime();
 								if (date != null) {
 									this.put(GPS_TIME, new UTCTime(date));

@@ -75,7 +75,7 @@
         /* padding: 10px; */
         font-family: 'Courier New', Courier, monospace;
         font-weight: bold;
-        font-size: 26px;
+        font-size: 36px;
         background: black;
         color: white;
       }
@@ -154,20 +154,23 @@
      */
     events.subscribe('pos', function(val) {
       if (VERBOSE) console.log(`Position: ${JSON.stringify(val, null, 2)}`);
-      document.getElementById('position').innerHTML = `Position : ${toDMS(val.lat, 0)} / ${toDMS(val.lng, 1)}`;
+      // document.getElementById('position').innerHTML = `Position : ${toDMS(val.lat, 0)} / ${toDMS(val.lng, 1)}`;
+      var mess = `Position ...... : ${toDMS(val.lat, 0)} / ${toDMS(val.lng, 1)}`;
+      var dateField = document.getElementById("position");
+      dateField.innerHTML = mess;
     });
     events.subscribe('gps-time', function(val) {
       if (VERBOSE) console.log(`GPS-TIME: ${val}`);
       var date = new Date(val);
-	    var mess = "UTC Time : " + new Date(date).format("Y-M-d H:i:s UTC");
-	    var dateField = document.getElementById("utc-time");
+      var mess = "UTC Time ...... : " + new Date(date).format("Y-M-d H:i:s UTC");
+      var dateField = document.getElementById("utc-time");
       dateField.innerHTML = mess;
     });
     events.subscribe('solar-time', function(val) {
       if (VERBOSE) console.log(`SOLAR-TIME: ${val}`);
       var date = new Date(val);
-	    var mess = "Solar Date/Time : " + new Date(date).format("Y-M-d H:i:s");
-	    var dateField = document.getElementById("solar-time");
+      var mess = "Solar Date/Time : " + new Date(date).format("Y-M-d H:i:s");
+      var dateField = document.getElementById("solar-time");
       dateField.innerHTML = mess;
     });
     events.subscribe('bsp', function(val) {
@@ -269,7 +272,7 @@
       document.getElementById('cmg-value').innerHTML = value;
     });
     events.subscribe('depth', function(val) {
-      if (true || VERBOSE) console.log(`DBT: ${val}`);
+      if (VERBOSE) console.log(`DBT: ${val}`);
       let value = `${val.toFixed(2)} m`;
       document.getElementById('dbt-value').innerHTML = value;
     });
@@ -297,9 +300,9 @@
     });
     events.subscribe('vmg', function(val) {
       if (VERBOSE) console.log(`VMG: ${JSON.stringify(val, null, 2)}`);
-      let value = `Wind: ${val.onwind.toFixed(2)} kts`;
+      let value = `Wind: ${val.onwind.toFixed(2)} kt`;
       document.getElementById('on-wind-value').innerHTML = value;
-      value = `WPT : ${val.onwp.toFixed(2)} kts`;
+      value = `WPT : ${val.onwp.toFixed(2)} kt`;
       document.getElementById('on-wp-value').innerHTML = value;
     });
     events.subscribe('xte', function(val) {
@@ -384,55 +387,55 @@
       <div style="display: grid; grid-template-columns: 25% 25% 25% 25%;">
         <!-- line 1 -->
         <div id="bsp" class="one-cell-display" style="display: grid;">
-          <div class="cell-label">BSP</div>
-          <div class="cell-value" id="bsp-value">00.00 kt</div>
+          <div class="cell-label" style="color: yellow;">BSP</div>
+          <div class="cell-value" id="bsp-value" style="color: yellow;">00.00 kt</div>
         </div>
         <div id="hdg" class="one-cell-display" style="display: grid;">
-          <div class="cell-label">HDG</div>
-          <div class="cell-value" id="hdg-value">000&deg;</div>
+          <div class="cell-label" style="color: yellow;">HDG</div>
+          <div class="cell-value" id="hdg-value" style="color: yellow;">000&deg;</div>
         </div>
-        <div id="twd" class="one-cell-display" style="display: grid;">
-          <div class="cell-label">TWD</div>
-          <div class="cell-value" id="twd-value">000&deg;</div>
+        <div id="twa" class="one-cell-display" style="display: grid;">
+          <div class="cell-label" style="color: orange;">TWA</div>
+          <div class="cell-value" id="twa-value" style="color: orange;">000&deg;</div>
         </div>
         <div id="tws" class="one-cell-display" style="display: grid;">
-          <div class="cell-label">TWS</div>
-          <div class="cell-value" id="tws-value">00.00 kt</div>
+          <div class="cell-label" style="color: orange;">TWS</div>
+          <div class="cell-value" id="tws-value" style="color: orange;">00.00 kt</div>
         </div>
         <!-- line 2 -->
         <div id="awa" class="one-cell-display" style="display: grid;">
-          <div class="cell-label">AWA</div>
-          <div class="cell-value" id="awa-value">000&deg;</div>
+          <div class="cell-label" style="color: cyan;">AWA</div>
+          <div class="cell-value" id="awa-value" style="color: cyan;">000&deg;</div>
         </div>
         <div id="aws" class="one-cell-display" style="display: grid;">
-          <div class="cell-label">AWS</div>
-          <div class="cell-value" id="aws-value">00.00 kt</div>
+          <div class="cell-label" style="color: cyan;">AWS</div>
+          <div class="cell-value" id="aws-value" style="color: cyan;">00.00 kt</div>
         </div>
-        <div id="twa" class="one-cell-display" style="display: grid;">
-          <div class="cell-label">TWA</div>
-          <div class="cell-value" id="twa-value">000&deg;</div>
+        <div id="cmg" class="one-cell-display" style="display: grid;">
+          <div class="cell-label" style="color: cyan;">CMG</div>
+          <div class="small-cell-value" id="cmg-value" style="color: cyan;">CMG   : - </div>
+          <div class="small-cell-value" id="leeway-value" style="color: cyan;">Leeway: -</div>
         </div>
-        <div id="log" class="one-cell-display" style="display: grid;">
-          <div class="cell-label">LOG</div>
-          <div class="small-cell-value" id="log-value">0000</div>
-          <div class="small-cell-value" id="day-log-value">00.00</div>
+        <div id="twd" class="one-cell-display" style="display: grid;">
+          <div class="cell-label" style="color: orange;">TWD</div>
+          <div class="cell-value" id="twd-value" style="color: orange;">000&deg;</div>
         </div>
         <!-- line 3 -->
         <div id="cog" class="one-cell-display" style="display: grid;">
-          <div class="cell-label">COG</div>
-          <div class="cell-value" id="cog-value">000&deg;</div>
+          <div class="cell-label" style="color: lime;">COG</div>
+          <div class="cell-value" id="cog-value" style="color: lime;">000&deg;</div>
         </div>
         <div id="sog" class="one-cell-display" style="display: grid;">
-          <div class="cell-label">SOG</div>
-          <div class="cell-value" id="sog-value">00.00 kt</div>
+          <div class="cell-label" style="color: lime;">SOG</div>
+          <div class="cell-value" id="sog-value" style="color: lime;">00.00 kt</div>
         </div>
         <div id="cdr" class="one-cell-display" style="display: grid;">
-          <div class="cell-label">CDR</div>
-          <div class="cell-value" id="cdr-value">000&deg;</div>
+          <div class="cell-label" style="color: red;">CDR</div>
+          <div class="cell-value" id="cdr-value" style="color: red;">000&deg;</div>
         </div>
         <div id="csp" class="one-cell-display" style="display: grid;">
-          <div class="cell-label">CSP</div>
-          <div class="cell-value" id="csp-value">00.00 kt</div>
+          <div class="cell-label" style="color: red;">CSP</div>
+          <div class="cell-value" id="csp-value" style="color: red;">00.00 kt</div>
         </div>
         <!-- line 4 -->
         <div id="wpt" class="one-cell-display" style="display: grid;">
@@ -446,10 +449,10 @@
           <div class="small-cell-value-2" id="on-wind-value">Wind: 00.00 kt</div>
           <div class="small-cell-value-2" id="on-wp-value">WPT : 00.00 kt</div>
         </div>
-        <div id="cmg" class="one-cell-display" style="display: grid;">
-          <div class="cell-label">CMG</div>
-          <div class="small-cell-value" id="cmg-value">CMG   : - </div>
-          <div class="small-cell-value" id="leeway-value">Leeway: -</div>
+        <div id="log" class="one-cell-display" style="display: grid;">
+          <div class="cell-label">LOG</div>
+          <div class="small-cell-value" id="log-value">0000</div>
+          <div class="small-cell-value" id="day-log-value">00.00</div>
         </div>
         <div id="dbt" class="one-cell-display" style="display: grid;">
           <div class="cell-label">DBT</div>
