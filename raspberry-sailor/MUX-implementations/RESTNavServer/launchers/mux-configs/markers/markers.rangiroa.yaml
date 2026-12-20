@@ -1,6 +1,8 @@
 #
 # Generated Fri Dec 18 2026 20:28:44 GMT+0100 (Central European Standard Time)
 #
+description:
+  Archipel des Tuamotus
 borders:
   - border-name: "Rangiroa"
     type: "closed"
@@ -76,4 +78,48 @@ markers:
   - label: "Avatoru"
     latitude: -14.940845785165108
     longitude: -147.71229743957522
+    type: default
+  - label: "Tikehau"
+    latitude: -15.007468859134288
+    longitude: -148.18016052246097
+    type: default
+  - label: "Rangiroa"
+    latitude: -15.116210095446235
+    longitude: -147.63359069824222
+    type: default
+  - label: "Arutua"
+    latitude: -15.319452762352073
+    longitude: -146.75571441650393
+    type: default
+  - label: "Apataki"
+    latitude: -15.449047428012209
+    longitude: -146.32827758789065
+    type: default
+  - label: "Makatea"
+    latitude: -15.842214952248932
+    longitude: -148.25431823730472
+    type: default
+  - label: "Manihi"
+    latitude: -14.407747310319154
+    longitude: -145.94787597656253
+    type: default
+  - label: "Ahe"
+    latitude: -14.478231471646037
+    longitude: -146.30218505859378
+    type: default
+  - label: "Mataiva"
+    latitude: -14.880340589755228
+    longitude: -148.67729187011722
+    type: default
+  - label: "Fakatopatere"
+    latitude: -14.62195629576869
+    longitude: -145.2049255371094
+    type: default
+  - label: "Takaroa"
+    latitude: -14.456041344451487
+    longitude: -144.98382568359378
+    type: default
+  - label: "Tikei"
+    latitude: -14.950050703445346
+    longitude: -144.5465183258057
     type: default

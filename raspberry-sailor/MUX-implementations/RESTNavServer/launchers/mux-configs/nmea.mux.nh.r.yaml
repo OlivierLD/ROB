@@ -7,6 +7,7 @@ description:
   - The file must obviously be here for the replay to work.
   - Can be used with the console.gps.html, that has current calculation
   - Used by option 9c in the demoLauncher
+  - Many chartless maps
 context:
   with.http.server: true
   http.port: 9999
@@ -28,13 +29,18 @@ channels:
     path.in.zip: 2010-11-08.Nuku-Hiva-Tuamotu.nmea
     active: true
     verbose: false
+    description: A big file, with all kinds of data.
 forwarders:
 #  - type: console
 #  - class: nmea.forwarders.CharacterConsoleWriter
 #    properties: mux-configs/char.console.properties
   - type: "tcp"
     port: 7001
+    active: true
+    verbose: false
 computers:
   - type: tw-current
     #                   30s 60s 10m
     time.buffer.length: 30, 60, 600
+    active: true
+    verbose: false

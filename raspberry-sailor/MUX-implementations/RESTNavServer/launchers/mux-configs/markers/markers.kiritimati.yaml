@@ -1,6 +1,8 @@
 #
 # Generated Sat Dec 19 2026 15:14:53 GMT+0100 (Central European Standard Time)
 #
+description:
+  Kiritimati, Kiribati Islands
 borders:
   - border-name: "Kiritimati"
     type: "closed"

@@ -1,6 +1,8 @@
 #
 # Generated Sat Dec 19 2026 15:21:22 GMT+0100 (Central European Standard Time)
 #
+description:
+  Cook Islands, Tongareva
 borders:
   - border-name: "Tongareva"
     type: "closed"

@@ -1,8 +1,10 @@
 #
 # Generated Sat Dec 19 2026 15:28:36 GMT+0100 (Central European Standard Time)
 #
+description:
+  Hawai'i Islands
 borders:
-  - border-name: "Honolulu"
+  - border-name: "Oahu"
     type: "closed"
     border-elements:
       - rank: 1
@@ -110,8 +112,358 @@ borders:
       - rank: 35
         latitude: 21.543150044902468
         longitude: -158.23883056640628
+  - border-name: "Big Island"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: 20.26863853314878
+        longitude: -155.87127685546878
+      - rank: 2
+        latitude: 20.126865888851185
+        longitude: -155.58837890625003
+      - rank: 3
+        latitude: 20.01851645170249
+        longitude: -155.313720703125
+      - rank: 4
+        latitude: 19.84810225157064
+        longitude: -155.08850097656253
+      - rank: 5
+        latitude: 19.711121825769855
+        longitude: -155.08026123046878
+      - rank: 6
+        latitude: 19.73439094891939
+        longitude: -155.01159667968753
+      - rank: 7
+        latitude: 19.630946725663854
+        longitude: -154.96215820312503
+      - rank: 8
+        latitude: 19.504136737565442
+        longitude: -154.80285644531253
+      - rank: 9
+        latitude: 19.35390658527471
+        longitude: -154.94842529296878
+      - rank: 10
+        latitude: 19.265776189877485
+        longitude: -155.21484375000003
+      - rank: 11
+        latitude: 19.273554310840474
+        longitude: -155.29174804687503
+      - rank: 12
+        latitude: 19.145492529686145
+        longitude: -155.45036315917972
+      - rank: 13
+        latitude: 18.908560083449792
+        longitude: -155.67764282226565
+      - rank: 14
+        latitude: 18.941036529726667
+        longitude: -155.69274902343753
+      - rank: 15
+        latitude: 19.03323516605329
+        longitude: -155.88638305664065
+      - rank: 16
+        latitude: 19.112082834631472
+        longitude: -155.92071533203128
+      - rank: 17
+        latitude: 19.322159196965423
+        longitude: -155.89050292968753
+      - rank: 18
+        latitude: 19.627713018046915
+        longitude: -155.98937988281253
+      - rank: 19
+        latitude: 19.636767235322626
+        longitude: -156.0264587402344
+      - rank: 20
+        latitude: 19.72598860082952
+        longitude: -156.0594177246094
+      - rank: 21
+        latitude: 19.77671912954896
+        longitude: -156.05117797851565
+      - rank: 22
+        latitude: 19.84971688349328
+        longitude: -155.96328735351565
+      - rank: 23
+        latitude: 19.856175246913192
+        longitude: -155.91796875000003
+      - rank: 24
+        latitude: 19.939464540583725
+        longitude: -155.87677001953128
+      - rank: 25
+        latitude: 19.971090062828424
+        longitude: -155.8451843261719
+      - rank: 26
+        latitude: 19.976898143025732
+        longitude: -155.8287048339844
+      - rank: 27
+        latitude: 20.031096564246425
+        longitude: -155.82664489746094
+      - rank: 28
+        latitude: 20.11106959486928
+        longitude: -155.8836364746094
+      - rank: 29
+        latitude: 20.214200217642844
+        longitude: -155.90354919433597
+  - border-name: "Maui"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: 21.033557682098788
+        longitude: -156.59980773925784
+      - rank: 2
+        latitude: 20.980995065338664
+        longitude: -156.52702331542972
+      - rank: 3
+        latitude: 20.896984713960006
+        longitude: -156.4762115478516
+      - rank: 4
+        latitude: 20.90788948099977
+        longitude: -156.42333984375003
+      - rank: 5
+        latitude: 20.94124031615187
+        longitude: -156.34643554687503
+      - rank: 6
+        latitude: 20.94124031615187
+        longitude: -156.2846374511719
+      - rank: 7
+        latitude: 20.93418595087853
+        longitude: -156.24137878417972
+      - rank: 8
+        latitude: 20.85464105204253
+        longitude: -156.1356353759766
+      - rank: 9
+        latitude: 20.827047098027244
+        longitude: -156.08551025390628
+      - rank: 10
+        latitude: 20.79944808773785
+        longitude: -156.01959228515628
+      - rank: 11
+        latitude: 20.766065793780275
+        longitude: -155.98388671875003
+      - rank: 12
+        latitude: 20.705059868898125
+        longitude: -155.99143981933597
+      - rank: 13
+        latitude: 20.65687994422618
+        longitude: -156.04911804199222
+      - rank: 14
+        latitude: 20.622823582077643
+        longitude: -156.1363220214844
+      - rank: 15
+        latitude: 20.62025298122745
+        longitude: -156.17820739746097
+      - rank: 16
+        latitude: 20.62796465356809
+        longitude: -156.19468688964847
+      - rank: 17
+        latitude: 20.58168876327488
+        longitude: -156.33682250976562
+      - rank: 18
+        latitude: 20.582974394363777
+        longitude: -156.41372680664065
+      - rank: 19
+        latitude: 20.597758373107453
+        longitude: -156.43913269042972
+      - rank: 20
+        latitude: 20.636318524376545
+        longitude: -156.45149230957034
+      - rank: 21
+        latitude: 20.655353996877025
+        longitude: -156.44187927246097
+      - rank: 22
+        latitude: 20.744074387454546
+        longitude: -156.45767211914065
+      - rank: 23
+        latitude: 20.78227638727895
+        longitude: -156.46453857421875
+      - rank: 24
+        latitude: 20.796399049972713
+        longitude: -156.50093078613284
+      - rank: 25
+        latitude: 20.777782535676614
+        longitude: -156.5208435058594
+      - rank: 26
+        latitude: 20.77360955372549
+        longitude: -156.53938293457034
+      - rank: 27
+        latitude: 20.793189469960215
+        longitude: -156.580924987793
+      - rank: 28
+        latitude: 20.809878540277445
+        longitude: -156.61010742187503
+      - rank: 29
+        latitude: 20.807952972574878
+        longitude: -156.62349700927737
+      - rank: 30
+        latitude: 20.878861804504105
+        longitude: -156.68701171875003
+      - rank: 31
+        latitude: 20.915105435051693
+        longitude: -156.6976547241211
+      - rank: 32
+        latitude: 20.9481340338206
+        longitude: -156.68941497802737
+      - rank: 33
+        latitude: 21.00359284947805
+        longitude: -156.66709899902347
+      - rank: 34
+        latitude: 21.01288739891034
+        longitude: -156.63894653320315
+      - rank: 35
+        latitude: 21.027308828985607
+        longitude: -156.63894653320315
+      - rank: 36
+        latitude: 21.02057900186587
+        longitude: -156.6255569458008
+      - rank: 37
+        latitude: 21.02057900186587
+        longitude: -156.61079406738284
+  - border-name: "Kaua'i"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: 22.225230108389116
+        longitude: -159.4919586181641
+      - rank: 2
+        latitude: 22.230315060749692
+        longitude: -159.40063476562503
+      - rank: 3
+        latitude: 22.187087090091936
+        longitude: -159.32304382324222
+      - rank: 4
+        latitude: 22.141301795929245
+        longitude: -159.2948913574219
+      - rank: 5
+        latitude: 22.104408366605796
+        longitude: -159.29557800292972
+      - rank: 6
+        latitude: 22.056687039095713
+        longitude: -159.31892395019534
+      - rank: 7
+        latitude: 22.043322179298016
+        longitude: -159.33403015136722
+      - rank: 8
+        latitude: 21.96183290117976
+        longitude: -159.33197021484378
+      - rank: 9
+        latitude: 21.948379487683543
+        longitude: -159.36218261718753
+      - rank: 10
+        latitude: 21.947424167303474
+        longitude: -159.34793472290042
+      - rank: 11
+        latitude: 21.936437521652703
+        longitude: -159.34673309326175
+      - rank: 12
+        latitude: 21.909365354501592
+        longitude: -159.39102172851562
+      - rank: 13
+        latitude: 21.903631764615376
+        longitude: -159.38690185546875
+      - rank: 14
+        latitude: 21.90076488315611
+        longitude: -159.3901634216309
+      - rank: 15
+        latitude: 21.90299468483074
+        longitude: -159.39788818359378
+      - rank: 16
+        latitude: 21.867472983310762
+        longitude: -159.4435501098633
+      - rank: 17
+        latitude: 21.884199550175353
+        longitude: -159.49796676635745
+      - rank: 18
+        latitude: 21.88324379917492
+        longitude: -159.52714920043945
+      - rank: 19
+        latitude: 21.89678300768212
+        longitude: -159.58431243896487
+      - rank: 20
+        latitude: 21.90410957258475
+        longitude: -159.59512710571292
+      - rank: 21
+        latitude: 21.892163892785824
+        longitude: -159.60182189941406
+      - rank: 22
+        latitude: 21.949812456218307
+        longitude: -159.66688156127933
+      - rank: 23
+        latitude: 21.96016124453315
+        longitude: -159.7079086303711
+      - rank: 24
+        latitude: 21.97815042089048
+        longitude: -159.75940704345706
+      - rank: 25
+        latitude: 22.01682738741926
+        longitude: -159.7867012023926
+      - rank: 26
+        latitude: 22.065516699998692
+        longitude: -159.7834396362305
+      - rank: 27
+        latitude: 22.094308697744104
+        longitude: -159.74893569946292
+      - rank: 28
+        latitude: 22.137088164405757
+        longitude: -159.73194122314456
+      - rank: 29
+        latitude: 22.15012616280903
+        longitude: -159.72215652465823
+      - rank: 30
+        latitude: 22.176675424785813
+        longitude: -159.65246200561526
+      - rank: 31
+        latitude: 22.22340265858963
+        longitude: -159.5805358886719
+      - rank: 32
+        latitude: 22.219906601314015
+        longitude: -159.56354141235354
+      - rank: 33
+        latitude: 22.226263004262794
+        longitude: -159.55753326416018
+      - rank: 34
+        latitude: 22.21370883107363
+        longitude: -159.51736450195312
+      - rank: 35
+        latitude: 22.2035375379109
+        longitude: -159.51290130615237
+      - rank: 36
+        latitude: 22.2049679205541
+        longitude: -159.49985504150393
+      - rank: 37
+        latitude: 22.222608107770526
+        longitude: -159.49710845947266
 markers:
+  - label: "O'ahu"
+    latitude: 21.484699311655522
+    longitude: -157.99987792968753
+    type: default
   - label: "Honoluu"
     latitude: 21.29913079669394
     longitude: -157.87010192871097
+    type: default
+  - label: "Big Island"
+    latitude: 19.59731298615169
+    longitude: -155.49774169921878
+    type: default
+  - label: "Maui"
+    latitude: 20.793991871364376
+    longitude: -156.32034301757815
+    type: default
+  - label: "Kaua'i"
+    latitude: 22.057005234651736
+    longitude: -159.50088500976565
+    type: default
+  - label: "Ni'ihau"
+    latitude: 21.894553108830884
+    longitude: -160.15354156494143
+    type: default
+  - label: "Molokai"
+    latitude: 21.134464341467773
+    longitude: -157.01934814453128
+    type: default
+  - label: "Lana'i"
+    latitude: 20.834106498003916
+    longitude: -156.9211578369141
+    type: default
+  - label: "Kaho'olawe"
+    latitude: 20.55187515581254
+    longitude: -156.60375595092776
     type: default

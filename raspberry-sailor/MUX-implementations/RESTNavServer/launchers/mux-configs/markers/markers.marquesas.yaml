@@ -1,6 +1,8 @@
 #
 # Generated Fri Dec 18 2026 18:28:16 GMT+0100 (Central European Standard Time)
 #
+description:
+  Îles Marquises
 borders:
   - border-name: "Nuku Hiva"
     type: "closed"
@@ -681,4 +683,36 @@ markers:
   - label: "Vaiheu"
     latitude: -9.385614602198896
     longitude: -140.12755751609805
+    type: default
+  - label: "Eiao"
+    latitude: -7.995912354611941
+    longitude: -140.69744110107425
+    type: default
+  - label: "Nuku Hiva"
+    latitude: -8.862174751142392
+    longitude: -140.13542175292972
+    type: default
+  - label: "Ua Huka"
+    latitude: -8.904151331261508
+    longitude: -139.55314636230472
+    type: default
+  - label: "Ua Pou"
+    latitude: -9.396903545405582
+    longitude: -140.07568359375003
+    type: default
+  - label: "Hiva Oa"
+    latitude: -9.76505845065141
+    longitude: -139.0024566650391
+    type: default
+  - label: "Tahumata"
+    latitude: -9.939769335320594
+    longitude: -139.09378051757815
+    type: default
+  - label: "Fatu Hiva"
+    latitude: -10.48359201474181
+    longitude: -138.6515808105469
+    type: default
+  - label: "Moho Tani"
+    latitude: -9.982798554941995
+    longitude: -138.82907867431643
     type: default

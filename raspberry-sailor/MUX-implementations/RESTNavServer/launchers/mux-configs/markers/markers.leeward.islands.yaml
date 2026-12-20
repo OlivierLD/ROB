@@ -1,6 +1,8 @@
 #
 # Generated Sat Dec 19 2026 12:55:34 GMT+0100 (Central European Standard Time)
 #
+description:
+  Îles sous le vent
 borders:
   - border-name: "Tahiti"
     type: "closed"
@@ -1279,6 +1281,10 @@ borders:
         longitude: -151.7538928985596
 
 markers:
+  - label: "Matavai"
+    latitude: -17.499538196118547
+    longitude: -149.49650287628177
+    type: default
   - label: "Papeete"
     latitude: -17.53708685030994
     longitude: -149.56821441650393

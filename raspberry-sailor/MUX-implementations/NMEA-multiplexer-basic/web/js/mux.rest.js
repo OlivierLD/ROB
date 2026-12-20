@@ -508,13 +508,14 @@ let channelList = () => {
                     "<td valign='top'>Name: " + json[i].file + "<br>Archive: " + json[i].zip  +"<br>Path in archive: " + json[i].pathInArchive  +
                         "<br>Between reads: <input type='number' min='0' step='1' id='replay-speed' value='" + json[i].pause + "'> ms <button onclick='manageFileChannelSpeed(\"replay-speed\", " + JSON.stringify(json[i]) + ");'>Update Value</button>" + // Update replay speed, create a manageChannelBetweenReads
                         "<br>Loop: " + json[i].loop +
+                        "<br>Desc: " + (json[i].description == null ? "None" : json[i].description) +
                     "</td>" +
                     "<td valign='top'>" + buildList(json[i].deviceFilters) + "</td>" +
                     "<td valign='top'>" + buildList(json[i].sentenceFilters) + "</td>" +
                     "<td align='center' valign='top'><input type='checkbox' onchange='manageChannelVerbose(this, " + JSON.stringify(json[i]) + ");'" + (json[i].verbose ? " checked" : "") + "></td>" +
                     "<td align='center' valign='top'><input type='checkbox' onchange='manageChannelActive(this, " + JSON.stringify(json[i]) + ");'" + (json[i].active ? " checked" : "") + "></td>" +
                     "<td valign='top'><button onclick='removeChannel(" + JSON.stringify(json[i]) + ");'>remove</button></td>" +
-                    "<td>" + (json[i].description == null ? "" : json[i].description) +  "</td>" +
+                    "<td>" + (json[i].description == null ? "No Desc." : json[i].description) +  "</td>" +
                     "</tr>");
                     break;
                 case 'serial':
@@ -1339,6 +1340,7 @@ let generateDiagram = () => {
                         "<br>Path in archive: " + (json[i].pathInArchive ? json[i].pathInArchive : "-")  +
                         "<br>Between reads: " + json[i].pause + " ms" +
                         "<br>Loop: " + json[i].loop +
+                        "<br>Desc: " + (json[i].description == null ? "None" : json[i].description) +
                         "</td>" + "<td valign='top'>" + valueOrText(buildList(json[i].deviceFilters), 'No Device Filter') +
                         "</td>" + "<td valign='top'>" + valueOrText(buildList(json[i].sentenceFilters), 'No Sentence Filter') +
                         "</td>" + "</tr>");
