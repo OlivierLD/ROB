@@ -1,0 +1,202 @@
+#
+# Generated Mon Dec 21 2026 14:07:41 GMT+0100 (Central European Standard Time)
+#
+description:
+  Archipel de Madere
+borders:
+  - border-name: "Madeira"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: 32.87122529497138
+        longitude: -17.18742370605469
+      - rank: 2
+        latitude: 32.87122529497138
+        longitude: -17.163391113281254
+      - rank: 3
+        latitude: 32.84065447968427
+        longitude: -17.14279174804688
+      - rank: 4
+        latitude: 32.80834179789677
+        longitude: -17.053527832031254
+      - rank: 5
+        latitude: 32.82623062784121
+        longitude: -16.993789672851566
+      - rank: 6
+        latitude: 32.83719296893632
+        longitude: -16.907958984375004
+      - rank: 7
+        latitude: 32.80718755615863
+        longitude: -16.856460571289066
+      - rank: 8
+        latitude: 32.77313068261676
+        longitude: -16.822814941406254
+      - rank: 9
+        latitude: 32.74772384884331
+        longitude: -16.73149108886719
+      - rank: 10
+        latitude: 32.75292129095981
+        longitude: -16.694412231445316
+      - rank: 11
+        latitude: 32.727508691402356
+        longitude: -16.658020019531254
+      - rank: 12
+        latitude: 32.74425871895697
+        longitude: -16.694412231445316
+      - rank: 13
+        latitude: 32.73212970307759
+        longitude: -16.749343872070316
+      - rank: 14
+        latitude: 32.70555561516508
+        longitude: -16.768569946289066
+      - rank: 15
+        latitude: 32.640820391386406
+        longitude: -16.83517456054688
+      - rank: 16
+        latitude: 32.64486771689712
+        longitude: -16.90177917480469
+      - rank: 17
+        latitude: 32.630990409869355
+        longitude: -16.94778442382813
+      - rank: 18
+        latitude: 32.65296181846329
+        longitude: -17.023315429687504
+      - rank: 19
+        latitude: 32.713644219267394
+        longitude: -17.18467712402344
+      - rank: 20
+        latitude: 32.77255333509089
+        longitude: -17.24441528320313
+      - rank: 21
+        latitude: 32.81180443317097
+        longitude: -17.26707458496094
+      - rank: 22
+        latitude: 32.86949515275563
+        longitude: -17.20115661621094
+  - border-name: "Porto Santo"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: 33.106856808616655
+        longitude: -16.322422027587894
+      - rank: 2
+        latitude: 33.10398090698371
+        longitude: -16.314182281494144
+      - rank: 3
+        latitude: 33.0972221676745
+        longitude: -16.307659149169925
+      - rank: 4
+        latitude: 33.096934550217604
+        longitude: -16.298732757568363
+      - rank: 5
+        latitude: 33.099523073449845
+        longitude: -16.295642852783207
+      - rank: 6
+        latitude: 33.091469639732736
+        longitude: -16.29426956176758
+      - rank: 7
+        latitude: 33.08355929921791
+        longitude: -16.29907608032227
+      - rank: 8
+        latitude: 33.08226481211367
+        longitude: -16.294441223144535
+      - rank: 9
+        latitude: 33.07536055911826
+        longitude: -16.290149688720707
+      - rank: 10
+        latitude: 33.0747851802408
+        longitude: -16.294441223144535
+      - rank: 11
+        latitude: 33.06946274723437
+        longitude: -16.298217773437504
+      - rank: 12
+        latitude: 33.060687222327005
+        longitude: -16.294612884521488
+      - rank: 13
+        latitude: 33.060687222327005
+        longitude: -16.298217773437504
+      - rank: 14
+        latitude: 33.06270135458996
+        longitude: -16.312122344970707
+      - rank: 15
+        latitude: 33.05852917233038
+        longitude: -16.331863403320316
+      - rank: 16
+        latitude: 33.02428103435527
+        longitude: -16.379585266113285
+      - rank: 17
+        latitude: 33.02975011767349
+        longitude: -16.385250091552738
+      - rank: 18
+        latitude: 33.03118929371964
+        longitude: -16.39194488525391
+      - rank: 19
+        latitude: 33.0403994638293
+        longitude: -16.399326324462894
+      - rank: 20
+        latitude: 33.04212626353765
+        longitude: -16.38971328735352
+      - rank: 21
+        latitude: 33.05824142833349
+        longitude: -16.3776969909668
+      - rank: 22
+        latitude: 33.06426587195273
+        longitude: -16.377096176147464
+      - rank: 23
+        latitude: 33.070056142536224
+        longitude: -16.37374877929688
+      - rank: 24
+        latitude: 33.07336469752457
+        longitude: -16.377396583557132
+      - rank: 25
+        latitude: 33.07491104469182
+        longitude: -16.376881599426273
+      - rank: 26
+        latitude: 33.076493325285945
+        longitude: -16.37198925018311
+      - rank: 27
+        latitude: 33.08037698426714
+        longitude: -16.372160911560062
+      - rank: 28
+        latitude: 33.08249854036144
+        longitude: -16.369886398315433
+      - rank: 29
+        latitude: 33.08350536263564
+        longitude: -16.36246204376221
+      - rank: 30
+        latitude: 33.08332557378916
+        longitude: -16.360316276550297
+      - rank: 31
+        latitude: 33.08782018468703
+        longitude: -16.357827186584476
+      - rank: 32
+        latitude: 33.09288983006187
+        longitude: -16.35349273681641
+      - rank: 33
+        latitude: 33.09217074921811
+        longitude: -16.34928703308106
+      - rank: 34
+        latitude: 33.097312047936796
+        longitude: -16.342678070068363
+      - rank: 35
+        latitude: 33.101050985411696
+        longitude: -16.333966255187992
+      - rank: 36
+        latitude: 33.10421457750438
+        longitude: -16.324095726013187
+      - rank: 37
+        latitude: 33.10665909339243
+        longitude: -16.32349491119385
+markers:
+  - label: "Madeira"
+    latitude: 32.752343812367535
+    longitude: -16.98966979980469
+    type: default
+  - label: "Funchal"
+    latitude: 32.64376556157816
+    longitude: -16.908946037292484
+    type: default
+  - label: "Porto Santo"
+    latitude: 33.076655147833485
+    longitude: -16.33701324462891
+    type: default
