@@ -28,6 +28,6 @@ See also the other scripts in the same folder
 
 # What you'll get
 You will - when deployed on the destination machine - have a Web UI like
-[this](https://htmlpreview.github.io/?https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/MUX-implementations/RESTNavServer/launchers/web/index.html)
+[this](https://htmlpreview.github.io/?https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/MUX-implementations/RESTNavServer/launchers/web/index.html) (this UI has some limits... Yours would work much better).
 
 ---

@@ -85,6 +85,7 @@ PROXY_SETTINGS=
 #
 REBUILD_REQUEST=Y
 #
+#
 SMALL_DIR=$(realpath ../NMEA-multiplexer-basic)
 BIG_DIR=$(realpath ../RESTNavServer)
 #
@@ -154,6 +155,9 @@ else
   ls -lisa ${BIG_DIR}/build/libs/RESTNavServer-1.0-all.jar
   cp ${BIG_DIR}/build/libs/RESTNavServer-1.0-all.jar ${distdir}/build/libs/mux-all.jar
 fi
+echo -e "--- The jar file size: ---"
+ls -lisah ${distdir}/build/libs/mux-all.jar
+echo -e "--------------------------"
 # Log folder
 # mkdir ${distdir}/logged
 # Web resources, zipped. To see the content: unzip -vl web.zip
@@ -220,6 +224,9 @@ fi
 if [[ "${ZIP_THE_WEB}" == "Y" ]]; then
   echo -e "Zipping from $(pwd) ..."
   zip -r ${TO_PROD_DIR}/${distdir}/web.zip *
+  echo -e "--- The zipfile size: ---"
+  ls -lisah ${TO_PROD_DIR}/${distdir}/web.zip
+  echo -e "-------------------------"
   cd ..
   echo -e "-------------------------------------------------"
   echo -e "web.zip created, removing the web folder."
@@ -229,6 +236,10 @@ if [[ "${ZIP_THE_WEB}" == "Y" ]]; then
   echo -e "-------------------------------------------------"
 else
   cd ..
+  echo -e "--- The web folder size: ---"
+  du -hs ${TO_PROD_DIR}/${distdir}/web
+  echo -e "----------------------------"
+  #
   echo -e "-------------------------------------------------"
   echo -e "NO web.zip created. Web folder's content remains."
   echo -e "-------------------------------------------------"
