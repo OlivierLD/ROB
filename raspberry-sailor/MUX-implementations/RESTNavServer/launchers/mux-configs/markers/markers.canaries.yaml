@@ -1,0 +1,747 @@
+#
+# Generated Mon Dec 21 2026 12:21:27 GMT+0100 (Central European Standard Time)
+#
+description:
+  Canary Islands
+borders:
+  - border-name: "Tenerife"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: 28.34230948842421
+        longitude: -16.922378540039066
+      - rank: 2
+        latitude: 28.355717330831123
+        longitude: -16.922378540039066
+      - rank: 3
+        latitude: 28.36100446516184
+        longitude: -16.916885375976566
+      - rank: 4
+        latitude: 28.36432767194752
+        longitude: -16.90426826477051
+      - rank: 5
+        latitude: 28.36243949903902
+        longitude: -16.89757347106934
+      - rank: 6
+        latitude: 28.364780828446825
+        longitude: -16.8885612487793
+      - rank: 7
+        latitude: 28.368859149861716
+        longitude: -16.88555717468262
+      - rank: 8
+        latitude: 28.367273154603783
+        longitude: -16.882467269897464
+      - rank: 9
+        latitude: 28.388417808585434
+        longitude: -16.845817565917972
+      - rank: 10
+        latitude: 28.387813734117458
+        longitude: -16.84186935424805
+      - rank: 11
+        latitude: 28.39106059391272
+        longitude: -16.840753555297855
+      - rank: 12
+        latitude: 28.39332578604046
+        longitude: -16.828565597534183
+      - rank: 13
+        latitude: 28.381319716220805
+        longitude: -16.81491851806641
+      - rank: 14
+        latitude: 28.376109111991628
+        longitude: -16.807107925415043
+      - rank: 15
+        latitude: 28.379431845710386
+        longitude: -16.804533004760746
+      - rank: 16
+        latitude: 28.376411182994637
+        longitude: -16.794490814208988
+      - rank: 17
+        latitude: 28.373390434254524
+        longitude: -16.792087554931644
+      - rank: 18
+        latitude: 28.37558048566642
+        longitude: -16.781358718872074
+      - rank: 19
+        latitude: 28.375353930720564
+        longitude: -16.763849258422855
+      - rank: 20
+        latitude: 28.372446432632476
+        longitude: -16.751403808593754
+      - rank: 21
+        latitude: 28.382452422395794
+        longitude: -16.733207702636722
+      - rank: 22
+        latitude: 28.377468424730715
+        longitude: -16.7292594909668
+      - rank: 23
+        latitude: 28.37739290781334
+        longitude: -16.724710464477543
+      - rank: 24
+        latitude: 28.38773822456696
+        longitude: -16.719732284545902
+      - rank: 25
+        latitude: 28.384415751104747
+        longitude: -16.711492538452152
+      - rank: 26
+        latitude: 28.384415751104747
+        longitude: -16.700420379638675
+      - rank: 27
+        latitude: 28.38598261235726
+        longitude: -16.69956207275391
+      - rank: 28
+        latitude: 28.386624452450288
+        longitude: -16.696386337280277
+      - rank: 29
+        latitude: 28.38715302372712
+        longitude: -16.69454097747803
+      - rank: 30
+        latitude: 28.394892515608927
+        longitude: -16.6948413848877
+      - rank: 31
+        latitude: 28.39598732493475
+        longitude: -16.69381141662598
+      - rank: 32
+        latitude: 28.394892515608927
+        longitude: -16.6928243637085
+      - rank: 33
+        latitude: 28.39262735696273
+        longitude: -16.693382263183597
+      - rank: 34
+        latitude: 28.39330690963941
+        longitude: -16.690421104431156
+      - rank: 35
+        latitude: 28.39051316521934
+        longitude: -16.68132305145264
+      - rank: 36
+        latitude: 28.39436398292133
+        longitude: -16.675400733947757
+      - rank: 37
+        latitude: 28.396327091046732
+        longitude: -16.677632331848148
+      - rank: 38
+        latitude: 28.401838700255173
+        longitude: -16.674284934997562
+      - rank: 39
+        latitude: 28.39964919119116
+        longitude: -16.670937538146976
+      - rank: 40
+        latitude: 28.401423452012665
+        longitude: -16.669263839721683
+      - rank: 41
+        latitude: 28.39972469225683
+        longitude: -16.667418479919437
+      - rank: 42
+        latitude: 28.401296045975656
+        longitude: -16.66711807250977
+      - rank: 43
+        latitude: 28.39889417757573
+        longitude: -16.665658950805668
+      - rank: 44
+        latitude: 28.401272452248293
+        longitude: -16.660165786743168
+      - rank: 45
+        latitude: 28.401574451561874
+        longitude: -16.658020019531254
+      - rank: 46
+        latitude: 28.395685309698575
+        longitude: -16.652956008911136
+      - rank: 47
+        latitude: 28.398403415841045
+        longitude: -16.64463043212891
+      - rank: 48
+        latitude: 28.397610642084075
+        longitude: -16.640982627868656
+      - rank: 49
+        latitude: 28.39470375423736
+        longitude: -16.63862228393555
+      - rank: 50
+        latitude: 28.39428847803653
+        longitude: -16.635060310363773
+      - rank: 51
+        latitude: 28.396213835797102
+        longitude: -16.631755828857425
+      - rank: 52
+        latitude: 28.395723061650166
+        longitude: -16.62094116210938
+      - rank: 53
+        latitude: 28.394477240147687
+        longitude: -16.614074707031254
+      - rank: 54
+        latitude: 28.39428847803653
+        longitude: -16.603474617004398
+      - rank: 55
+        latitude: 28.39617608402034
+        longitude: -16.600041389465336
+      - rank: 56
+        latitude: 28.400253198210358
+        longitude: -16.59665107727051
+      - rank: 57
+        latitude: 28.397950402991825
+        longitude: -16.593089103698734
+      - rank: 58
+        latitude: 28.398554419693777
+        longitude: -16.586995124816898
+      - rank: 59
+        latitude: 28.405009633171236
+        longitude: -16.57648086547852
+      - rank: 60
+        latitude: 28.41206839301422
+        longitude: -16.566095352172855
+      - rank: 61
+        latitude: 28.414597352935083
+        longitude: -16.559529304504398
+      - rank: 62
+        latitude: 28.418749245718818
+        longitude: -16.55420780181885
+      - rank: 63
+        latitude: 28.419655091601246
+        longitude: -16.54978752136231
+      - rank: 64
+        latitude: 28.417314973889155
+        longitude: -16.54747009277344
+      - rank: 65
+        latitude: 28.417465950786102
+        longitude: -16.54553890228272
+      - rank: 66
+        latitude: 28.420938360001777
+        longitude: -16.543564796447757
+      - rank: 67
+        latitude: 28.420108011636284
+        longitude: -16.54124736785889
+      - rank: 68
+        latitude: 28.41667331967563
+        longitude: -16.54021739959717
+      - rank: 69
+        latitude: 28.41667331967563
+        longitude: -16.532878875732425
+      - rank: 70
+        latitude: 28.41833406376604
+        longitude: -16.525712013244632
+      - rank: 71
+        latitude: 28.41954186128976
+        longitude: -16.518888473510746
+      - rank: 72
+        latitude: 28.42510887488157
+        longitude: -16.50283813476563
+      - rank: 73
+        latitude: 28.43839303953523
+        longitude: -16.49682998657227
+      - rank: 74
+        latitude: 28.43907229859091
+        longitude: -16.48833274841309
+      - rank: 75
+        latitude: 28.440279859476988
+        longitude: -16.48155212402344
+      - rank: 76
+        latitude: 28.441260992547413
+        longitude: -16.47683143615723
+      - rank: 77
+        latitude: 28.44858146741205
+        longitude: -16.47030830383301
+      - rank: 78
+        latitude: 28.453562119397766
+        longitude: -16.47485733032227
+      - rank: 79
+        latitude: 28.45861799583438
+        longitude: -16.46584510803223
+      - rank: 80
+        latitude: 28.458165240637467
+        longitude: -16.4600944519043
+      - rank: 81
+        latitude: 28.460278081632207
+        longitude: -16.455202102661136
+      - rank: 82
+        latitude: 28.468049954711354
+        longitude: -16.456747055053714
+      - rank: 83
+        latitude: 28.47966897057399
+        longitude: -16.443958282470707
+      - rank: 84
+        latitude: 28.517120274982787
+        longitude: -16.42112731933594
+      - rank: 85
+        latitude: 28.57834128141378
+        longitude: -16.324653625488285
+      - rank: 86
+        latitude: 28.587988635290493
+        longitude: -16.15848541259766
+      - rank: 87
+        latitude: 28.552409633469615
+        longitude: -16.119689941406254
+      - rank: 88
+        latitude: 28.519231936473
+        longitude: -16.143379211425785
+      - rank: 89
+        latitude: 28.451185019305473
+        longitude: -16.25289916992188
+      - rank: 90
+        latitude: 28.36300595443888
+        longitude: -16.37100219726563
+      - rank: 91
+        latitude: 28.306194320289396
+        longitude: -16.369628906250004
+      - rank: 92
+        latitude: 28.144054213786966
+        longitude: -16.42593383789063
+      - rank: 93
+        latitude: 28.04471284867091
+        longitude: -16.55502319335938
+      - rank: 94
+        latitude: 27.995007712835296
+        longitude: -16.696472167968754
+      - rank: 95
+        latitude: 28.05077288041047
+        longitude: -16.734924316406254
+      - rank: 96
+        latitude: 28.188848849758973
+        longitude: -16.831054687500004
+      - rank: 97
+        latitude: 28.25902970492491
+        longitude: -16.84341430664063
+  - border-name: "Gran Canaria"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: 28.16584854109881
+        longitude: -15.706329345703127
+      - rank: 2
+        latitude: 28.169783155058337
+        longitude: -15.64109802246094
+      - rank: 3
+        latitude: 28.146173301414613
+        longitude: -15.603332519531252
+      - rank: 4
+        latitude: 28.153438426382372
+        longitude: -15.527114868164064
+      - rank: 5
+        latitude: 28.125586104371028
+        longitude: -15.4632568359375
+      - rank: 6
+        latitude: 28.13588019735937
+        longitude: -15.439910888671877
+      - rank: 7
+        latitude: 28.1673618712824
+        longitude: -15.44059753417969
+      - rank: 8
+        latitude: 28.175836124768377
+        longitude: -15.41587829589844
+      - rank: 9
+        latitude: 28.160097691222347
+        longitude: -15.397338867187502
+      - rank: 10
+        latitude: 28.137696699353725
+        longitude: -15.424804687500002
+      - rank: 11
+        latitude: 28.101360809481005
+        longitude: -15.413818359375002
+      - rank: 12
+        latitude: 28.054105752301187
+        longitude: -15.417938232421877
+      - rank: 13
+        latitude: 27.99773602867913
+        longitude: -15.369873046875002
+      - rank: 14
+        latitude: 27.94618950942892
+        longitude: -15.379486083984377
+      - rank: 15
+        latitude: 27.92981075682144
+        longitude: -15.36094665527344
+      - rank: 16
+        latitude: 27.93345069419669
+        longitude: -15.37742614746094
+      - rank: 17
+        latitude: 27.87641092948138
+        longitude: -15.3863525390625
+      - rank: 18
+        latitude: 27.85152246827885
+        longitude: -15.39115905761719
+      - rank: 19
+        latitude: 27.803550544156234
+        longitude: -15.42686462402344
+      - rank: 20
+        latitude: 27.759810840024073
+        longitude: -15.56144714355469
+      - rank: 21
+        latitude: 27.736111157928224
+        longitude: -15.57243347167969
+      - rank: 22
+        latitude: 27.753126836488857
+        longitude: -15.680236816406252
+      - rank: 23
+        latitude: 27.816911943983616
+        longitude: -15.768814086914064
+      - rank: 24
+        latitude: 27.910395687266014
+        longitude: -15.83610534667969
+      - rank: 25
+        latitude: 28.01531685154427
+        longitude: -15.820999145507814
+      - rank: 26
+        latitude: 28.04562187520127
+        longitude: -15.763320922851564
+      - rank: 27
+        latitude: 28.09409215409564
+        longitude: -15.708389282226564
+      - rank: 28
+        latitude: 28.101436522050328
+        longitude: -15.713539123535158
+  - border-name: "La Gomera"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: 28.21456701823111
+        longitude: -17.26432800292969
+      - rank: 2
+        latitude: 28.199439433512627
+        longitude: -17.19841003417969
+      - rank: 3
+        latitude: 28.147989628866718
+        longitude: -17.11807250976563
+      - rank: 4
+        latitude: 28.095909364096048
+        longitude: -17.098159790039066
+      - rank: 5
+        latitude: 28.03350088980817
+        longitude: -17.17094421386719
+      - rank: 6
+        latitude: 28.02319697859139
+        longitude: -17.243041992187504
+      - rank: 7
+        latitude: 28.026227643111724
+        longitude: -17.27462768554688
+      - rank: 8
+        latitude: 28.100149401106123
+        longitude: -17.34878540039063
+      - rank: 9
+        latitude: 28.1685725200194
+        longitude: -17.33779907226563
+      - rank: 10
+        latitude: 28.198834285568235
+        longitude: -17.319946289062504
+  - border-name: "La Palma"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: 28.855799983572123
+        longitude: -17.911148071289066
+      - rank: 2
+        latitude: 28.83414770436345
+        longitude: -17.87338256835938
+      - rank: 3
+        latitude: 28.838959711417814
+        longitude: -17.78274536132813
+      - rank: 4
+        latitude: 28.736656721766202
+        longitude: -17.724380493164066
+      - rank: 5
+        latitude: 28.67884131406748
+        longitude: -17.76695251464844
+      - rank: 6
+        latitude: 28.628226638582973
+        longitude: -17.751159667968754
+      - rank: 7
+        latitude: 28.57577855428244
+        longitude: -17.75802612304688
+      - rank: 8
+        latitude: 28.449071996582614
+        longitude: -17.839050292968754
+      - rank: 9
+        latitude: 28.4653713639739
+        longitude: -17.866516113281254
+      - rank: 10
+        latitude: 28.59507284711739
+        longitude: -17.927627563476566
+      - rank: 11
+        latitude: 28.75652338633219
+        longitude: -18.006591796875004
+      - rank: 12
+        latitude: 28.784210006249328
+        longitude: -18.00521850585938
+      - rank: 13
+        latitude: 28.83174161739696
+        longitude: -17.95303344726563
+  - border-name: "El Hierro"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: 27.848638679598615
+        longitude: -17.92831420898438
+      - rank: 2
+        latitude: 27.80734656350937
+        longitude: -17.88162231445313
+      - rank: 3
+        latitude: 27.72957764669604
+        longitude: -17.93106079101563
+      - rank: 4
+        latitude: 27.727754271331623
+        longitude: -17.94651031494141
+      - rank: 5
+        latitude: 27.646583208615187
+        longitude: -17.97122955322266
+      - rank: 6
+        latitude: 27.638067393063356
+        longitude: -17.98873901367188
+      - rank: 7
+        latitude: 27.650232640915824
+        longitude: -18.00968170166016
+      - rank: 8
+        latitude: 27.683984115304558
+        longitude: -18.034744262695316
+      - rank: 9
+        latitude: 27.703135719153323
+        longitude: -18.143577575683597
+      - rank: 10
+        latitude: 27.716205519106815
+        longitude: -18.161430358886722
+      - rank: 11
+        latitude: 27.730109458765018
+        longitude: -18.157653808593754
+      - rank: 12
+        latitude: 27.729957512724383
+        longitude: -18.152675628662113
+      - rank: 13
+        latitude: 27.747429918689036
+        longitude: -18.1519889831543
+      - rank: 14
+        latitude: 27.749556802862994
+        longitude: -18.155593872070316
+      - rank: 15
+        latitude: 27.770671470460634
+        longitude: -18.132076263427738
+      - rank: 16
+        latitude: 27.76915256636222
+        longitude: -18.121433258056644
+      - rank: 17
+        latitude: 27.762924837895593
+        longitude: -18.11800003051758
+      - rank: 18
+        latitude: 27.752747051240924
+        longitude: -18.07954788208008
+      - rank: 19
+        latitude: 27.761405825672846
+        longitude: -18.035087585449222
+      - rank: 20
+        latitude: 27.783429427709798
+        longitude: -18.01294326782227
+      - rank: 21
+        latitude: 27.80074140445071
+        longitude: -17.988395690917972
+      - rank: 22
+        latitude: 27.823516119776443
+        longitude: -17.996635437011722
+      - rank: 23
+        latitude: 27.842036032544588
+        longitude: -17.95801162719727
+  - border-name: "Fuertaventura"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: 28.75381451822463
+        longitude: -13.885345458984377
+      - rank: 2
+        latitude: 28.709258610495475
+        longitude: -13.842773437500002
+      - rank: 3
+        latitude: 28.577889039986367
+        longitude: -13.833160400390627
+      - rank: 4
+        latitude: 28.499471165031046
+        longitude: -13.855133056640627
+      - rank: 5
+        latitude: 28.40408478754051
+        longitude: -13.8592529296875
+      - rank: 6
+        latitude: 28.229994947322055
+        longitude: -13.937530517578127
+      - rank: 7
+        latitude: 28.168269859119324
+        longitude: -14.208068847656252
+      - rank: 8
+        latitude: 28.03865247546875
+        longitude: -14.334411621093752
+      - rank: 9
+        latitude: 28.06410374804977
+        longitude: -14.506072998046875
+      - rank: 10
+        latitude: 28.107871895167204
+        longitude: -14.494400024414064
+      - rank: 11
+        latitude: 28.102117932770184
+        longitude: -14.452171325683596
+      - rank: 12
+        latitude: 28.1475355498917
+        longitude: -14.310379028320314
+      - rank: 13
+        latitude: 28.2222812614728
+        longitude: -14.217681884765627
+      - rank: 14
+        latitude: 28.319644498673835
+        longitude: -14.20738220214844
+      - rank: 15
+        latitude: 28.357416795584715
+        longitude: -14.17064666748047
+      - rank: 16
+        latitude: 28.435034416780848
+        longitude: -14.14867401123047
+      - rank: 17
+        latitude: 28.4634095361356
+        longitude: -14.11296844482422
+      - rank: 18
+        latitude: 28.58979741560826
+        longitude: -14.03434753417969
+      - rank: 19
+        latitude: 28.61361012035532
+        longitude: -14.03881072998047
+      - rank: 20
+        latitude: 28.678991916509837
+        longitude: -14.00962829589844
+      - rank: 21
+        latitude: 28.710914744133255
+        longitude: -14.018211364746094
+      - rank: 22
+        latitude: 28.73530203886576
+        longitude: -13.978385925292969
+      - rank: 23
+        latitude: 28.75125607826205
+        longitude: -13.924827575683596
+  - border-name: "Lanzarote"
+    type: "closed"
+    border-elements:
+      - rank: 1
+        latitude: 29.251058733968815
+        longitude: -13.4747314453125
+      - rank: 2
+        latitude: 29.200722863193885
+        longitude: -13.430786132812502
+      - rank: 3
+        latitude: 29.156358870109045
+        longitude: -13.422546386718752
+      - rank: 4
+        latitude: 29.11797454967972
+        longitude: -13.467864990234377
+      - rank: 5
+        latitude: 29.091577016928234
+        longitude: -13.448638916015627
+      - rank: 6
+        latitude: 29.014745722129636
+        longitude: -13.467864990234377
+      - rank: 7
+        latitude: 28.953479837319744
+        longitude: -13.554382324218752
+      - rank: 8
+        latitude: 28.928242164717012
+        longitude: -13.617553710937502
+      - rank: 9
+        latitude: 28.909009336798892
+        longitude: -13.728790283203127
+      - rank: 10
+        latitude: 28.836854485711072
+        longitude: -13.778228759765627
+      - rank: 11
+        latitude: 28.853695098661536
+        longitude: -13.878479003906252
+      - rank: 12
+        latitude: 28.88571481089202
+        longitude: -13.88328552246094
+      - rank: 13
+        latitude: 28.92839240714307
+        longitude: -13.829040527343752
+      - rank: 14
+        latitude: 28.953029218504206
+        longitude: -13.83556365966797
+      - rank: 15
+        latitude: 28.998982234737756
+        longitude: -13.831787109375002
+      - rank: 16
+        latitude: 29.03470935341453
+        longitude: -13.814964294433596
+      - rank: 17
+        latitude: 29.063822313716322
+        longitude: -13.774795532226564
+      - rank: 18
+        latitude: 29.07792563775743
+        longitude: -13.751792907714846
+      - rank: 19
+        latitude: 29.0833263996572
+        longitude: -13.720893859863283
+      - rank: 20
+        latitude: 29.080626054098033
+        longitude: -13.708534240722658
+      - rank: 21
+        latitude: 29.123223251836233
+        longitude: -13.658409118652346
+      - rank: 22
+        latitude: 29.124123002454105
+        longitude: -13.64055633544922
+      - rank: 23
+        latitude: 29.11542508342101
+        longitude: -13.635749816894533
+      - rank: 24
+        latitude: 29.136118925084645
+        longitude: -13.602790832519533
+      - rank: 25
+        latitude: 29.115125142060144
+        longitude: -13.557815551757814
+      - rank: 26
+        latitude: 29.1412167683373
+        longitude: -13.525199890136719
+      - rank: 27
+        latitude: 29.202071467865686
+        longitude: -13.505630493164064
+markers:
+  - label: "Tenerife"
+    latitude: 28.283823966106382
+    longitude: -16.586608886718754
+    type: default
+  - label: "Gran Canaria"
+    latitude: 27.951951813275667
+    longitude: -15.608825683593752
+    type: default
+  - label: "La Gomera"
+    latitude: 28.116199452011337
+    longitude: -17.237548828125004
+    type: default
+  - label: "El Hierro"
+    latitude: 27.74112498227902
+    longitude: -17.998352050781254
+    type: default
+  - label: "La Palma"
+    latitude: 28.70157983015765
+    longitude: -17.855529785156254
+    type: default
+  - label: "Fuertaventura"
+    latitude: 28.4161637679716
+    longitude: -14.003448486328127
+    type: default
+  - label: "Lanzarote"
+    latitude: 29.02675438398136
+    longitude: -13.636779785156252
+    type: default
+  - label: "Santa Cruz"
+    latitude: 28.47338807036272
+    longitude: -16.243329048156742
+    type: default
+  - label: "Puerto de Garachico"
+    latitude: 28.373100154650132
+    longitude: -16.7540055513382
+    type: default
+  - label: "Los Gigantes"
+    latitude: 28.24741486015183
+    longitude: -16.842319965362552
+    type: default
+  - label: "Los Cristianos"
+    latitude: 28.047856532761692
+    longitude: -16.71604156494141
+    type: default
+  - label: "Las Galletas"
+    latitude: 28.007502454226525
+    longitude: -16.660552024841312
+    type: default
+  - label: "Marina San Miguel"
+    latitude: 28.01978264338918
+    longitude: -16.615061759948734
+    type: default
+  - label: "Pic de Teide"
+    latitude: 28.27261340378933
+    longitude: -16.642280817031864
+    type: red-triangle
