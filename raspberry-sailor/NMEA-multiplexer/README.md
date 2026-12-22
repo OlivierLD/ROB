@@ -55,6 +55,31 @@ This configuration file is written in `yaml` (Yet Another Markup Language), its 
 detailed in the [manual](./manual.md). Some utilities to generate this config file
 are provided in this repo.
 
+It is also possible to combine several machines, for the same purpose...
+
+![](./docimages/3-mux.png)
+
+## Web Consoles
+All kinds of consoles are available, from the simplest to the most sophisticated...
+
+Raw Console:  
+![Raw Console](./docimages/raw.console.png)
+
+As seen from space:  
+![](./docimages/from.space.png)
+
+Full Graphical Console:  
+![](./docimages/full.00.png)
+
+![](./docimages/full.01.png)
+
+For mobile devices:  
+![](./docimages/mobile.00.png)
+
+
+The list is not closed! Develop your own, or ask (nicely) for it!
+
+
 ---
 
 - At the center of the picture, we have the NMEA-Multiplexer

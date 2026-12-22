@@ -180,12 +180,12 @@
     });
     events.subscribe('log', function(val) {
       if (VERBOSE) console.log(`LOG: ${val}`);
-      let value = `${val.toFixed(0)} nm`;
+      let value = `Boat : ${val.toFixed(0)} nm`;
       document.getElementById('log-value').innerHTML = value;
     });
     events.subscribe('day-log', function(val) {
       if (VERBOSE) console.log(`DAY-LOG: ${val}`);
-      let value = `${val.toFixed(2)} nm`;
+      let value = `Daily: ${val.toFixed(2)} nm`;
       document.getElementById('day-log-value').innerHTML = value;
     });
     events.subscribe('hdg', function(val) {
@@ -451,8 +451,8 @@
         </div>
         <div id="log" class="one-cell-display" style="display: grid;">
           <div class="cell-label">LOG</div>
-          <div class="small-cell-value" id="log-value">0000</div>
-          <div class="small-cell-value" id="day-log-value">00.00</div>
+          <div class="small-cell-value-2"     id="log-value">Boat : 0000</div>
+          <div class="small-cell-value-2" id="day-log-value">Daily: 00.00</div>
         </div>
         <div id="dbt" class="one-cell-display" style="display: grid;">
           <div class="cell-label">DBT</div>
