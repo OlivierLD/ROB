@@ -131,6 +131,8 @@ def get_mime_type(filename: str) -> str:
         encoding = TEXT_CSS
     elif extension.upper() == '.JS':
         encoding = TEXT_JAVASCRIPT
+    elif extension.upper() == '.YAML':
+        encoding = TEXT_PLAIN
     elif extension.upper() == '.XML':
         encoding = TEXT_XML
     elif extension.upper() == '.JSON':

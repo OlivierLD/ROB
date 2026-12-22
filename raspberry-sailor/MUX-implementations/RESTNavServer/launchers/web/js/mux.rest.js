@@ -995,27 +995,27 @@ let buildTable = (context, markerFiles, channels, forwarders, computers) => {
         // Context and Markers
         "<tr><th  width='45%' colspan='2'>Context</th><th width='55%'>Available Markers Files</th></tr>" +
         "<tr><td colspan='2' style='vertical-align: top;'>" + context + "</td>" + "<td width='45%' style='vertical-align: top; overflow-x: scroll;'>" + markerFiles + "</td></tr>" +
-        "</table>" +
+    "</table>" +
 
-        "<br/><br/>" +
+    "<br/><br/>" +
 
-        // Listeners and Talkers
-        "<table width='100%'>" +
-            // Data
-            "<tr>" +
-                "<th width='45%'>Pulled in from (listeners)</th>" +
-                "<th width='10%'></th>" +  // Antenna
-                "<th width='45%'>Pushed out to (talkers &amp; computers)</th>" +
-            "</tr>" +
-            "<tr>" +
-                "<td valign='middle' align='center' rowspan='2' title='Channels'>" + channels + "</td>" +
-                "<td valign='middle' align='center' rowspan='2'><img src='images/antenna.png' width='32' height='32' alt='MUX' title='MUX'></td>" +
-                "<td valign='middle' align='center' title='Forwarders'>" + forwarders + "</td>" +
-            "</tr>" +
-            "<tr>" +
-                "<td valign='middle' align='center' title='Computers'>" + computers + "</td>" +
-            "</tr>" +
-        "</table>";
+    // Listeners and Talkers
+    "<table width='100%'>" +
+        // Data
+        "<tr>" +
+            "<th width='45%'>Pulled in from (listeners)</th>" +
+            "<th width='10%'></th>" +  // Antenna
+            "<th width='45%'>Pushed out to (talkers &amp; computers)</th>" +
+        "</tr>" +
+        "<tr>" +
+            "<td valign='middle' align='center' rowspan='2' title='Channels'>" + channels + "</td>" +
+            "<td valign='middle' align='center' rowspan='2'><img src='images/antenna.png' width='32' height='32' alt='MUX' title='MUX'></td>" +
+            "<td valign='middle' align='center' title='Forwarders'>" + forwarders + "</td>" +
+        "</tr>" +
+        "<tr>" +
+            "<td valign='middle' align='center' title='Computers'>" + computers + "</td>" +
+        "</tr>" +
+    "</table>";
     return html;
 };
 
@@ -1270,7 +1270,7 @@ let generateDiagram = () => {
         let json = JSON.parse(value);
         setRESTPayload(json, (after - before));
         console.log("Building Context Table");
-        let html = "<table width='100%'>";
+        let html = "<table width='200%'>";  // Will overflow-scroll!
         html += "<tr><td><div style='max-height: 200px; overflow-y: scroll;'>";
         html += "<ul id='available-markers'>";
         json.forEach(fDesc => {

@@ -56,7 +56,7 @@
 # - Button UP, button DOWN.
 # - click        (on both buttons, 1 & 2).
 # - long click   (on button 1)
-# - double click (available)
+# - double click (available, not used here)
 #
 # Long press on button 1 will suggest a shutdown.
 #

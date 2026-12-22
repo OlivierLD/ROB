@@ -1,9 +1,10 @@
 #
 # Markers & Borders
 # Etel, Groix, San Juan, various stuff
+# For demo/debug
 #
 description:
-  Markers & Borders, Etel, Groix, San Juan, various stuff
+  Markers & Borders, Etel, Groix, San Juan, various demo stuff
 markers:
   - latitude: 47.705 
     longitude: -3.105 

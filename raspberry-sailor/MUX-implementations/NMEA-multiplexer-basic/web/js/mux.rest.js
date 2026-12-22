@@ -1283,7 +1283,7 @@ let generateDiagram = () => {
         let json = JSON.parse(value);
         setRESTPayload(json, (after - before));
         console.log("Building Context Table");
-        let html = "<table width='100%'>";
+        let html = "<table width='200%'>"; // Will scroll
         html += "<tr><td><div style='max-height: 200px; overflow-y: scroll;'>";
         html += "<ul id='available-markers'>";
         json.forEach(fDesc => {
