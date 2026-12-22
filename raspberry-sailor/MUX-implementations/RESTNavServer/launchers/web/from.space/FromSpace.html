@@ -2610,6 +2610,9 @@ let toggleForeground = () => {
 
                 document.getElementById('celestial-sphere-01').latitude = val.lat;
                 document.getElementById('celestial-sphere-01').longitude = val.lng;
+
+                let hemisphere = (val.lat >= 0 ? "N" : "S");
+                document.getElementById('sky-map-01').hemisphere = hemisphere; // Important !
             }
         });
         // events.subscribe(MARKERS, val => {
