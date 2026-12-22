@@ -33,6 +33,23 @@ The `main` method is in `nmea.mux.GenericNMEAMultiplexer`.
 
 ---
 
+# Architecture
+The Multiplexer is the central part of the picture.  
+It can (all items are optional):
+- Read (or generate, produce) data
+  - _**From**_ several channels, like Serial Port, TCP, UDP, WebSockets, GPSd, etc
+- Forward those data, using standard protocols
+  - _**To**_ several channels, like Serial Port, TCP, UDP, WebSockets, GPSd, etc
+- Compute extra data, based on the data read from input channels
+- Put the data into a cache (in JSON format)
+- Start a Web Server (for REST or HTTP requests)
+  - This allows web pages to be used to display several nevigation consoles
+
+All details about inout channels, output channels, computers and others, are detailed in 
+the [manual](./manual.md).
+
+---
+
 - At the center of the picture, we have the NMEA-Multiplexer
   - This is also hosting an optional HTTP server, implementing REST and Web interfaces to the data.
 - Then you have Consumers (aka channels), bringing in NMEA Data
