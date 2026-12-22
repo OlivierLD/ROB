@@ -33,7 +33,7 @@ The `main` method is in `nmea.mux.GenericNMEAMultiplexer`.
 
 ---
 
-# Architecture
+# High level architecture
 The Multiplexer is the central part of the picture.  
 It can (all items are optional):
 - Read (or generate, produce) data
@@ -43,10 +43,17 @@ It can (all items are optional):
 - Compute extra data, based on the data read from input channels
 - Put the data into a cache (in JSON format)
 - Start a Web Server (for REST or HTTP requests)
-  - This allows web pages to be used to display several nevigation consoles
+  - This allows web pages to be used to display several navigation consoles.
+  - The web interface does NOT use any external libraries, it only uses standard components (see [w3c.org](https://www.w3.org/)),
+    this allows _**any**_ web browser to access the web interface.
 
-All details about inout channels, output channels, computers and others, are detailed in 
+All details about input channels, output channels, computers and others, are given in 
 the [manual](./manual.md).
+
+_**All**_ those features are driven by a configuration file, provided to the Multiplexer at startup.  
+This configuration file is written in `yaml` (Yet Another Markup Language), its structure is - again - 
+detailed in the [manual](./manual.md). Some utilities to generate this config file
+are provided in this repo.
 
 ---
 
