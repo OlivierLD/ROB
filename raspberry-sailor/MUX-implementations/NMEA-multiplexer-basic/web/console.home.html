@@ -155,8 +155,10 @@ var qrcode = new QRCode(document.getElementById("qrcode"), {
 	height: 250
 });
 
-var makeTopCode = function() {
-	var url = document.location.href;
+var makeTopCode = function(url) {
+	if (! url) {
+		url = document.location.href;
+	}
 	makeCode(url);
 };
 
@@ -180,7 +182,7 @@ window.onload = () => {
 	let root = window.location.href.substring(0, lastSlash);
 	let parentURL = root + '/index.html';
 	console.log(`Will redirect to ${parentURL}`);
-	makeTopCode(parentURL);
+	makeCode(parentURL);
 
 	/*
 	 * QS parameters management here.
