@@ -173,6 +173,7 @@ window.onload = () => {
 	let lastSlash = window.location.href.lastIndexOf('/');
 	let root = window.location.href.substring(0, lastSlash);
 	let parentURL = root + '/index.html';
+	console.log(`Will redirect to ${parentURL}`);
 	makeTopCode(parentURL);
 
 	/*
