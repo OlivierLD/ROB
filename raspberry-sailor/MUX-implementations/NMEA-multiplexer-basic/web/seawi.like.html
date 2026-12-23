@@ -138,7 +138,7 @@
 
 	// XMLNS Required.
 	const XMLNS = "http://www.w3.org/2000/svg";
-	// const DEBUG = false;
+	const DEBUG = false;
 
 	if (Math.toRadians === undefined) {
 		Math.toRadians = (deg) => {
@@ -485,6 +485,17 @@
 		}
 		return null;
 	}
+
+	var displayErr = function(err) { // Required by ajax.manager.js
+		if (err !== undefined) {
+			let messHolder = document.getElementById("err-mess");
+			if (messHolder) {
+				messHolder.innerHTML = ("<small>" + err + "</small>");
+			} else {
+				console.log(err);
+			}
+		}
+	};
 
 	window.onload = () => {
 		initAjax();

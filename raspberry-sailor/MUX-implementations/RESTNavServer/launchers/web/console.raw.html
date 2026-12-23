@@ -86,8 +86,6 @@
     <script type="text/javascript" src="js/ajax.manager.js"></script>
     <script type="text/javascript">
 
-  var lastKnownPosition;
-
   var getQSPrm = function(prm) {
     var value;
     var loc = document.location.toString();
@@ -143,7 +141,8 @@
     // resizeComponents();
     var theme = getQSPrm('theme');
     if (theme !== undefined) {
-      changeTheme(theme);
+      // changeTheme(theme);
+      console.log(`Unmanaged theme prm ${theme}`);
     }
     /*
      * SUBSCRIBERS HERE.
@@ -236,31 +235,31 @@
     events.subscribe('cdr', function(val) {
       if (VERBOSE) console.log(`CDR: ${val}`);
     });
-	  events.subscribe('csp', function(val) {
+    events.subscribe('csp', function(val) {
       if (VERBOSE) console.log(`CSP: ${val}`);
-	  });
-	  events.subscribe("csp-30000", function(val) {
+    });
+    events.subscribe("csp-30000", function(val) {
       if (VERBOSE) console.log(`CSP-30s: ${val}`);
-		});
-	  events.subscribe("cdr-30000", function(val) {
+    });
+    events.subscribe("cdr-30000", function(val) {
       if (VERBOSE) console.log(`CDR-30s: ${val}`);
-	  });
-	  events.subscribe("csp-60000", function(val) {
+    });
+    events.subscribe("csp-60000", function(val) {
       if (VERBOSE) console.log(`CSP-1m: ${val}`);
-	  });
-	  events.subscribe("cdr-60000", function(val) {
+    });
+    events.subscribe("cdr-60000", function(val) {
       if (VERBOSE) console.log(`CDR-1m: ${val}`);
-	  });
-	  events.subscribe("csp-600000", function(val) {
+    });
+    events.subscribe("csp-600000", function(val) {
       if (VERBOSE) console.log(`CSP-10m: ${val}`);
       let value = `${val.toFixed(2)} kt`;
       document.getElementById('csp-value').innerHTML = value;
-	  });
-	  events.subscribe("cdr-600000", function(val) {
+    });
+    events.subscribe("cdr-600000", function(val) {
       if (VERBOSE) console.log(`CDR-10m: ${val}`);
       let value = `${val.toFixed(0)}&deg;`;
       document.getElementById('cdr-value').innerHTML = value;
-	  });
+    });
     events.subscribe('cog', function(val) {
       if (VERBOSE) console.log(`COG: ${val}`);
       let value = `${val.toFixed(0)}&deg;`;
@@ -313,67 +312,17 @@
     });
     // TODO Set and drift ?
 
-  };
+    // End of Subscribers
+  }; // End of onload
 
   const months = [ "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-	  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" ];
+	               "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" ];
 
-  var displayErr = function(err) {
+  var displayErr = function(err) { // Required by ajax.manager.js
     if (err !== undefined) {
 	    document.getElementById("err-mess").innerHTML = ("<small>" + err + "</small>");
     }
   };
-
-  var changeTheme = function(value) {
-
-	  var cssLink = document.getElementById("theme");
-	  var newCssLoc = cssLink.href.substring(0, cssLink.href.lastIndexOf("/")) + "/" + value;
-	  cssLink.href = newCssLoc;
-	  console.log("Replacing " + cssLink.href + " with " + newCssLoc);
-	  events.publish('color-scheme-changed', value); // Name is not used...
-	  // Repaint the displays ?
-	  setTimeout(function() {
-		  displayBaro.repaint();
-		  displayHum.repaint();
-		  thermometer.repaint();
-		  athermometer.repaint();
-	  }, 1000);
-  };
-
-  var resetTWBuffer = function() {
-    if (twdEvolution !== undefined) twdEvolution.resetDirection();
-    if (twsEvolution !== undefined) twsEvolution.resetSpeed();
-  };
-
-  var resetTW2Buffer = function() {
-    if (twdEvolution !== undefined) twdEvolution.reset2Direction();
-    if (twsEvolution !== undefined) twsEvolution.reset2Speed();
-  };
-
-  var resetCurrBuffer = function() {
-	  if (currentDirEvolution !== undefined) currentDirEvolution.resetDirection();
-	  if (currentSpeedEvolution !== undefined) currentSpeedEvolution.resetSpeed();
-
-	  if (currentDirEvolution30s !== undefined) currentDirEvolution30s.resetDirection();
-	  if (currentSpeedEvolution30s !== undefined) currentSpeedEvolution30s.resetSpeed();
-	  if (currentDirEvolution1m !== undefined) currentDirEvolution1m.resetDirection();
-	  if (currentSpeedEvolution1m !== undefined) currentSpeedEvolution1m.resetSpeed();
-	  if (currentDirEvolution10m !== undefined) currentDirEvolution10m.resetDirection();
-	  if (currentSpeedEvolution10m !== undefined) currentSpeedEvolution10m.resetSpeed();
-  };
-
-  var resetCurr2Buffer = function() {
-	  if (currentDirEvolution !== undefined) currentDirEvolution.reset2Direction();
-	  if (currentSpeedEvolution !== undefined) currentSpeedEvolution.reset2Speed();
-
-	  if (currentDirEvolution30s !== undefined) currentDirEvolution30s.reset2Direction();
-	  if (currentSpeedEvolution30s !== undefined) currentSpeedEvolution30s.reset2Speed();
-	  if (currentDirEvolution1m !== undefined) currentDirEvolution1m.reset2Direction();
-	  if (currentSpeedEvolution1m !== undefined) currentSpeedEvolution1m.reset2Speed();
-	  if (currentDirEvolution10m !== undefined) currentDirEvolution10m.reset2Direction();
-	  if (currentSpeedEvolution10m !== undefined) currentSpeedEvolution10m.reset2Speed();
-  };
-
 
 	</script>
   </head>
