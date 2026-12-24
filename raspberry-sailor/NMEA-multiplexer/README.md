@@ -76,8 +76,8 @@ Full Graphical Console:
 AIS Targets  
 ![](./docimages/ais.01.png)
 
-Chartless Map, with tides  
-![](./docimages/chartless.02.png)
+Chartless Map, with tides (multilang)
+![](./docimages/chartless.03.png)
 
 For mobile devices - some examples: 
 
