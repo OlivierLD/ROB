@@ -73,6 +73,12 @@ Full Graphical Console:
 
 ![](./docimages/full.01.png)
 
+AIS Targets  
+![](./docimages/ais.01.png)
+
+Chartless Map, with tides  
+![](./docimages/chartless.02.png)
+
 For mobile devices - some examples: 
 
 |              POS               |              COG               |              MAP               |
