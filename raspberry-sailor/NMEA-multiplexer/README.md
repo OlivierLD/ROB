@@ -62,10 +62,10 @@ It is also possible to combine several machines, for the same purpose...
 ## Web Consoles
 All kinds of consoles are available, from the simplest to the most sophisticated...
 
-Raw Console:  
+Raw Data:  
 ![Raw Console](./docimages/raw.console.png)
 
-As seen from space:  
+As seen from space - SkyMap or StarFinder:  
 ![](./docimages/from.space.png)
 
 Full Graphical Console:  
@@ -73,8 +73,13 @@ Full Graphical Console:
 
 ![](./docimages/full.01.png)
 
-For mobile devices:  
-![](./docimages/mobile.00.png)
+For mobile devices - some examples: 
+
+|              POS               |              COG               |              MAP               |
+|:------------------------------:|:------------------------------:|:------------------------------:|
+| ![](./docimages/mobile.01.png) | ![](./docimages/mobile.02.png) | ![](./docimages/mobile.03.png) |
+|              BSP               |              COG               |              GPS               |
+| ![](./docimages/mobile.04.png) | ![](./docimages/mobile.05.png) | ![](./docimages/mobile.06.png) |
 
 
 The list is not closed! Develop your own, or ask (nicely) for it!
