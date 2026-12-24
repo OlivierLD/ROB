@@ -83,7 +83,7 @@ AIS Targets
 Chartless Map, with tides (multilang)
 ![](./docimages/chartless.03.png)
 
-For mobile devices - some examples: 
+For mobile devices (cell-phones) - some examples: 
 
 |              POS               |              COG               |              MAP               |
 |:------------------------------:|:------------------------------:|:------------------------------:|
@@ -104,7 +104,7 @@ involving other hardware. The only limit is your imagination!
 - Then you have Consumers (aka channels), bringing in NMEA Data
   - File channel (to replay logged data)
   - Serial channel, to read a Serial port
-  - TCP, REST, MQTT, WebSockets, etc..., whatever can provide NMEA sentences
+  - TCP, REST, MQTT, WebSockets, etc..., whatever can provide and carry NMEA sentences
   - etc...
 - Then you possibly have Computers, calculating extra data, re-injected into the  NMEA-multiplexer
   - Current and True Wind calculated with GPS data (SOG, COG)
@@ -234,7 +234,7 @@ properties file used at startup.
 
 This cache is necessary to perform damping and smoothing operations - among others.
 
-Finally, we have _transformers_, that transform NMEA data into another (proprietary) format, and then behave like a a regular _forwarder_ to provide them to whoever is interested.
+Finally, we have _transformers_, that transform NMEA data into another (proprietary) format, and then behave like a regular _forwarder_ to provide them to whoever is interested.
  A _transformer_ is also a _forwarder_. See below examples of `transformers`.
 
 ##### Examples
@@ -266,7 +266,7 @@ Sensors:
 > _**Note about Sensors**_: As opposed to what it used to be in the previous version, we kept the 
 > code that reads the sensors' data in Python. The values will be reached through the `TCP` channel.
 > This was done to avoid dependencies on Java frameworks like `PI4J` or `diozero`. We've experienced
-> some frustration recently, when PI4J-v1 was deprecated (after WiringPi's deprecation). Its V2 - and `diozero` as well)
+> some frustration recently, when PI4J-v1 was deprecated (after WiringPi's deprecation). Its V2 - and `diozero` as well -
 > have restrictions on the Java SDK. It requires JDK 11, that cannot run on a Raspberry Pi Zero. This may be fixed later,
 > but leaving the sensor code in Python (usually written by the sensors' providers) cuts us some slack, as those already working drivers
 > do not need to be re-written in Java. This presented some redundant aspect...
@@ -292,8 +292,8 @@ A basic approach to compute the current would be to do it by instant triangulati
 and comparing it with the GPS Data (Course and Speed Over Ground).
 A better approach turned out to compute the current over a given period of time.
 For example, you can perform this calculation by comparing the position you should be at with the CMG only (i.e. as if there was no current)
- and the one given by the GPS, over periods like 30 seconds, 1 minute, 10 minutes, etc, using a smoothing of the Boat Speed (BSP) and the CMG.
- The cache is designed to manage several such computations in parallel, they are discriminated by the length of their time-buffer (30 seconds, 5 minutes, etc).
+ and the one given by the GPS, over periods like 30 seconds, 1 minute, 10 minutes, etc..., using a smoothing of the Boat Speed (BSP) and the CMG.
+ The cache is designed to manage several such computations in parallel, they are discriminated by the length of their time-buffer (30 seconds, 5 minutes, etc...).
 The accuracy of such a computations is _much higher_ than the instant triangulation.
 See [this article](http://www.lediouris.net/RaspberryPI/_Articles/readme.html) for details.
 
@@ -303,7 +303,7 @@ See [this article](http://www.lediouris.net/RaspberryPI/_Articles/readme.html) f
 _Note: There is no Transformer on the picture above_
 
 #### Note
-There is an **rmi** forwarder. This is a work in progress, but it works.
+There is a **rmi** forwarder. This is a work in progress, but it works.
 It is feeding an RMI server that can then be accessed by an RMI client.
 See an example of such a client in `samples.rmi.client.SampleRMIClient`.
 
@@ -382,7 +382,7 @@ There is an example of a `transformer` in `WebSocketProcessor.java`. As you woul
 and this is where it fits in the picture above.
 A `Transformer` is just reworking the data before forwarding them as a regular `forwarder` would.
 
-The example in `WebSocketProcessor.java` is transforming the NMEA Data in the format expected by a Pebble (this is a smart watch) application.
+The example in `WebSocketProcessor.java` is transforming the NMEA Data in the format expected by a Pebble (this is a smartwatch) application.
 See it [here](https://github.com/OlivierLD/pebble/tree/master/NMEA). Data are expected as a `json` object, over WebSocket.
 The expected data look like:
 ```json
@@ -464,7 +464,7 @@ Make sure you have configured the Pebble application [as required](https://githu
   </tr>
 </table>
 
-> Note: Pebble has been acquired by FitBit... There are other smart watch interfaces (like Samsung Frontier) available in the [SmartWatches](https://github.com/OlivierLD/SmartWatches) repo.
+> Note: Pebble has been acquired by FitBit... There are other smartwatch interfaces (like Samsung Frontier) available in the [SmartWatches](https://github.com/OlivierLD/SmartWatches) repo.
 
 #### WebSockets
 
@@ -524,7 +524,7 @@ http.port=9999
 > This HTTP Server is designed and written to run on small computers (like the Raspberry Pi Zero).
 > It is **_NOT_** an enterprise server, and it will **_NOT_** scale as one. Think of it as a **_Micro server_**.
 
-> Examples of Web implementations (HTML, REST, etc) are gathered in another module,
+> Examples of Web implementations (HTML, REST, etc...) are gathered in another module,
 > [NMEA-multiplexer-basic](../MUX-implementations/NMEA-multiplexer-basic).
 
 ### Supported REST end-points
@@ -746,7 +746,7 @@ with a given class name in the lists. For example, if you have an `MQTTPublisher
 have _another one_, using a broker URL like `tcp://io.adafruit.com:1883`. Currently, this is **not** possible.
 > This should not be too much of a problem though, specially if you use all this on a boat, you probably do not need in Internet connection. A small LAN would do the job in this case.
 
-### Compatibility with other softwares
+### Compatibility with other software
 Whatever software understands NMEA is happy with all this. For example, OpenCPN:
 
 ![OpenCPN](./docimages/opencpn.png "OpenCPN")
@@ -760,7 +760,7 @@ In the screenshot above:
 All the data can be logged, and replayed. Replayed data can be displayed just like above, in OpenCPN or any NMEA-savvy software.
 The screenshot above has been taken during one of those replays (that explains the disparity between air and water temperature...)
 
-Some (good and open source) softwares
+Some (good and open source) software
 - [OpenCPN](https://opencpn.org/)
 - [SeaWi](http://www.seawimarine.net/)
 
@@ -784,14 +784,14 @@ Remote access is not a problem on any Raspberry Pi, `ssh` does the trick. It can
 
 In this kind of case, it could be a good idea to have scripts with small names... See `go` and `killmux`, for examples.
 
-The Raspberry Pi can also be an hotspot, you connect to its network to be able to access the data. there is a good tutorial for that on the <a href="https://learn.adafruit.com/setting-up-a-raspberry-pi-as-a-wifi-access-point/install-software" target="adafruit">Adafruit website</a>.
+The Raspberry Pi can also be a hotspot, you connect to its network to be able to access the data. there is a good tutorial for that on the <a href="https://learn.adafruit.com/setting-up-a-raspberry-pi-as-a-wifi-access-point/install-software" target="adafruit">Adafruit website</a>.
 <a href="https://seravo.fi/2014/create-wireless-access-point-hostapd" target="seravo">This one</a> also, is worth a look.
 
 The definition of your network is in `/etc/hostapd/hostapd.conf`.
 
 `scp` and other such tools are also conveniently available.
 
-This can prove to be particularly convenient when you want to log data away from a stable Internet connection (in your car, in a plane, on a boat, etc).
+This can prove to be particularly convenient when you want to log data away from a stable Internet connection (in your car, in a plane, on a boat, etc...).
  You start the Raspberry Pi, with a hotspot generating its own network.
  Then you can connect on that network, and you can drive the Multiplexer application (start, stop, monitor, etc).
 
@@ -838,7 +838,7 @@ Screenshots from a smart-phone:
   </tr>
 </table>
 
-Notice that this allows you to set the `process.on.start`, but also to shutdown the Multiplexer.
+Notice that this allows you to set the `process.on.start`, but also to shut down the Multiplexer.
 Use it with caution.
 
 Here is a use case:
@@ -866,7 +866,7 @@ Thread view, with thread names
 They are [here](./examples.md).
 
 Also see a combination with the `Project-Trunk:SunFlower` project. This takes the position from a GPS (serial port), and the device heading from an `LSM303`.
-Then it orients a solar panel so it faces the sun. The specific `forwarder` that does the job is the
+Then it orients a solar panel, so it faces the sun. The specific `forwarder` that does the job is the
 [SunFlower](https://github.com/OlivierLD/raspberry-coffee/tree/master/Project-Trunk/SunFlower) project.
 
 And there is an integration with the [REST Nav Server](https://github.com/OlivierLD/raspberry-coffee/tree/master/RESTNavServer).
