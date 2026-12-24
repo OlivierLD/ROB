@@ -165,7 +165,7 @@ This NMEAMultiplexer can
 - produce many outputs (File, Serial, TCP, UDP, WebSockets...) 
 - and use a REST API on top of that.
 
-At the heart of this lies a small http server ([part of this project](../http-tiny-server/README.md)), designed to run on _very small_ boards, like a Raspberry Pi Zero, and with possibly _no_ Internet access.
+At the heart of this lies a small http server ([part of this project](../../http-tiny-server/README.md)), designed to run on _very small_ boards, like a Raspberry Pi Zero, and with possibly _no_ Internet access.
 > _Warning_ ⚠️: It is not designed to scale as an enterprise server!
 
 The operations on the Serial port(s) require `libRxTx`. This is included in the gradle dependencies.
@@ -803,7 +803,7 @@ Along the same lines - even if it can sound a bit disproportionate - `VNC` works
 This is Jessie/Pixel running on a Raspberry Pi Zero.
 
 #### Note: Access point _and_ Internet access
-Instructions were moved [here](../README.md#raspberry-pi-as-an-access-point-and-internet-access).
+Instructions were moved [here](../MUX-implementations/NMEA-multiplexer-basic/HOTSPOT.md).
 
 ## Start / Stop all forwarders
 In some cases, you might want to start and stop the forwarders (doing logging for example) on demand.
