@@ -84,7 +84,7 @@ For mobile devices - some examples:
 |              POS               |              COG               |              MAP               |
 |:------------------------------:|:------------------------------:|:------------------------------:|
 | ![](./docimages/mobile.01.png) | ![](./docimages/mobile.02.png) | ![](./docimages/mobile.03.png) |
-|              BSP               |               AWA                |              GPS               |
+|              BSP               |              AWA               |              GPS               |
 | ![](./docimages/mobile.04.png) | ![](./docimages/mobile.05.png) | ![](./docimages/mobile.06.png) |
 
 
