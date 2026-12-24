@@ -35,7 +35,7 @@ The `main` method is in `nmea.mux.GenericNMEAMultiplexer`.
 
 # High level architecture
 The Multiplexer is the central part of the picture.  
-It can (all items are optional):
+It can (all items in the list below are optional):
 - Read (or generate, produce) data
   - _**From**_ several channels, like Serial Port, TCP, UDP, WebSockets, GPSd, etc
 - Forward those data, using standard protocols
@@ -58,6 +58,10 @@ are provided in this repo.
 It is also possible to combine several machines, for the same purpose...
 
 ![](./docimages/3-mux.png)
+
+The Raspberry Pi can connect to an existing wireless network on the boat, or emit its own.  
+In both cases, any web client who can connect to those networks can access the web consoles,
+hosted on the Raspberry Pi, and served by the REST and HTTP server running on it.
 
 ## Web Consoles
 All kinds of consoles are available, from the simplest to the most sophisticated...
@@ -90,6 +94,8 @@ For mobile devices - some examples:
 
 The list is not closed! Develop your own, or ask (nicely) for it!
 
+All those are just examples, see [here](../MUX-implementations/NMEA-multiplexer-basic/USE_CASES.md) (and [here](../MUX-implementations/NMEA-multiplexer-basic/USE_CASES_fr.md) in French) other options,
+involving other hardware. The only limit is your imagination!
 
 ---
 
