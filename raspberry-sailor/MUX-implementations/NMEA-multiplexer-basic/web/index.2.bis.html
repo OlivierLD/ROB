@@ -82,6 +82,9 @@ body {
   body {
   	font-size: 50px;
   }
+  #hamburger {
+    font-size: 64px;
+  }
 }
 
 h2 {
@@ -106,6 +109,7 @@ h2 span {
 }
 
   </style>
+  <script type="text/javascript" src="./js/qrcode.js"></script>
 </head>
 <body>
 	<div id="side-nav" class="sidenav" onmouseleave="closeNav()">
@@ -136,16 +140,22 @@ h2 span {
 		<a href="console.html" target="iframe_a" title="NMEA Data. Requires proper MUX settings">Several instruments console</a-->
 	</div>
 
-    <div>
-        <span style="cursor:pointer; color: black;" onclick="openNav()">&#9776; Nav Menu (Small screens)</span> <!-- the hamburger -->
-        <span style="cursor:pointer; color: black; float: right;" onclick="javascript:window.history.back()">&#8617;</span> <!-- Back arrow -->
+    <div style="position: relative; z-index: 1200;">
+        <!-- onmouseover="/*alert('Wow!');*/ openNav();" ontouchstart="openNav();" -->
+        <span id="hamburger" style="cursor:pointer; color: black;" onclick="openNav()">&#9776; Nav Menu (Small screens)</span> <!-- the hamburger -->
+        <!--span style="cursor:pointer; color: black; float: right;" onclick="javascript:window.history.back()">&#8617;</span--> <!-- Back arrow -->
     </div>
 
 	<div id="wrap">
 		<iframe id="the-frame" frameborder="0" src="" name="iframe_a" style="width: 100%; height: 95%;"></iframe>
 	</div>
 
-	<script type="text/javascript">
+    <div id="qrcode" style="margin: 20px;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;"></div>
+
+    <script type="text/javascript">
         
 let openNav = function() {
     document.getElementById("side-nav").classList.toggle('sidenav-open'); // .style.width = "350px"; // Not the same depending on screen width !
@@ -157,4 +167,40 @@ let closeNav = function() {
 };
 	</script>
 </body>
+<script type="text/javascript">
+var qrcode = new QRCode(document.getElementById("qrcode"), {
+	width:  600,
+	height: 600
+});
+
+var makeTopCode = function() {
+	var url = document.location.href;
+	makeCode(url);
+};
+
+var makeCodeOnClick = function(link) {
+	var url = link.href;
+	makeCode(url);
+};
+
+var makeCode = function(url) {
+//	console.log("Making QR Code for " + url);
+	qrcode.makeCode(url);
+};
+
+window.onload = () => {
+	// console.log("Loaded!");
+	console.log(`${window.location.href} loaded !`);
+	console.log(`Width: ${window.innerWidth}, Height: ${window.innerHeight}`);
+
+	// Generate QR Code here.
+	// let lastSlash = window.location.href.lastIndexOf('/');
+	// let root = window.location.href.substring(0, lastSlash);
+	// let parentURL = root + '/index.html';
+	// console.log(`Will redirect to ${parentURL}`);
+	// makeCode(parentURL);
+	makeTopCode();
+};
+
+</script>
 </html>
