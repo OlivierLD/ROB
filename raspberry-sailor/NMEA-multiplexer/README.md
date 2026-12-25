@@ -72,6 +72,9 @@ Raw Data:
 As seen from space - SkyMap or StarFinder:  
 ![](./docimages/from.space.png)
 
+Celestial Sphere over the boat:
+![](./docimages/from.space.02.png)
+
 Full Graphical Console:  
 ![](./docimages/full.00.png)
 

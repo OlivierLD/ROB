@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# WIP. Runs on bash.
+# WiP. Runs on bash.
 # Warning: If possible, run the process on the target machine.
 #          That will avoid unwanted version mismatch (java class version...)
 #
