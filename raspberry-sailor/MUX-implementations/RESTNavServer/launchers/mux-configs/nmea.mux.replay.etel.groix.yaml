@@ -28,6 +28,7 @@ channels:
     zip: true
     path.in.zip: going.to.groix.2.nmea
     between-records: 50   # Speed up
+    active: true
     verbose: false
     # sentence.filters: ~GGA,~GSV,~GSA
     # sentence.filters: ~GGA
@@ -49,10 +50,12 @@ channels:
     nmea-processor: nmea.parser.StringGenerator.senseHatENVtoMDA(String:"SH", String:value) # 'value' is a reserved word
     # ----------------------
     between-loops: 2000  # in ms
+    active: true
     verbose: false
   #
 forwarders:
   - type: file
+    active: false
     verbose: false
     timebase.filename: false
     filename: data.4tests.nmea
@@ -66,6 +69,8 @@ computers:
   - class: nmea.computers.BorderManager
     properties: mux-configs/border.mgr.properties  # SenseHat, and others
     # properties: mux-configs/border.mgr.default.properties
+    active: false
     verbose: false
   - class: nmea.computers.NextWaypointManager
+    active: true
     verbose: false

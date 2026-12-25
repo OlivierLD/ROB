@@ -83,6 +83,8 @@ AIS Targets
 Chartless Map, with tides (multilang)
 ![](./docimages/chartless.03.png)
 
+![](./docimages/chartless.04.png)
+
 For mobile devices (cell-phones) - some examples: 
 
 |              POS               |              COG               |              MAP               |
