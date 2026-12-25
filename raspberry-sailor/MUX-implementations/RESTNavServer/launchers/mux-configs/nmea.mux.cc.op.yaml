@@ -19,10 +19,10 @@ channels:
     filename: ../../../NMEA-multiplexer/sample-data/logged.data.zip
     zip: true
     path.in.zip: 2012-06-10.china.camp-oyster.point.nmea
-    verbose: true
+    verbose: false
     active: true
     sentence.filters: ~XXX
-    device.filters: GP
+    # device.filters: GP
     description: "Replaying China Camp to Oyster Point"
 #forwarders:
 #  - class: nmea.forwarders.CharacterConsoleWriter

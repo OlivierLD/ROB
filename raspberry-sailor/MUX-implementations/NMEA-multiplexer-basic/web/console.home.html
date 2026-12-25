@@ -178,11 +178,16 @@ window.onload = () => {
 	console.log(`Width: ${window.innerWidth}, Height: ${window.innerHeight}`);
 
 	// Generate QR Code here.
-	let lastSlash = window.location.href.lastIndexOf('/');
-	let root = window.location.href.substring(0, lastSlash);
-	let parentURL = root + '/index.html';
-	console.log(`Will redirect to ${parentURL}`);
-	makeCode(parentURL);
+	let parentLocation = parent.location.href; // If called in an iframe
+	if (parentLocation) {
+		makeCode(parentLocation);
+	} else {
+		let lastSlash = window.location.href.lastIndexOf('/');
+		let root = window.location.href.substring(0, lastSlash);
+		let parentURL = root + '/index.html';
+		console.log(`Will redirect to ${parentURL}`);
+		makeCode(parentURL);
+	}
 
 	/*
 	 * QS parameters management here.
