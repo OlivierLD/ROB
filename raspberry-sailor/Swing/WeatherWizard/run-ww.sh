@@ -36,5 +36,16 @@ LANG=
 OPT=
 OPT="${OPT} -Dswing.defaultlaf"
 OPT="${OPT} -Dfix-wacky-values=true"  # See the code for details
-# For Mac: -Xdock:name="Weather Wizard"
-java -cp ${CP} ${LNF} ${LANG} ${OPT} -Xdock:name="Weather Wizard" main.splash.Splasher
+DARWIN=$(uname -a | grep Darwin)
+#
+CMD=
+if [[ "$DARWIN" != "" ]]; then
+	echo Running on Mac
+  # For Mac: -Xdock:name="Weather Wizard" ??
+  # CMD="java -cp ${CP} ${LNF} ${LANG} ${OPT} -Xdock:name=\"Weather Wizard\" main.splash.Splasher"
+  CMD="java -cp ${CP} ${LNF} ${LANG} ${OPT} main.splash.Splasher"
+else
+  CMD="java -cp ${CP} ${LNF} ${LANG} ${OPT} main.splash.Splasher"
+fi
+echo -e "Executing ${CMD}"
+${CMD}

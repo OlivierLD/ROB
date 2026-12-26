@@ -91,4 +91,15 @@ Categories=Application;Network;
 ```
 - On Raspberry Pi, see [this](https://forums.raspberrypi.com/viewtopic.php?t=337131).
 
+## TODO
+GRIB current requests, like 
+```
+send RTOFS:20S,70N,83W,2W|0.25,0.25|0,12,24,36..120|CUR,WTMP,DSL_M,SALTY
+send RTOFS:20S,70N,83W,2W|0.25,0.25|0,12,24,36..72|CUR
+
+send RTOFS:45N,55N,12W,10E|0.25,0.25|0,12,24,36..120|CUR,WTMP
+send RTOFS:45N,55N,12W,10E|0.25,0.25|0,6,12,18..120|CUR
+send RTOFS:45N,55N,12W,10E|0.25,0.25|0,6..120|CUR
+```
+
 --- 
