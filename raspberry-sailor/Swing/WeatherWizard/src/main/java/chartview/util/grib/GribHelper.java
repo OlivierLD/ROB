@@ -1093,6 +1093,7 @@ public class GribHelper {
                                         wpd[i][j].setAirtmp(tgd2.data[i][j]);
                                         break;
                                     case "seatmp":
+                                    case "wtmp":    // From RTOFS
                                         // Sea Temperature
                                         wpd[i][j].setSeatmp(tgd2.data[i][j]);
                                         break;
@@ -1116,7 +1117,7 @@ public class GribHelper {
                     }
                 } catch (RuntimeException rte) {
                     String mess = rte.getMessage();
-//        System.out.println("RuntimeException getMessage(): [" + mess + "]");
+          //        System.out.println("RuntimeException getMessage(): [" + mess + "]");
                     if (mess.contains("DataArray (width) size mismatch") ||
                             mess.contains("DataArray (height) size mismatch")) {
                         System.out.println(mess);

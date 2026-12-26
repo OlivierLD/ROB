@@ -1,5 +1,5 @@
 #!/bin/bash
-cd $(dirname $0)
+cd "$(dirname $0)" || exit 1
 CP=./build/libs/WeatherWizard-1.0-all.jar
 # For user exits
 CP=${CP}:../ww-user-exits/WW-UserExits/build/libs/WW-UserExits-1.0.jar
@@ -34,7 +34,7 @@ LANG=
 # LANG="-Duser.country=FR -Duser.language=fr"
 #
 OPT=
-OPT="${OPT} -Dswing.defaultlaf"
+# OPT="${OPT} -Dswing.defaultlaf"
 OPT="${OPT} -Dfix-wacky-values=true"  # See the code for details
 DARWIN=$(uname -a | grep Darwin)
 #
