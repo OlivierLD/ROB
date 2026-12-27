@@ -3178,7 +3178,9 @@ let pushNow = () => {
                         <div id="grib-dnd" style="display: none; border: 1px solid silver; border-radius: 5px; padding: 10px">
                             <form id="grib-upload"> <!-- action="/grib/process-grib-file" method="POST" enctype="multipart/form-data"> -->
                                 <label for="gribToUpload">Choose or drag your GRIB here...</label>
+                                <br/>
                                 <input type="file" name="gribToUpload" id="gribToUpload" accept=".grb" onchange="gribUpload(this);">
+                                <br/>
                                 <input type="submit" value="Proceed" onclick="gribUpload();">
                             </form>
                             <div style="margin-top:5px">
