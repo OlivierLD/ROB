@@ -64,6 +64,7 @@ public class GRIBSlicePanel
     private final JCheckBox twsCheckBox = new JCheckBox();
     private final JCheckBox wavesCheckBox = new JCheckBox();
     private final JCheckBox tempCheckBox = new JCheckBox();
+    private final JCheckBox wtmpCheckBox = new JCheckBox();
     private final JCheckBox rainCheckBox = new JCheckBox();
     private final JCheckBox bspCheckBox = new JCheckBox();
     private final JCheckBox hdgCheckBox = new JCheckBox();
@@ -73,6 +74,7 @@ public class GRIBSlicePanel
             displayHGT500 = false,
             displayWAVES = false,
             displayTEMP = false,
+            displayWTMP = false,
             displayRAIN = false,
             displayBSP = false,
             displayHDG = false;
@@ -212,6 +214,14 @@ public class GRIBSlicePanel
         tempCheckBox.setBackground(c);
         tempCheckBox.setForeground(reverseColor(c));
         tempCheckBox.addActionListener(this::tempCheckBox_actionPerformed);
+
+        wtmpCheckBox.setText("SEATMP");
+        wtmpCheckBox.setToolTipText("Sea Temperature");
+        c = (Color) ParamPanel.data[ParamData.AIRTMP_COLOR_IN_ROUTING][ParamData.VALUE_INDEX];
+        wtmpCheckBox.setBackground(c);
+        wtmpCheckBox.setForeground(reverseColor(c));
+        wtmpCheckBox.addActionListener(this::wtmpCheckBox_actionPerformed);
+
         rainCheckBox.setText("RAIN");
         rainCheckBox.setToolTipText("Precipitation");
         c = (Color) ParamPanel.data[ParamData.RAIN_COLOR_IN_ROUTING][ParamData.VALUE_INDEX];
@@ -243,6 +253,10 @@ public class GRIBSlicePanel
         wavesCheckBox.setFont(new Font("Tahoma", Font.PLAIN, 9));
         tempCheckBox.setSelected(displayTEMP);
         tempCheckBox.setFont(new Font("Tahoma", Font.PLAIN, 9));
+
+        wtmpCheckBox.setSelected(displayWTMP);
+        wtmpCheckBox.setFont(new Font("Tahoma", Font.PLAIN, 9));
+
         rainCheckBox.setSelected(displayRAIN);
         rainCheckBox.setFont(new Font("Tahoma", Font.PLAIN, 9));
         bspCheckBox.setSelected(displayBSP);
@@ -289,6 +303,8 @@ public class GRIBSlicePanel
         checkBoxTopPanel.add(bspCheckBox, new GridBagConstraints(0, 7, 1, 1, 0.0, 0.0, GridBagConstraints.WEST, GridBagConstraints.HORIZONTAL,
                 new Insets(0, 3, 0, 0), 0, 0));
         checkBoxTopPanel.add(hdgCheckBox, new GridBagConstraints(0, 8, 1, 1, 0.0, 0.0, GridBagConstraints.WEST, GridBagConstraints.HORIZONTAL,
+                new Insets(0, 3, 0, 0), 0, 0));
+        checkBoxTopPanel.add(wtmpCheckBox, new GridBagConstraints(0, 9, 1, 1, 0.0, 0.0, GridBagConstraints.WEST, GridBagConstraints.HORIZONTAL,
                 new Insets(0, 3, 0, 0), 0, 0));
 
         ApplicationEventListener ael = new ApplicationEventListener() {
@@ -398,6 +414,7 @@ public class GRIBSlicePanel
                     cond.prmsl,
                     cond.waves,
                     cond.temp,
+                    cond.wtmp,
                     cond.rain,
                     cond.currentspeed,
                     cond.currentdir));
@@ -486,6 +503,7 @@ public class GRIBSlicePanel
             double prmslDeltaValue = origData.get(i + 1).prmsl - origData.get(i).prmsl;
             double wavesDeltaValue = origData.get(i + 1).waves - origData.get(i).waves;
             double tempDeltaValue = origData.get(i + 1).temp - origData.get(i).temp;
+            double wtmpDeltaValue = origData.get(i + 1).wtmp - origData.get(i).wtmp;
             double rainDeltaValue = origData.get(i + 1).rain - origData.get(i).rain;
             double currentspeedDeltaValue = origData.get(i + 1).currentspeed - origData.get(i).currentspeed;
 
@@ -501,6 +519,7 @@ public class GRIBSlicePanel
                 double prmslValue = origData.get(i).prmsl + (prmslDeltaValue * ((double) j / (double) smoothFactor));
                 double wavesValue = origData.get(i).waves + (wavesDeltaValue * ((double) j / (double) smoothFactor));
                 double tempValue = origData.get(i).temp + (tempDeltaValue * ((double) j / (double) smoothFactor));
+                double wtmpValue = origData.get(i).wtmp + (wtmpDeltaValue * ((double) j / (double) smoothFactor));
                 double rainValue = origData.get(i).rain + (rainDeltaValue * ((double) j / (double) smoothFactor));
                 double currentSpeedValue = origData.get(i).currentspeed + (currentspeedDeltaValue * ((double) j / (double) smoothFactor));
 
@@ -512,6 +531,7 @@ public class GRIBSlicePanel
                         (float) prmslValue,
                         (float) wavesValue,
                         (float) tempValue,
+                        (float) wtmpValue,
                         (float) rainValue,
                         (float) currentSpeedValue,
                         origData.get(i + 1).currentdir); // no smooth
@@ -591,6 +611,11 @@ public class GRIBSlicePanel
 
     private void tempCheckBox_actionPerformed(ActionEvent e) {
         displayTEMP = tempCheckBox.isSelected();
+        repaint();
+    }
+
+    private void wtmpCheckBox_actionPerformed(ActionEvent e) {
+        displayWTMP = wtmpCheckBox.isSelected();
         repaint();
     }
 
@@ -719,6 +744,7 @@ public class GRIBSlicePanel
             float hgt500scale = (float) this.getHeight() / ((gribMaxi.hgt500) - (gribMini.hgt500));
             float wavescale = (float) this.getHeight() / (gribMaxi.waves / 100f);
             float tempscale = (float) this.getHeight() / ((gribMaxi.temp) - (gribMini.temp));
+            float wtmpscale = (float) this.getHeight() / ((gribMaxi.wtmp) - (gribMini.wtmp));
             float rainscale = (float) this.getHeight() / (gribMaxi.rain * 3600f);
 
 //    System.out.println("2 - RainScale:" + rainscale + ", mini:" + (gribMini.rain * 3600f) + ", maxi:" + (gribMaxi.rain * 3600f));
@@ -741,7 +767,7 @@ public class GRIBSlicePanel
                         BasicStroke.JOIN_BEVEL);
                 g2d.setStroke(stroke);
             }
-            drawDataArray(gr, data2plot, windscale, prmslscale, hgt500scale, wavescale, tempscale, rainscale);
+            drawDataArray(gr, data2plot, windscale, prmslscale, hgt500scale, wavescale, tempscale, wtmpscale, rainscale);
             if (dataOption == ROUTING_OPTION) {
                 // Vertical grid, for each isochron
                 if (true) {
@@ -799,7 +825,7 @@ public class GRIBSlicePanel
                         BasicStroke.JOIN_BEVEL);
                 g2d.setStroke(stroke);
             }
-            drawDataArray(gr, smoothedData, windscale, prmslscale, hgt500scale, wavescale, tempscale, rainscale);
+            drawDataArray(gr, smoothedData, windscale, prmslscale, hgt500scale, wavescale, tempscale, wtmpscale, rainscale);
             if (dataOption == ROUTING_OPTION) {
                 drawBoatSpeed(gr, smoothedBsp, bspscale);
 //      drawTWA(gr, smoothedTwa, dirScale);
@@ -914,6 +940,15 @@ public class GRIBSlicePanel
                             reverseColor((Color) ParamPanel.data[ParamData.AIRTMP_COLOR_IN_ROUTING][ParamData.VALUE_INDEX]),
                             0.75f);
                 }
+                if (displayWTMP && !Float.isInfinite(wtmpscale)) {
+                    int y = (int) (this.getHeight() - (((gribPoint.wtmp - 273) - (gribMini.wtmp - 273)) * wtmpscale));
+                    postit(gr,
+                            " " + tempFormat.format(WWGnlUtilities.convertTemperatureFromKelvin(gribPoint.wtmp, tempUnit)),
+                            infoX, y,
+                            (Color) ParamPanel.data[ParamData.AIRTMP_COLOR_IN_ROUTING][ParamData.VALUE_INDEX],
+                            reverseColor((Color) ParamPanel.data[ParamData.AIRTMP_COLOR_IN_ROUTING][ParamData.VALUE_INDEX]), // TODO Change to SEATMP Color ?
+                            0.75f);
+                }
                 if (displayRAIN && !Float.isInfinite(rainscale)) {
 //        System.out.println("-> Rain (1) " + infoX + ":" + (gribPoint.rain * 3600f));
                     int y = (int) (this.getHeight() - (((gribPoint.rain * 3600f) /* - (gribMini.rain * 3600f) */) * rainscale));
@@ -962,6 +997,7 @@ public class GRIBSlicePanel
                                    float hgt500scale,
                                    float wavescale,
                                    float tempscale,
+                                   float wtmpscale,
                                    float rainscale) {
             int gribIdx = 0, gribSize = data.size();
 
@@ -970,6 +1006,7 @@ public class GRIBSlicePanel
             int prevXhgt500 = -1, prevYhgt500 = -1;
             int prevXwaves = -1, prevYwaves = -1;
             int prevXtemp = -1, prevYtemp = -1;
+            int prevXwtmp = -1, prevYwtmp = -1;
             int prevXrain = -1, prevYrain = -1;
             for (DatedGribCondition gribPoint : data) {
                 if (gribPoint != null) {
@@ -979,6 +1016,7 @@ public class GRIBSlicePanel
                     float hgt500 = gribPoint.hgt500;     // m
                     float waves = gribPoint.waves / 100F; // m
                     float temp = gribPoint.temp - 273; // Celsius
+                    float wtmp = gribPoint.wtmp - 273; // Celsius
                     float rain = gribPoint.rain * 3600f; // kg/m^2/h => mm/h
                     int x, y;
                     x = (int) ((float) gribIdx * (float) this.getWidth() / (float) gribSize);
@@ -1027,6 +1065,16 @@ public class GRIBSlicePanel
                     if (displayTEMP && !Float.isInfinite(tempscale)) {
                         y = (int) (this.getHeight() - ((temp - (gribMini.temp - 273)) * tempscale));
                         gr.setColor((Color) ParamPanel.data[ParamData.AIRTMP_COLOR_IN_ROUTING][ParamData.VALUE_INDEX]);
+                        if (prevXtemp > -1 && prevYtemp > -1) {
+                            gr.drawLine(prevXtemp, prevYtemp, x, y);
+                        }
+                        prevXtemp = x;
+                        prevYtemp = y;
+                    }
+                    // WTMP
+                    if (displayWTMP && !Float.isInfinite(wtmpscale)) {
+                        y = (int) (this.getHeight() - ((temp - (gribMini.wtmp - 273)) * wtmpscale));
+                        gr.setColor((Color) ParamPanel.data[ParamData.AIRTMP_COLOR_IN_ROUTING][ParamData.VALUE_INDEX]); // TODO Change to SEATMP Color ?
                         if (prevXtemp > -1 && prevYtemp > -1) {
                             gr.drawLine(prevXtemp, prevYtemp, x, y);
                         }

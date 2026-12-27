@@ -997,5 +997,22 @@
 			"h": 600
 		},
 		"gribRequest": "RTOFS:65N,9S,100W,10E|1.0,1.0|0,12..72|CUR"
+	},
+	{
+		"key": "NW-EUROPE-0001",
+		"name": "North West Europe, Currents, No fax",
+		"comment": "GRIB only, no Fax. RTOFS just good for current.",
+		"map": {
+			"projection": "MERCATOR",
+			"north": 70.0,
+			"south": 45.0,
+			"east": 15.0,
+			"west": -20.0
+		},
+		"canvas": {
+			"w": 600,
+			"h": 800
+		},
+		"gribRequest": "RTOFS:70N,45N,20W,15E|0.5,0.5|0,3..120|CUR"
 	}
 ]

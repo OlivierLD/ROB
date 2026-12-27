@@ -1,4 +1,6 @@
-if (decToSex == 'undefined') {
+if (typeof(decToSex) !== 'function') {
+//if (decToSex == 'undefined') {
+    console.log("Defining decToSex (3)");
     let decToSex = (val, ns_ew) => {
         let absVal = Math.abs(val);
         let intValue = Math.floor(absVal);

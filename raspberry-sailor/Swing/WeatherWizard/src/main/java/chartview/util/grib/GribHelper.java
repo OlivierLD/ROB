@@ -93,6 +93,7 @@ public class GribHelper {
                         double prmsl = gribData.getGribPointData()[yIdx][xIdx].getPrmsl();
                         double hgt500 = gribData.getGribPointData()[yIdx][xIdx].getHgt();
                         double temp = gribData.getGribPointData()[yIdx][xIdx].getAirtmp();
+                        double wtmp = gribData.getGribPointData()[yIdx][xIdx].getSeatmp();
                         double whgt = gribData.getGribPointData()[yIdx][xIdx].getWHgt();
                         double rain = gribData.getGribPointData()[yIdx][xIdx].getRain();
 
@@ -102,7 +103,7 @@ public class GribHelper {
                         uC = gribData.getGribPointData()[yIdx][xIdx].getUOgrd();
                         vC = gribData.getGribPointData()[yIdx][xIdx].getVOgrd();
 
-                        dp[0] = new DataPoint(lng, lat, u, v, dir, speed, prmsl, hgt500, temp, whgt, rain, uC, vC, cDir, cSpeed);
+                        dp[0] = new DataPoint(lng, lat, u, v, dir, speed, prmsl, hgt500, temp, wtmp, whgt, rain, uC, vC, cDir, cSpeed);
 
                         u = gribData.getGribPointData()[yIdx][xIdx + 1].getU();
                         v = -gribData.getGribPointData()[yIdx][xIdx + 1].getV();
@@ -130,6 +131,7 @@ public class GribHelper {
                         prmsl = gribData.getGribPointData()[yIdx][xIdx + 1].getPrmsl();
                         hgt500 = gribData.getGribPointData()[yIdx][xIdx + 1].getHgt();
                         temp = gribData.getGribPointData()[yIdx][xIdx + 1].getAirtmp();
+                        wtmp = gribData.getGribPointData()[yIdx][xIdx + 1].getSeatmp();
                         whgt = gribData.getGribPointData()[yIdx][xIdx + 1].getWHgt();
                         rain = gribData.getGribPointData()[yIdx][xIdx + 1].getRain();
 
@@ -138,7 +140,7 @@ public class GribHelper {
                         uC = gribData.getGribPointData()[yIdx][xIdx + 1].getUOgrd();
                         vC = gribData.getGribPointData()[yIdx][xIdx + 1].getVOgrd();
 
-                        dp[1] = new DataPoint(lng, lat, u, v, dir, speed, prmsl, hgt500, temp, whgt, rain, uC, vC, cDir, cSpeed);
+                        dp[1] = new DataPoint(lng, lat, u, v, dir, speed, prmsl, hgt500, temp, wtmp, whgt, rain, uC, vC, cDir, cSpeed);
 
                         u = gribData.getGribPointData()[yIdx + 1][xIdx].getU();
                         v = -gribData.getGribPointData()[yIdx + 1][xIdx].getV();
@@ -166,6 +168,7 @@ public class GribHelper {
                         prmsl = gribData.getGribPointData()[yIdx + 1][xIdx].getPrmsl();
                         hgt500 = gribData.getGribPointData()[yIdx + 1][xIdx].getHgt();
                         temp = gribData.getGribPointData()[yIdx + 1][xIdx].getAirtmp();
+                        wtmp = gribData.getGribPointData()[yIdx + 1][xIdx].getSeatmp();
                         whgt = gribData.getGribPointData()[yIdx + 1][xIdx].getWHgt();
                         rain = gribData.getGribPointData()[yIdx + 1][xIdx].getRain();
 
@@ -174,7 +177,7 @@ public class GribHelper {
                         uC = gribData.getGribPointData()[yIdx + 1][xIdx].getUOgrd();
                         vC = gribData.getGribPointData()[yIdx + 1][xIdx].getVOgrd();
 
-                        dp[2] = new DataPoint(lng, lat, u, v, dir, speed, prmsl, hgt500, temp, whgt, rain, uC, vC, cDir, cSpeed);
+                        dp[2] = new DataPoint(lng, lat, u, v, dir, speed, prmsl, hgt500, temp, wtmp, whgt, rain, uC, vC, cDir, cSpeed);
 
                         u = gribData.getGribPointData()[yIdx + 1][xIdx + 1].getU();
                         v = -gribData.getGribPointData()[yIdx + 1][xIdx + 1].getV();
@@ -200,6 +203,7 @@ public class GribHelper {
                         prmsl = gribData.getGribPointData()[yIdx + 1][xIdx + 1].getPrmsl();
                         hgt500 = gribData.getGribPointData()[yIdx + 1][xIdx + 1].getHgt();
                         temp = gribData.getGribPointData()[yIdx + 1][xIdx + 1].getAirtmp();
+                        wtmp = gribData.getGribPointData()[yIdx + 1][xIdx + 1].getSeatmp();
                         whgt = gribData.getGribPointData()[yIdx + 1][xIdx + 1].getWHgt();
                         rain = gribData.getGribPointData()[yIdx + 1][xIdx + 1].getRain();
 
@@ -208,7 +212,7 @@ public class GribHelper {
                         uC = gribData.getGribPointData()[yIdx + 1][xIdx + 1].getUOgrd();
                         vC = gribData.getGribPointData()[yIdx + 1][xIdx + 1].getVOgrd();
 
-                        dp[3] = new DataPoint(lng, lat, u, v, dir, speed, prmsl, hgt500, temp, whgt, rain, uC, vC, cDir, cSpeed);
+                        dp[3] = new DataPoint(lng, lat, u, v, dir, speed, prmsl, hgt500, temp, wtmp, whgt, rain, uC, vC, cDir, cSpeed);
 
                         boolean right = false;
                         boolean left = false;
@@ -323,6 +327,7 @@ public class GribHelper {
                     newData[idx].hgt = original[i].hgt;
                     newData[idx].prmsl = original[i].prmsl;
                     newData[idx].temp = original[i].temp;
+                    newData[idx].wtmp = original[i].wtmp;
                     newData[idx].rain = original[i].rain;
                     newData[idx].wave = original[i].wave;
                     newData[idx].wind = original[i].wind;
@@ -440,6 +445,7 @@ public class GribHelper {
         public float prmsl;
         public float waves;
         public float temp;
+        public float wtmp;
         public float rain;
         public float currentspeed;
         public int currentdir;
@@ -457,6 +463,7 @@ public class GribHelper {
                              float prmsl,
                              float waves,
                              float temp,
+                             float wtmp,
                              float rain,
                              float currentspeed,
                              int currentdir) {
@@ -468,6 +475,7 @@ public class GribHelper {
             this.prmsl = prmsl;
             this.waves = waves;
             this.temp = temp;
+            this.wtmp = wtmp;
             this.rain = rain;
             this.currentspeed = currentspeed;
             this.currentdir = currentdir;
@@ -478,6 +486,7 @@ public class GribHelper {
         public boolean wind = true; // true by default
         public boolean prmsl = false;
         public boolean temp = false;
+        public boolean wtmp = false;
         public boolean hgt = false;
         public boolean wave = false;
         public boolean rain = false;
@@ -657,6 +666,8 @@ public class GribHelper {
         public void setAirtmp(float i) {
             airtmp = i;
         }
+
+        public void setSeaTemp(float i) { seatmp = i; }
 
         public void setWHgt(float i) {
             whgt = i;
@@ -1236,6 +1247,7 @@ public class GribHelper {
                     gribCond.prmsl = wpd[l][g].getPrmsl();
                     gribCond.waves = wpd[l][g].getWHgt();
                     gribCond.temp = wpd[l][g].getAirtmp();
+                    gribCond.wtmp = wpd[l][g].getSeatmp();
                     gribCond.rain = wpd[l][g].getRain();
 
                     float xC = wpd[l][g].getUOgrd();
@@ -1310,6 +1322,7 @@ public class GribHelper {
                         gribCond.prmsl = wpd[l][g].getPrmsl();
                         gribCond.waves = wpd[l][g].getWHgt();
                         gribCond.temp = wpd[l][g].getAirtmp();
+                        gribCond.wtmp = wpd[l][g].getSeatmp();
                         gribCond.rain = wpd[l][g].getRain();
                         double cSpeed = 0D, cDir = 0D;
                         if (wpd[l][g].getCdr() != -1D && wpd[l][g].getCsp() != -1D) {

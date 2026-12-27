@@ -655,6 +655,25 @@
 
     </style>
 
+    <script type="text/javascript">
+let decToSex = (val, ns_ew) => {
+    let absVal = Math.abs(val);
+    let intValue = Math.floor(absVal);
+    let dec = absVal - intValue;
+    let i = intValue;
+    dec *= 60;
+    // let s = i + "&deg;" + dec.toFixed(2) + "'";
+    let s = i + "\xba" + dec.toFixed(2) + "'";
+
+    if (val < 0) {
+        s += (ns_ew === 'NS' ? 'S' : 'W');
+    } else {
+        s += (ns_ew === 'NS' ? 'N' : 'E');
+    }
+    return s;
+};
+    </script>
+
     <script type="text/javascript" src="../widgets/WorldMapData.js"></script>
     <script type="text/javascript" src="../js/mercator.utils.js"></script>
     <script type="text/javascript" src="../widgets/worldmap.js"></script>
@@ -707,6 +726,7 @@
         let lastGRIBidx = -1;
 
         if (typeof(decToSex) !== 'function') {
+            console.log("Defining decToSex (1)");
             let decToSex = (val, ns_ew) => {
                 let absVal = Math.abs(val);
                 let intValue = Math.floor(absVal);
@@ -962,6 +982,7 @@
                                         let v = vogrd[yCell][xCell];
                                         let csp = getSpeed(u, v) * 1.94384; // to knots
                                         let dir = getDir(u, v);
+                                        dir = ((dir + 180) % 360); // where it comes from to where it goes!
                                         displayValue = csp.toFixed(1) + " kts, " + dir.toFixed(0) + "&deg; (u:" + u.toFixed(1) + ", v:" + v.toFixed(1) + "), Cell <b>" + yCell + "</b>, <b>" + xCell + "</b>.";
                                         // Update Web Components
                                         document.getElementById('tws-01').style.display = 'none';
@@ -1665,7 +1686,7 @@
             currentCompositeData = null;
             currentRequestData = null;
             currentGRIBData = null;
-            document.getElementById('push-now').diabled = true;
+            document.getElementById('push-now').disabled = true;
 
             document.getElementById("grib-widgets").style.display = 'none';
             document.getElementById("grib-web-comps").style.display = 'none';
@@ -3164,7 +3185,7 @@ let pushNow = () => {
                             </label>
                              With GRIB Data
                         </div>
-                        <div style="vertical-align: middle;">
+                        <div style="vertical-align: middle;" title="Colored Wind or Current">
                             <label class="rocker rocker-tiny" style="margin-bottom: -10px;">
                                 <input id="wind-color-checkbox" type="checkbox" onchange="redraw();" checked/>
                                 <span class="switch-left">Yes</span>

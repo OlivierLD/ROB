@@ -140,7 +140,7 @@ public class RESTImplementation {
 	 * { "request": "GFS:65N,45S,130E,110W|2,2|0,6..24|PRMSL,WIND,HGT500,TEMP,WAVES,RAIN" }
 	 *
 	 * @param request the request
-	 * @return the Response, containing the JSON version of the GRIB
+	 * @return the Response, containing the JSON version of the GRIB. See below List<GRIBDump.DatedGRIB> expandedGBRIB.
 	 */
 	private Response requestGRIBData(Request request) {
 		Response response = new Response(request.getProtocol(), Response.STATUS_OK);

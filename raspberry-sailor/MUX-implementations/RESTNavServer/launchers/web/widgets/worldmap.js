@@ -16,6 +16,8 @@ if (typeof(getDir) !== 'function') {
 
 if (typeof(decToSex) !== 'function') {
 // if (decToSex == 'undefined') {
+    console.log("Defining decToSex (2)");
+
 	let decToSex = (val, ns_ew) => {
 		let absVal = Math.abs(val);
 		let intValue = Math.floor(absVal);
@@ -1712,12 +1714,16 @@ function WorldMap (cName, prj) {
 		}
 		// Print position
 		if (userPosition !== {}) {
-			var strLat = decToSex(userPosition.latitude, "NS");
-			var strLng = decToSex(userPosition.longitude, "EW");
-			context.fillStyle = worldmapColorConfig.displayPositionColor;
-			context.font = "bold 16px Arial"; // "bold 40px Arial"
-			context.fillText(strLat, 10, 18);
-			context.fillText(strLng, 10, 38);
+			try {
+				var strLat = decToSex(userPosition.latitude, "NS");
+				var strLng = decToSex(userPosition.longitude, "EW");
+				context.fillStyle = worldmapColorConfig.displayPositionColor;
+				context.font = "bold 16px Arial"; // "bold 40px Arial"
+				context.fillText(strLat, 10, 18);
+				context.fillText(strLng, 10, 38);
+			} catch (err) {
+				console.log(`Error: ${err}`);
+			}
 		}
 
 		if (astronomicalData !== undefined && astronomicalData.deltaT !== undefined) {

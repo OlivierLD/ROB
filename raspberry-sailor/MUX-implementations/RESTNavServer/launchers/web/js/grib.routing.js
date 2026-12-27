@@ -292,6 +292,7 @@ let drawWindArrow = function(context, at, twd, tws) {
 	}
 };
 
+// Current dir: where it comes from (like for the wind)
 let drawCurrentArrow = function(context, at, cdr, csp) {
 
 	context.lineWidth = 1;
@@ -299,7 +300,7 @@ let drawCurrentArrow = function(context, at, cdr, csp) {
 	let roundCSP = Math.round(csp);
 	let dCDR = Math.toRadians(cdr);
 
-	context.strokeStyle = 'green'; // 'rgba(0, 255, 0, 1)'; // 0.4)';
+	context.strokeStyle = 'blue'; // 'green'; // 'rgba(0, 255, 0, 1)'; // 0.4)';
 
 	let x = at.x;
 	let y = at.y;
@@ -317,8 +318,8 @@ let drawCurrentArrow = function(context, at, cdr, csp) {
 
 	// Feathers
 	let origin = ARROW_LENGTH;
-	while (roundCSP >= 50) {
-		roundCSP -= 50;
+	while (roundCSP >= 5) {
+		roundCSP -= 5;
 		let featherStartX = x + (origin * Math.sin(dCDR));
 		let featherStartY = y - (origin * Math.cos(dCDR));
 		let featherEndX = featherStartX + (10 * Math.sin(dCDR + Math.toRadians(60)));
@@ -334,8 +335,8 @@ let drawCurrentArrow = function(context, at, cdr, csp) {
 		context.closePath();
 		context.fill();
 	}
-	while (roundCSP >= 10) {
-		roundCSP -= 10;
+	while (roundCSP >= 1) {
+		roundCSP -= 1;
 		let featherStartX = x + (origin * Math.sin(dCDR));
 		let featherStartY = y - (origin * Math.cos(dCDR));
 		let featherEndX = featherStartX + (7 * Math.sin(dCDR + Math.toRadians(60)));
@@ -348,7 +349,7 @@ let drawCurrentArrow = function(context, at, cdr, csp) {
 		context.stroke();
 		origin -= 3;
 	}
-	if (roundCSP >= 5) {
+	if (roundCSP >= 0.5) {
 		let featherStartX = x + (origin * Math.sin(dCDR));
 		let featherStartY = y - (origin * Math.cos(dCDR));
 		let featherEndX = featherStartX + (4 * Math.sin(dCDR + Math.toRadians(60)));
@@ -400,10 +401,10 @@ let getBGColor = function(value, type) {
 				// console.log(`Force ${force}, color is ${color}`);
 			}
 			break;
-		case 'current': // green, [0..10]
+		case 'current': // green, or blue, [0..10]
 			let maxCurr = 5.0;
-			// leave it white
-			// color = 'rgba(0, 255, 0,' + Math.min(1, Math.min((value) / maxCurr, 1)) + ')';
+			// comment below to leave it white
+			color = 'rgba(0, 0, 255,' + Math.min(1, Math.min((value) / maxCurr, 1)) + ')';
 			break;
 		case 'prmsl': // red, 101300, [95000..104000], inverted
 			color = 'rgba(255, 0, 0,' + (1 - Math.min((value - 95000) / (104000 - 95000), 1)) + ')';

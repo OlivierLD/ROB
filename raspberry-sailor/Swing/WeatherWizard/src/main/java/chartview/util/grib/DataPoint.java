@@ -2,13 +2,14 @@ package chartview.util.grib;
 
 public class DataPoint {
     public double x = 0D, y = 0D, d = 0D, s = 0D, dC = 0D, sC = 0D;
-    public double prmsl = 0D,
-            hgt500 = 0D,
-            temp = 0D,
-            whgt = 0D,
-            rain = 0D;
-    public float u = 0, v = 0;
-    public float uC = 0, vC = 0;
+    public double prmsl = 0D,    // Pressure
+            hgt500 = 0D,         // 500mb Height
+            temp = 0D,           // Air temp
+            wtmp = 0D,           // Water temp
+            whgt = 0D,           // Waves Height
+            rain = 0D;           // Precipitations
+    public float u = 0, v = 0;   // Wind
+    public float uC = 0, vC = 0; // Current
 
     public DataPoint() {
     }
@@ -31,6 +32,7 @@ public class DataPoint {
                      double prmsl,
                      double hgt500,
                      double temp,
+                     double wtmp,
                      double whgt,
                      double rain,
                      float uC,
@@ -46,6 +48,7 @@ public class DataPoint {
         this.prmsl = prmsl;
         this.hgt500 = hgt500;
         this.temp = temp;
+        this.wtmp = wtmp;
         this.whgt = whgt;
         this.rain = rain;
         this.uC = uC;
