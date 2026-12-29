@@ -655,7 +655,9 @@ public class HTTPServer {
 							if (!payloadTypeHasBeenSet) {
 								String contentType = Optional.ofNullable(headers.get("Content-Type")).orElse("").trim(); // ;)
 //								contentType = contentType.trim();
-								payloadIsBinary = (contentType.startsWith("image") || contentType.equals("application/octet-stream"));
+								payloadIsBinary = (contentType.startsWith("image") ||
+										           contentType.equals("application/octet-stream") ||
+										           contentType.startsWith("multipart/form-data")); // Wow ! Gonfled!
 								payloadTypeHasBeenSet = true;
 							}
 							if ("true".equals(System.getProperty("http.super.verbose", "false"))) {
@@ -742,11 +744,14 @@ public class HTTPServer {
 				String payload = null;
 				if (payloadIsBinary) {
 					byte[] binaryPayload = byteArrayOutputStream.toByteArray();
-					System.out.printf(">> Payload is %d bytes big\n", binaryPayload.length);
+					System.out.printf(">> Binary Payload is %d bytes big\n", binaryPayload.length);
 					request.setContent(binaryPayload);
 				} else {
 					payload = sb.toString();
 					if (payload != null && request != null) {
+						if (payload.getBytes().length > 0) {
+							System.out.printf(">> String Payload is %d bytes big\n", payload.getBytes().length);
+						}
 						request.setContent(payload.getBytes());
 					}
 				}

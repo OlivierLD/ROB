@@ -144,7 +144,7 @@
             overflow-x: scroll;
         }
 
-        button {
+        button, input[type=submit] {
 			padding: 4px 20px;
 			/* give the background a gradient */
 			background:#ffae00; /* fallback for browsers that don't support gradients */
@@ -1368,7 +1368,17 @@ let decToSex = (val, ns_ew) => {
         let gribUpload = (inputElement) => {
             console.log("Tossion...");
             const form = document.getElementById("grib-upload");
-            if (inputElement) {
+            const xhr = new XMLHttpRequest();
+            responseHandler(xhr);
+            const formData = new FormData(form);
+
+            // var file = document.getElementById('gribToUpload').files[0];
+            // formData.append('file', file);
+
+            xhr.open("POST", "/grib/process-grib-file"); // "http://localhost/FileStreamServer/file/upload");
+            xhr.send(formData);
+
+          if (inputElement) {
                 // debugger;
                 let path = inputElement.files[0].path;
                 // let path = 'Pouet';
@@ -1378,6 +1388,23 @@ let decToSex = (val, ns_ew) => {
             }
 
         };
+
+		function responseHandler(xhr) {
+		  xhr.onreadystatechange = function() {
+			if (xhr.readyState === 4) {
+			  uploadResponse(xhr);
+			}
+		  }
+		}
+
+		function uploadResponse(xhr) {
+		  if (xhr.status >= 200 && xhr.status < 300) {
+			alert("Upload successful.");
+		  } else {
+			alert("Upload failed: " + xhr.responseText);
+		  }
+		}
+
 
         let displayInfo = (anchor) => { // used when re-displaying from the file system
             console.log(`Displaying ${anchor.innerText}`);
@@ -2656,13 +2683,17 @@ let decToSex = (val, ns_ew) => {
 </dialog>
 
 <!-- Script for uploads -->
- <script type="text/javascript">
+<script type="text/javascript">
 
 async function loadURLToInputField(url, fileId, fileName, fileType) {
   await getFileURL(url, fileId, fileName, fileType, (imgBlob) => {
     // Load img blob to input
     let finalFileName = fileName; // should .replace(/[/\\?%*:|"<>]/g, '-') for remove special char like / \
-    let file = new File([imgBlob], finalFileName, {type: fileType, lastModified:new Date().getTime()}, 'utf-8');
+    let file = new File([imgBlob],
+                        finalFileName,
+                        { type: fileType,
+                          lastModified: new Date().getTime() },
+                        'utf-8');
     let container = new DataTransfer();
     container.items.add(file);
     document.querySelector('#' + fileId).files = container.files;
@@ -3176,14 +3207,18 @@ let pushNow = () => {
                             <div id="composite-list-server" class="complist-style"></div>
                         </div>
                         <div id="grib-dnd" style="display: none; border: 1px solid silver; border-radius: 5px; padding: 10px">
-                            <form id="grib-upload"> <!-- action="/grib/process-grib-file" method="POST" enctype="multipart/form-data"> -->
+                            <form id="grib-upload"
+                                  action="/grib/process-grib-file"
+                                  target="upload-json-iframe"
+                                  method="POST"
+                                  enctype="multipart/form-data"> <!-- ; utf-16 -->
                                 <label for="gribToUpload">Choose or drag your GRIB here...</label>
                                 <br/>
-                                <input type="file" name="gribToUpload" id="gribToUpload" accept=".grb" onchange="gribUpload(this);">
+                                <input type="file" name="gribToUpload" id="gribToUpload" required> <!-- accept="application/octet-stream,.grb,.grib,.html onchange="gribUpload(this);" -->
                                 <br/>
-                                <input type="submit" value="Proceed" onclick="gribUpload();">
+                                <input type="submit" value="Proceed"> <!-- onclick="gribUpload();" -->
                             </form>
-                            <div style="margin-top:5px">
+                            <div style="margin-top: 5px">
                                 <button onclick="gribUpload()">Upload using XHR</button>
                             </div>
 
