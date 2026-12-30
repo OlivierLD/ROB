@@ -653,6 +653,22 @@
             overflow: hidden;
         }
 
+        input[type="file"] {
+            display: block;
+            margin: 20px;
+        }
+
+        .custom-file-upload {
+            border: 1px solid #ccc;
+            display: inline-block;
+            padding: 6px 12px;
+            cursor: pointer;
+            padding: 20px;
+            border: 1px solid silver;
+            border-radius: 5px;
+            text-shadow: 4px 4px 8px black, 0 0 25px white, 0 0 10px cyan;
+            box-shadow: 5px 5px 10px rgb(78, 39, 39), 0 0 25px white, 0 0 7px orange;
+        }
     </style>
 
     <script type="text/javascript">
@@ -1389,6 +1405,19 @@ let decToSex = (val, ns_ew) => {
 
         };
 
+        let encodedGribUpload = (urlId) => {
+            const form = document.getElementById("grib-upload");
+            const xhr = new XMLHttpRequest();
+            responseHandler(xhr);
+            const formData = document.getElementById(urlId).innerText;
+
+            // var file = document.getElementById('gribToUpload').files[0];
+            // formData.append('file', file);
+
+            xhr.open("POST", "/grib/process-base64-grib-file"); // "http://localhost/FileStreamServer/file/upload");
+            xhr.send(formData);
+        }
+
 		function responseHandler(xhr) {
 		  xhr.onreadystatechange = function() {
 			if (xhr.readyState === 4) {
@@ -1400,6 +1429,24 @@ let decToSex = (val, ns_ew) => {
 		function uploadResponse(xhr) {
 		  if (xhr.status >= 200 && xhr.status < 300) {
 			alert("Upload successful.");
+            // Show the JSON?
+            if (xhr.response) {
+                let jsonGrib = JSON.parse(xhr.response);
+                // console.log(JSON.stringify(jsonGrib), null, 2);
+
+                // [{"gribDate":{"date":1798498800000,"epoch":1798498800000,"formattedUTCDate":"2026-12-29 00:00:00 UTC","height":53,"width":74,"stepx":0.48,"stepy":0.48,"top":70,"bottom":45.04,"left":-20,"right":14.96,"gdate":1798498800000},"typedData":[{"gribType":{"type":"vogrd","desc":"v of current","unit":"m/s","min":-0.57474685,"max":0.5252532}
+                let gribFirstDate = jsonGrib[0].gribDate.formattedUTCDate;
+                console.log(`First Date: ${gribFirstDate}`);
+                let top = jsonGrib[0].gribDate.top;
+                let bottom = jsonGrib[0].gribDate.bottom;
+                let left = jsonGrib[0].gribDate.left;
+                let right = jsonGrib[0].gribDate.right;
+                // "top":70,"bottom":45.04,"left":-20,"right":14.96,
+                console.log(`Top: ${decToSex(top, "NS")}, Bottom: ${decToSex(bottom, "NS")}`);
+                console.log(`Left: ${decToSex(left, "EW")}, Right: ${decToSex(right, "EW")}`);
+                // And more !
+
+            }
 		  } else {
 			alert("Upload failed: " + xhr.responseText);
 		  }
@@ -3207,19 +3254,59 @@ let pushNow = () => {
                             <div id="composite-list-server" class="complist-style"></div>
                         </div>
                         <div id="grib-dnd" style="display: none; border: 1px solid silver; border-radius: 5px; padding: 10px">
-                            <form id="grib-upload"
+
+                            <!--form id="grib-upload"
                                   action="/grib/process-grib-file"
                                   target="upload-json-iframe"
                                   method="POST"
-                                  enctype="multipart/form-data"> <!-- ; utf-16 -->
+                                  enctype="multipart/form-data">
                                 <label for="gribToUpload">Choose or drag your GRIB here...</label>
                                 <br/>
-                                <input type="file" name="gribToUpload" id="gribToUpload" required> <!-- accept="application/octet-stream,.grb,.grib,.html onchange="gribUpload(this);" -->
+                                <input type="file" name="gribToUpload" id="gribToUpload" required>
                                 <br/>
-                                <input type="submit" value="Proceed"> <!-- onclick="gribUpload();" -->
+                                <input type="submit" value="Proceed">
                             </form>
                             <div style="margin-top: 5px">
                                 <button onclick="gribUpload()">Upload using XHR</button>
+                            </div-->
+
+                            <script>
+function readURL(input) {
+    if (input.files && input.files[0]) {
+        var reader = new FileReader();
+
+        reader.onload = function (e) {
+            // document.getElementById('myid').src = e.target.result;         // Update the "image"
+            document.getElementById('file-url').innerText = e.target.result;  // The base64 content
+            // document.getElementById('myid').style.display = 'block'; // Display image
+            document.getElementById('upload-button').disabled = false;
+        }
+        reader.readAsDataURL(input.files[0]); // Will trigger the onlooad above
+    }
+}
+                            </script>
+                            <form id="grib-form" class="custom-file-upload">
+                                <label for="file-upload">
+                                    Drag on the button or use it to Choose
+                                </label>
+                                <!--input type="file" id="file-upload" accept="image/*,.grb" capture="camera" onchange="readURL(this)" /-->
+                                <input type="file" id="file-upload" required accept="image/*,.grb,.grib" onchange="readURL(this)" />
+                            </form>
+
+                            <div style="margin: 10px;">
+                                <!--img id="myid" src="#" alt="Selected image" style="max-width: 300px; display: none; border: 1px solid #ccc;" />
+                                <br/-->
+                                Encoded String below:
+                                <pre id="file-url"
+                                    style="font-family: courier; font-weight: bold; width: 256px; overflow: scroll;">
+Encoded String show up here...
+                                </pre>
+                                <!--
+                                Will now POST the base64 string to /grib/process-base64-grib-file
+                                 +-->
+                                <div style="margin-top: 5px">
+                                    <button id="upload-button" onclick="encodedGribUpload('file-url')" disabled>Upload encoded GRIB</button>
+                                </div>
                             </div>
 
                         </div>

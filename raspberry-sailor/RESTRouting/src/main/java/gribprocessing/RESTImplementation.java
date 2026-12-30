@@ -19,12 +19,10 @@ import utils.StringUtils;
 import java.io.*;
 import java.net.URI;
 import java.net.URL;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.text.NumberFormat;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -76,6 +74,11 @@ public class RESTImplementation {
 					GRIB_PREFIX + "/process-grib-file",
 					this::requestGRIBUpload,
 					"GRIB file-input from HTML form, and return its json representation."),
+			new Operation(
+					"POST",
+					GRIB_PREFIX + "/process-base64-grib-file",
+					this::requestEncodedGRIBUpload,
+					"GRIB file-input (base64 encoded, as a string) from HTML form, and return its json representation."),
 			new Operation(
 					"GET",
 					GRIB_PREFIX + "/routing-request",
@@ -275,9 +278,23 @@ public class RESTImplementation {
 	/**
 	 * WiP... Still NOT good for binaries, yet...
 	 * @param request
-	 * @return
+	 * @return the JSON version of the GRIB
 	 */
 	private Response requestGRIBUpload(Request request) {
+		/*
+		To be used from a form like this:
+	<form id="grib-upload"
+		  action="/grib/process-grib-file"
+		  target="upload-json-iframe"
+		  method="POST"
+		  enctype="multipart/form-data">
+		<label for="gribToUpload">Choose or drag your GRIB here...</label>
+		<br/>
+		<input type="file" name="gribToUpload" id="gribToUpload" required> <!-- accept="application/octet-stream,.grb,.grib,.html onchange="gribUpload(this);" -->
+		<br/>
+		<input type="submit" value="Proceed"> <!-- onclick="gribUpload();" -->
+	</form>
+		 */
 		Response response = new Response(request.getProtocol(), Response.STATUS_OK);
 
 		// Part filePart = request.getPart("file");
@@ -675,6 +692,292 @@ GRIB �  `��!i 
 					}
 					// The tail
 					byte[] _Dtail = new byte[_CHUNK_SIZE];
+					System.arraycopy(gribContent, gribContent.length - D_CHUNK_SIZE, _Dtail, 0, D_CHUNK_SIZE);
+					ddd = DumpUtil.dualDump(_Dtail);
+					System.out.println("Tail");
+					for (String l : ddd) {
+						System.out.println(l);
+					}
+					// Compare fileContent & gribContent ?
+					if (fileContent != null) {
+						System.out.printf("FileContent: %d bytes, GribContent: %d bytes\n", fileContent.length, gribContent.length);
+						int nbDiff = 0;
+						for (int i=0; i<Math.min(fileContent.length, gribContent.length); i++) {
+							if (fileContent[i] != gribContent[i]) {
+								nbDiff++;
+								if (nbDiff <= 10) {
+									System.out.printf("Pos %d, file: %s \u2260 grib: %s\n",
+											i,
+											Integer.toHexString(fileContent[i] & 0xFF).toUpperCase(),
+											Integer.toHexString(gribContent[i] & 0xFF).toUpperCase());
+								}
+							}
+						}
+						if (nbDiff > 10) {
+							System.out.printf("... %d differences!\n", nbDiff);
+						}
+					}
+				}
+				// Return error response
+				return response;
+			}
+		} else {
+			response = HTTPServer.buildErrorResponse(response,
+					Response.BAD_REQUEST,
+					new HTTPServer.ErrorPayload()
+							.errorCode("GRIB-0101")
+							.errorMessage("Request payload not found"));
+			return response;
+		}
+		return response;
+	}
+
+	/**
+	 * WiP... NOT good for binaries, yet...
+	 * @param request Contain a base64 string representing the GRIB
+	 * @return the JSON version of the GRIB
+	 */
+	private Response requestEncodedGRIBUpload(Request request) {
+		/*
+		Data prepared by a script like this:
+function readURL(input) {
+  if (input.files && input.files[0]) {
+	var reader = new FileReader();
+	reader.onload = function (e) {
+	  document.getElementById('file-url').innerText = e.target.result;  // The base64 content
+	}
+	reader.readAsDataURL(input.files[0]); // Will trigger the onlooad above
+  }
+}
+		 */
+		Response response = new Response(request.getProtocol(), Response.STATUS_OK);
+
+		final Map<String, String> headers = request.getHeaders();
+		System.out.println("-- Headers: --");
+		headers.keySet().forEach(k -> System.out.printf("%s: %s\n", k, headers.get(k)));
+		System.out.println("---------------");
+
+		// Content-Type:  text/plain;charset=UTF-8
+		String contentType = headers
+				.keySet()
+				.stream()
+				.filter(k -> k.toUpperCase().equalsIgnoreCase("CONTENT-TYPE"))
+				.map(k -> headers.get(k).trim())
+				.findFirst().orElse(null);
+
+		// Content-Length:  205017
+		String contentLength = headers
+				.keySet()
+				.stream()
+				.filter(k -> k.toUpperCase().equalsIgnoreCase("CONTENT-LENGTH"))
+				.map(k -> headers.get(k).trim())
+				.findFirst().orElse(null);
+
+		System.out.printf("Content-Type: [%s] (with no brackets)\n", contentType);
+		System.out.printf("Content-Length: %d bytes\n", Integer.parseInt(contentLength));
+
+		if (request.getContent() != null && request.getContent().length > 0) {
+			final byte[] requestContent = request.getContent();
+			System.out.printf("Original Request Content length: %d (vs %d)\n", requestContent.length, Integer.parseInt(contentLength));
+
+			// Full Request dump
+			if (false) {
+				String[] _sa = DumpUtil.dualDump(requestContent);
+				if (_sa != null) {
+					System.out.println(">>> Full Request Content:");
+					for (String s : _sa) {
+						System.out.println("\t\t" + s);
+					}
+				}
+			}
+			if (false) {
+				System.out.println("-- From the request --");
+				final int _CHUNK_SIZE = 64;
+				// The head
+				byte[] _head = new byte[2 * _CHUNK_SIZE];
+				System.arraycopy(requestContent, 0, _head, 0, 2 * _CHUNK_SIZE);
+				String[] _dd = DumpUtil.dualDump(_head);
+				System.out.println("Head");
+				for (String l : _dd) {
+					System.out.println(l);
+				}
+				// The tail
+				byte[] _tail = new byte[2 * _CHUNK_SIZE];
+				System.arraycopy(requestContent, requestContent.length - (2 * _CHUNK_SIZE), _tail, 0, 2 * _CHUNK_SIZE);
+				_dd = DumpUtil.dualDump(_tail);
+				System.out.println("Tail");
+				for (String l : _dd) {
+					System.out.println(l);
+				}
+			}
+
+			byte[] gribContent = null;
+
+			String payload = "";
+			try {
+				payload = new String(requestContent, StandardCharsets.UTF_8.toString()); // , StandardCharsets.UTF_16);
+			} catch (UnsupportedEncodingException uee) {
+				uee.printStackTrace();
+				throw new RuntimeException(uee);
+			}
+            /*
+             * Payload (request content as a string) is like :
+             *
+. . .
+             */
+			boolean dumpRequest = false;
+			boolean dumpRequestHead = false;
+
+			if (dumpRequest) {
+				System.out.printf("--- Request Content ---\n%s\n---------\n", payload);
+			}
+
+			if (dumpRequestHead) {
+				// Dump the beginning of the requestContent
+				System.out.println("1024 first bytes of the request:");
+				try {
+					byte[] head = new byte[1_024];
+					for (int i = 0; i < 1_024; i++) { // TODO use System.arraycopy
+						head[i] = requestContent[i];
+					}
+					String[] sa = DumpUtil.dualDump(head);
+					if (sa != null) {
+						System.out.println(">>> Request Head (1024):");
+						for (String s : sa) {
+							System.out.println("\t\t" + s);
+						}
+					}
+				} catch (Exception ex) {
+					ex.printStackTrace();
+				}
+			}
+
+			try {
+				gribContent = requestContent; // payload.getBytes(StandardCharsets.UTF_16.toString());
+			} catch (Exception uee) {
+				throw new RuntimeException(uee);
+			}
+
+			// Now decode gribContent!
+			try {
+				String prefix = "data:application/octet-stream;base64,";
+				// payload like "data:application/octet-stream;base64,R1JJQgALywEAABwCBwD/wDEBAAAaDB0AAAEAAAoAAAAVAAACAAAgAP8...";
+				String stringToDecode = payload.substring(prefix.length());
+				byte[] bytes = stringToDecode.getBytes();
+				ByteBuffer buffer = ByteBuffer.wrap(bytes);
+				// byte[] decodedBytes = Base64.getDecoder().decode(encodedString.getBytes(StandardCharsets.UTF_8.toString()));
+				ByteBuffer decodedBytes = Base64.getDecoder().decode(buffer);
+				// Now use it !
+				System.out.println("Decoded!");
+				gribContent = decodedBytes.array(); // THE key
+
+				if (false) {
+					String newFileName = "decoded.bin";
+					byte[] newBytes = decodedBytes.array();
+					File outputFile = new File(newFileName);
+					try (FileOutputStream outputStream = new FileOutputStream(outputFile)) {
+						outputStream.write(newBytes);
+						System.out.printf("See %s ... Should contain the original data.\n", newFileName);
+					}
+				}
+			} catch (Exception ex) {
+				ex.printStackTrace();
+			}
+
+			boolean fromFileSystem = false;
+			byte[] fileContent = null;
+			if (fromFileSystem) { // For tests...
+				String pathName = // "/Users/olivierlediouris/repos/ROB/raspberry-sailor/MUX-implementations/RESTNavServer/launchers/web/images/phase09.gif";
+						"/Users/olivierlediouris/repos/ROB/raspberry-sailor/MUX-implementations/RESTNavServer/launchers/web/2026/12/27/NW-EUROPE-0001_142117/grib.grb";
+				// "/Users/olivierlediouris/repos/ROB/raspberry-sailor/MUX-implementations/RESTNavServer/launchers/web/images/antenna.png";
+				// GribFile gf = new GribFile(pathName);
+				try {
+					fileContent = new FileInputStream(new File(pathName)).readAllBytes();
+					// Replace content?
+					// System.arraycopy(fileContent, 0, gribContent, 0, fileContent.length);
+					if (true) { // some tests...
+						System.out.println("-- From the file content --");
+						final int CHUNK_SIZE = 64;
+						System.out.printf("GribContent (from file) is %d bytes long.\n", fileContent.length);
+						// The head
+						byte[] head = new byte[CHUNK_SIZE];
+						System.arraycopy(fileContent, 0, head, 0, CHUNK_SIZE);
+						String[] dd = DumpUtil.dualDump(head);
+						System.out.println("Head");
+						for (String l : dd) {
+							System.out.println(l);
+						}
+						// The tail
+						byte[] tail = new byte[CHUNK_SIZE];
+						System.arraycopy(fileContent, gribContent.length - CHUNK_SIZE, tail, 0, CHUNK_SIZE);
+						dd = DumpUtil.dualDump(tail);
+						System.out.println("Tail");
+						for (String l : dd) {
+							System.out.println(l);
+						}
+
+					}
+				} catch (FileNotFoundException fnfe) {
+					fnfe.printStackTrace();
+				} catch (IOException ioe) {
+					ioe.printStackTrace();
+				}
+			}
+
+			try {
+				// String pathName = "/Users/olivierlediouris/repos/ROB/raspberry-sailor/MUX-implementations/RESTNavServer/launchers/web/2026/12/27/NW-EUROPE-0001_142117/grib.grb";
+				// GribFile gf = new GribFile(pathName);
+				GribFile gf = new GribFile(new ByteArrayInputStream(gribContent)); // <- Read the byte stream !
+				// new BufferedReader(new InputStreamReader(new ByteArrayInputStream(gribContent)));
+				GRIBDump dump = new GRIBDump();
+				List<GRIBDump.DatedGRIB> expandedGBRIB = dump.getExpandedGRIB(gf);
+				String content;
+				try {
+					content = mapper.writeValueAsString(expandedGBRIB);
+					if (false) { // Big dump
+						System.out.println("--- Expanded GRIB ---");
+						System.out.println(content);
+						System.out.println("---------------------");
+					}
+				} catch (JsonProcessingException jpe) {
+					System.err.println("--- requestGRIBData ---");
+					jpe.printStackTrace();
+					System.err.println("-----------------------");
+					response = HTTPServer.buildErrorResponse(response,
+							Response.BAD_REQUEST,
+							new HTTPServer.ErrorPayload()
+									.errorCode("GRIB-0100")
+									.errorMessage(jpe.toString())
+									.errorStack(HTTPServer.dumpException(jpe)));
+					return response;
+				}
+				RESTProcessorUtil.generateResponseHeaders(response, content.getBytes().length);
+				response.setPayload(content.getBytes());
+			} catch (Exception ex) {
+				// To see it...
+				ex.printStackTrace();
+
+				response = HTTPServer.buildErrorResponse(response,
+						Response.BAD_REQUEST,
+						new HTTPServer.ErrorPayload()
+								.errorCode("GRIB-0102")
+								.errorMessage(ex.toString())
+								.errorStack(HTTPServer.dumpException(ex)));
+				boolean extraStuff = true;
+				if (extraStuff) {
+					// Dump the request ?
+					System.out.printf("Invalid Payload? (%d bytes)\n", gribContent.length);
+					final int D_CHUNK_SIZE = 64;
+					// The head
+					byte[] _Dhead = new byte[D_CHUNK_SIZE];
+					System.arraycopy(gribContent, 0, _Dhead, 0, D_CHUNK_SIZE);
+					String[] ddd = DumpUtil.dualDump(_Dhead);
+					System.out.println("Head");
+					for (String l : ddd) {
+						System.out.println(l);
+					}
+					// The tail
+					byte[] _Dtail = new byte[D_CHUNK_SIZE];
 					System.arraycopy(gribContent, gribContent.length - D_CHUNK_SIZE, _Dtail, 0, D_CHUNK_SIZE);
 					ddd = DumpUtil.dualDump(_Dtail);
 					System.out.println("Tail");
