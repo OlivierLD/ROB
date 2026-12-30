@@ -1429,7 +1429,7 @@ let decToSex = (val, ns_ew) => {
 		function uploadResponse(xhr) {
 		  if (xhr.status >= 200 && xhr.status < 300) {
 			alert("Upload successful.");
-            // Show the JSON?
+            // Use the JSON?
             if (xhr.response) {
                 let jsonGrib = JSON.parse(xhr.response);
                 // console.log(JSON.stringify(jsonGrib), null, 2);
@@ -1445,7 +1445,13 @@ let decToSex = (val, ns_ew) => {
                 console.log(`Top: ${decToSex(top, "NS")}, Bottom: ${decToSex(bottom, "NS")}`);
                 console.log(`Left: ${decToSex(left, "EW")}, Right: ${decToSex(right, "EW")}`);
                 // And more !
-
+                // Send to worldMap !
+                if (CHART_ON_TOP_OF_GRIB) {
+                    worldMap.setBeforeDrawing(renderGRIBData); // That is the callback. GRIB under the chart.
+                } else {
+                    worldMap.setAfterDrawing(renderGRIBData);  // That is the callback. GRIB on top of the chart.
+                }
+                loadJSONGrib(jsonGrib);
             }
 		  } else {
 			alert("Upload failed: " + xhr.responseText);
@@ -2011,6 +2017,24 @@ let decToSex = (val, ns_ew) => {
                 }, 15000);
             }
         };
+
+        let loadJSONGrib = (jsonGrib) => {
+            gribData = jsonGrib;
+
+            let top = jsonGrib[0].gribDate.top;
+            let bottom = jsonGrib[0].gribDate.bottom;
+            let left = jsonGrib[0].gribDate.left;
+            let right = jsonGrib[0].gribDate.right;
+
+            worldMap.setNorth(top);
+            worldMap.setSouth(bottom);
+            worldMap.setWest(left);
+            worldMap.setEast(right); // Recalculated, anyway.
+
+            // TODO User Pos ?
+            plotGrib(jsonGrib);
+            // redraw();
+        }
 
         let speakUp = (num) => {
             document.getElementById("name-" + num).innerText = faxName[num - 1];
