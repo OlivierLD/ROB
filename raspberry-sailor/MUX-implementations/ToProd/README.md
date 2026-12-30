@@ -1,6 +1,7 @@
-# A script to go to production ! WiP...
+# A script to go to production ! 
+## WiP... forever.
 To prepare the software to deploy, run the `bash` script `to.prod.sh`.  
-For all basic features:
+For all basic features (the less demanding ones):
 ```commandline
 $ ./to.prod.sh [--basic]
 ```
@@ -9,7 +10,7 @@ or, if you want tides, almanacs publications and more:
 $ ./to.prod.sh --big
 ```
 By default, you will be prompted at each step, to hit `[return]`.  
-This can be avoided by providing aa extra `--go` CLI parameter,
+This can be avoided by providing an extra `--go` CLI parameter,
 like in `./to.prod.sh --big --go` for example.
 
 > A command like `./to.prod.sh --help` will tell you more.

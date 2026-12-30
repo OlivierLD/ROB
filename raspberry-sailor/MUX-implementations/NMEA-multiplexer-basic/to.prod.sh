@@ -4,7 +4,7 @@
 # Warning: If possible, run the process on the target machine.
 #          That will avoid unwanted version mismatch (java class version...)
 #
-echo -e "Warning: Prefer the script in ToProd..."
+echo -e "Warning: Prefer the script in the ToProd module..."
 exit 0
 #
 echo -e "+----------------------------------------------------------------------------------------------------+"
