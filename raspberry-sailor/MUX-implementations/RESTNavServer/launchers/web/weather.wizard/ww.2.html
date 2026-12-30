@@ -1381,28 +1381,18 @@ let decToSex = (val, ns_ew) => {
             getExistingComposites(cb, filter);
         };
 
-        let gribUpload = (inputElement) => {
-            console.log("Tossion...");
+        let gribUpload = () => {
+            // console.log("Tossion...");
             const form = document.getElementById("grib-upload");
             const xhr = new XMLHttpRequest();
             responseHandler(xhr);
-            const formData = new FormData(form);
+            const formData = new FormData(form); // multipart/form-data
 
             // var file = document.getElementById('gribToUpload').files[0];
             // formData.append('file', file);
 
             xhr.open("POST", "/grib/process-grib-file"); // "http://localhost/FileStreamServer/file/upload");
             xhr.send(formData);
-
-          if (inputElement) {
-                // debugger;
-                let path = inputElement.files[0].path;
-                // let path = 'Pouet';
-                console.log(`Will upload ${inputElement.files[0].name} => ${path}`);
-            } else {
-                console.log("What?");
-            }
-
         };
 
         let encodedGribUpload = (urlId) => {
@@ -1420,8 +1410,9 @@ let decToSex = (val, ns_ew) => {
 
 		function responseHandler(xhr) {
 		  xhr.onreadystatechange = function() {
-			if (xhr.readyState === 4) {
-			  uploadResponse(xhr);
+            // ReadyState values : https://www.w3schools.com/xml/ajax_xmlhttprequest_response.asp
+			if (xhr.readyState === 4) { // 4: request finished and response is ready
+			  uploadResponse(xhr); // Status will be managed here.
 			}
 		  }
 		}
@@ -3320,7 +3311,7 @@ function readURL(input) {
                             <div style="margin: 10px;">
                                 <!--img id="myid" src="#" alt="Selected image" style="max-width: 300px; display: none; border: 1px solid #ccc;" />
                                 <br/-->
-                                Encoded String below:
+                                Encoded String:
                                 <pre id="file-url"
                                     style="font-family: courier; font-weight: bold; width: 256px; overflow: scroll;">
 Encoded String show up here...

@@ -197,12 +197,12 @@ fi
 echo -e "From ${PWD} : removing unwanted stuff... rm -r ${distdir}/web/20* etc."
 rm -r ${distdir}/web/20* 2> /dev/null
 rm -r ${distdir}/web/scratch 2> /dev/null
-rm -r ${distdir}/web/catalog 2> /dev/null
+# rm -r ${distdir}/web/catalog 2> /dev/null        # An option ?
 rm -r ${distdir}/web/samples 2> /dev/null
 rm -r ${distdir}/web/json 2> /dev/null
 rm -r ${distdir}/web/marks/orig 2> /dev/null
 rm -r ${distdir}/web/misc.stuff 2> /dev/null
-rm -r ${distdir}/web/weather.wizard 2> /dev/null
+# rm -r ${distdir}/web/weather.wizard 2> /dev/null # An option ?
 if [[ "${GO_FOR_IT}" == "false" ]]; then echo -en "Hit return..."; read DUMMY; fi
 cd ${TO_PROD_DIR}/${distdir}/web
 echo -e "Now in ${PWD}..."

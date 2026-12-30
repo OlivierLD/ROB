@@ -277,6 +277,10 @@ public class RESTImplementation {
 
 	/**
 	 * WiP... Still NOT good for binaries, yet...
+	 * Can be invoked from an HTML form.<br/>
+	 * This method is not finished, no binary payload supported, far from ready for prod...<br/>
+	 * For now, doi prefer the {@link #requestEncodedGRIBUpload(Request)}
+	 *
 	 * @param request
 	 * @return the JSON version of the GRIB
 	 */
@@ -733,19 +737,21 @@ GRIB �  `��!i 
 	}
 
 	/**
-	 * WiP... NOT good for binaries, yet...
-	 * @param request Contain a base64 string representing the GRIB
+	 * Warning: <i><b>NOT</b></i> good for binaries, requires the URL (base64 encoded) version of the GRIB in the payload.
+	 * See in the code below for a JS sample on the way to do it.
+	 *
+	 * @param request Contain a base64-encoded string representing the GRIB
 	 * @return the JSON version of the GRIB
 	 */
 	private Response requestEncodedGRIBUpload(Request request) {
 		/*
-		Data prepared by a script like this:
+		Data prepared on the client by a JavaScript like this:
 function readURL(input) {
   if (input.files && input.files[0]) {
 	var reader = new FileReader();
-	reader.onload = function (e) {
+	reader.onload = (e) => {
 	  document.getElementById('file-url').innerText = e.target.result;  // The base64 content
-	}
+	};
 	reader.readAsDataURL(input.files[0]); // Will trigger the onlooad above
   }
 }
