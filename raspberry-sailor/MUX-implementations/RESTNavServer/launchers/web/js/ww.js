@@ -28,7 +28,7 @@ if (typeof(errManager) !== 'function') {
 
 var ONE_MINUTE = 60000; // in ms.
 var DEFAULT_TIMEOUT = 5 * ONE_MINUTE; // 120000: 2 minutes, 300000: 5 minutes
-var WW_VERBOSE = true;
+var WW_VERBOSE = false;
 
 /*
  * Demo features

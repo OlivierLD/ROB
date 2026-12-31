@@ -740,6 +740,21 @@ GRIB �  `��!i 
 	 * Warning: <i><b>NOT</b></i> good for binaries, requires the URL (base64 encoded) version of the GRIB in the payload.
 	 * See in the code below for a JS sample on the way to do it.
 	 *
+	 * Data prepared on the client by a JavaScript like this:
+	 * <hr/>
+	 * <pre>
+ function readURL(input) {
+	 if (input.files && input.files[0]) {
+		 var reader = new FileReader();
+		 reader.onload = (e) => {
+			 document.getElementById('file-url').innerText = e.target.result;  // The base64 content
+		 };
+		 reader.readAsDataURL(input.files[0]); // Will trigger the onlooad above
+	 }
+ }
+	 * </pre>
+	 * <hr/>
+	 *
 	 * @param request Contain a base64-encoded string representing the GRIB
 	 * @return the JSON version of the GRIB
 	 */

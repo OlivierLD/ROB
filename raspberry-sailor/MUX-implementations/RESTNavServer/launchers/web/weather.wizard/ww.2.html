@@ -2,6 +2,8 @@
 <!--
  | Weather Wizard main features.
  | On the Raspberry Pi, good results with FireFox, better than Chromium.
+ |
+ | QS param 'withPush', see in window.onload.
  +-->
 <html>
 <head>
@@ -687,6 +689,24 @@ let decToSex = (val, ns_ew) => {
         s += (ns_ew === 'NS' ? 'N' : 'E');
     }
     return s;
+};
+
+let getQSPrm = function(prm) {
+    let value;
+    let loc = document.location.toString();
+    if (loc.indexOf("?") > -1) {
+      let qs = loc.substring(loc.indexOf("?") + 1);
+      let prms = qs.split('&');
+      for (let i=0; i<prms.length; i++) {
+        let nv = prms[i].split('=');
+        if (nv.length === 2) {
+          if (nv[0] === prm) {
+            return nv[1];
+          }
+        }
+      }
+    }
+    return value;
 };
     </script>
 
@@ -1423,20 +1443,28 @@ let decToSex = (val, ns_ew) => {
             // Use the JSON?
             if (xhr.response) {
                 let jsonGrib = JSON.parse(xhr.response);
-                // console.log(JSON.stringify(jsonGrib), null, 2);
-
-                // [{"gribDate":{"date":1798498800000,"epoch":1798498800000,"formattedUTCDate":"2026-12-29 00:00:00 UTC","height":53,"width":74,"stepx":0.48,"stepy":0.48,"top":70,"bottom":45.04,"left":-20,"right":14.96,"gdate":1798498800000},"typedData":[{"gribType":{"type":"vogrd","desc":"v of current","unit":"m/s","min":-0.57474685,"max":0.5252532}
+                if (WW_VERBOSE) {
+                    console.log(JSON.stringify(jsonGrib), null, 2);
+                }
                 let gribFirstDate = jsonGrib[0].gribDate.formattedUTCDate;
-                console.log(`First Date: ${gribFirstDate}`);
+                // console.log(`First Date: ${gribFirstDate}`);
+                let nbDates = jsonGrib.length;
                 let top = jsonGrib[0].gribDate.top;
                 let bottom = jsonGrib[0].gribDate.bottom;
                 let left = jsonGrib[0].gribDate.left;
                 let right = jsonGrib[0].gribDate.right;
-                // "top":70,"bottom":45.04,"left":-20,"right":14.96,
-                console.log(`Top: ${decToSex(top, "NS")}, Bottom: ${decToSex(bottom, "NS")}`);
-                console.log(`Left: ${decToSex(left, "EW")}, Right: ${decToSex(right, "EW")}`);
-                // And more !
-                // Send to worldMap !
+
+                let gribDesc = `${nbDates} dates, starting ${gribFirstDate}, ` +
+                `Top: ${decToSex(top, "NS")}, Bottom: ${decToSex(bottom, "NS")}` +
+                `Left: ${decToSex(left, "EW")}, Right: ${decToSex(right, "EW")}`;
+                if (WW_VERBOSE) {
+                    console.log(`Top: ${decToSex(top, "NS")}, Bottom: ${decToSex(bottom, "NS")}, `);
+                    console.log(`Left: ${decToSex(left, "EW")}, Right: ${decToSex(right, "EW")}`);
+                }
+                document.getElementById('grib-desc').innerHTML = gribDesc;
+                // And more if needed!
+
+                // Send to worldMap
                 if (CHART_ON_TOP_OF_GRIB) {
                     worldMap.setBeforeDrawing(renderGRIBData); // That is the callback. GRIB under the chart.
                 } else {
@@ -2017,10 +2045,33 @@ let decToSex = (val, ns_ew) => {
             let left = jsonGrib[0].gribDate.left;
             let right = jsonGrib[0].gribDate.right;
 
-            worldMap.setNorth(top);
-            worldMap.setSouth(bottom);
-            worldMap.setWest(left);
-            worldMap.setEast(right); // Recalculated, anyway.
+            worldMap.setNorth(top + 2);
+            worldMap.setSouth(bottom - 2);
+            worldMap.setWest(left - 2);
+            worldMap.setEast(right + 2);
+
+            if (false) { // unfinished... Need to deal with increasing latitude.
+                let gribWidth = right - left;
+                let gribHeight = top - bottom;
+
+                let gribWHRatio = gribWidth / gribHeight;
+
+                // let widthRatio = worldMap.getCanvasWidth() / gribWidth;
+                // let heightRatio = worldMap.getCanvasHeight() / gribHeight;
+
+                // let sizeRatio = Math.min(widthRatio, heightRatio);
+
+                // Manage canvas height and width
+                let newCanvasHeight = worldMap.getCanvasHeight(); // Unchanged
+                let newCanvasWidth = worldMap.getCanvasHeight() / gribWHRatio;
+
+                console.log(`Resizing from w:${worldMap.getCanvasWidth()} / h:${worldMap.getCanvasHeight()} to w:${newCanvasWidth} / h:${newCanvasHeight}`);
+
+                // worldMap.setCanvasWidth((gribWidth * sizeRatio).toFixed(0)); // compositeData.canvas.w);
+                // worldMap.setCanvasHeight((gribHeight * sizeRatio).toFixed(0)); // compositeData.canvas.h);
+                worldMap.setCanvasWidth(newCanvasWidth.toFixed(0));
+                worldMap.setCanvasHeight(newCanvasHeight.toFixed(0));
+            }
 
             // TODO User Pos ?
             plotGrib(jsonGrib);
@@ -3196,7 +3247,7 @@ let pushNow = () => {
             </td>
             <td valign="top" rowspan="1" style="border: 1px solid transparent;">
                 <!--div style 350px; height: 600px; resize: both; overflow-x: scroll; overflow-y: scroll;"-->
-                <div class="control-style" style="padding: 5px; border: 1px solid silver; border-radius: 5px; max-height: 725px; width: fit-content;">
+                <div class="control-style" style="padding: 5px; border: 1px solid silver; border-radius: 5px; max-height: 725px; width: 470px; overflow-x: scroll;">
                     <div style="display: grid; grid-template-columns: auto auto; vertical-align: middle; ">
                         <h2 style="font-size: 18pt;">Composite Controls</h2>
                         <div style="vertical-align: middle; margin-bottom: 5px; display: grid; grid-template-columns: auto auto; text-align: right;">
@@ -3322,6 +3373,8 @@ Encoded String show up here...
                                 <div style="margin-top: 5px">
                                     <button id="upload-button" onclick="encodedGribUpload('file-url')" disabled>Upload encoded GRIB</button>
                                 </div>
+                                <div id="grib-desc" style="width: 430px; overflow-x: scroll; height: 30px;">
+                                </div>
                             </div>
 
                         </div>
@@ -3409,11 +3462,13 @@ Encoded String show up here...
                         </div>
                     </div>
                     <hr/>
-                    <div style="vertical-align: middle;" title="Carefull with that one...">
-                        <span title="Push composite when loaded"><input type="checkbox" id="push-data" onchange="manage(this);"/> Push Composite Data</span>
-                        &nbsp;<button id="push-now" onclick="pushNow()" title="Push current Composite Data&#13;(faxes & GRIB)&#13;to a server..." disabled>Push Now</button>
+                    <div id="push-div" style="display: none;">
+                        <div style="vertical-align: middle;" title="Carefull with that one...">
+                            <span title="Push composite when loaded"><input type="checkbox" id="push-data" onchange="manage(this);"/> Push Composite Data</span>
+                            &nbsp;<button id="push-now" onclick="pushNow()" title="Push current Composite Data&#13;(faxes & GRIB)&#13;to a server..." disabled>Push Now</button>
+                        </div>
+                        <hr/>
                     </div>
-                    <hr/>
                     <div id="composite-zoom">
                         Zoom for the whole thing:
                         <button onclick="changeCanvasSize(0.9);" class="round-button">-</button>
@@ -3575,9 +3630,16 @@ Encoded String show up here...
 <script type="text/javascript">
 
     var compositeCatalog = [];
+    let withPush = false;
 
     window.onload = () => {
+
+        withPush = ("Y" === getQSPrm('withPush'));
+
         init(); // init UI
+        if (withPush) {
+            document.getElementById('push-div').style.display = 'block';
+        }
 
         canvas = document.getElementById('mapCanvas');
         context = canvas.getContext('2d');
