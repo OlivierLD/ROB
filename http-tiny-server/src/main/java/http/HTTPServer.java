@@ -750,7 +750,9 @@ public class HTTPServer {
 					payload = sb.toString();
 					if (payload != null && request != null) {
 						if (payload.getBytes().length > 0) {
-							System.out.printf(">> String Payload is %d bytes big\n", payload.getBytes().length);
+							if (verbose) {
+								System.out.printf(">> String Payload is %d bytes big\n", payload.getBytes().length);
+							}
 						}
 						request.setContent(payload.getBytes());
 					}
