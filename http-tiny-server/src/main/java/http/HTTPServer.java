@@ -602,7 +602,7 @@ public class HTTPServer {
 				boolean lineAvailable = false;
 				boolean inPayload = false;
 				StringBuffer sb = new StringBuffer();
-				// TODO This is a WiP. Not good for an image...
+				// TODO This is a WiP. Not good for an image or binaries... See in raspberry-sailor/RESTRouting/src/main/java/gribprocessing/RESTImplementation.java
 				ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(); // For Binary, multipart, form-data, etc!!!
 				boolean payloadIsBinary = false;
 				boolean payloadTypeHasBeenSet = false;
