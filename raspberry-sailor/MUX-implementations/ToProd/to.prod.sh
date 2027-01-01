@@ -262,6 +262,7 @@ cp ${SMALL_DIR}/runNavServer.sh ${TO_PROD_DIR}/${distdir}
 cp ${SMALL_DIR}/kill.all.sample.sh ${TO_PROD_DIR}/${distdir}/kill.all.sh
 cp ${SMALL_DIR}/show.processes.sh ${TO_PROD_DIR}/${distdir}
 cp ${SMALL_DIR}/start.all.sh ${TO_PROD_DIR}/${distdir}
+cp ${SMALL_DIR}/sysinfo.sh ${TO_PROD_DIR}/${distdir}
 cp ${SMALL_DIR}/log.*.sh ${TO_PROD_DIR}/${distdir}
 cp -r ${SMALL_DIR}/polars/* ${TO_PROD_DIR}/${distdir}/polars
 cp ${SMALL_DIR}/zero*.csv ${TO_PROD_DIR}/${distdir}
