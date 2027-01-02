@@ -105,6 +105,7 @@ let updateMenu = () => {
 	// document.querySelectorAll("#_36").forEach(elmt => elmt.innerHTML = (currentLang === "FR" ? "Console Leaflet - 1, donn&eacute;es GPS" : "Leaflet Console - 1, GPS Data"));
 	document.querySelectorAll("#_37").forEach(elmt => elmt.innerHTML = (currentLang === "FR" ? "Console Leaflet, donn&eacute;es GPS" : "Leaflet Console, GPS Data"));
 	document.querySelectorAll("#_38").forEach(elmt => elmt.innerHTML = (currentLang === "FR" ? "Affichage pare-brise" : "Headup Display"));
+	document.querySelectorAll("#_39").forEach(elmt => elmt.innerHTML = (currentLang === "FR" ? "Console 'Carrousel'" : "Carrousel Console"));
 
 	document.querySelectorAll("#_4").forEach(elmt => elmt.innerHTML = (currentLang === "FR" ? "Mar&eacute;es" : "Tides"));
 	document.querySelectorAll("#_41").forEach(elmt => elmt.innerHTML = (currentLang === "FR" ? "Ports, avec Leaflets" : "Leaflet Tide Stations"));
