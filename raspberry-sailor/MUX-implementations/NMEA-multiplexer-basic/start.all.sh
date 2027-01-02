@@ -29,6 +29,8 @@ display_help ( ) {
   echo -e "  starts the python server for an ssd1306 screen, and a Multiplexer"
   echo -e "${CYAN}NAV-SERVER${NC}"
   echo -e "  starts only a Multiplexer, with more REST operations. No actuator."
+  echo -e "${CYAN}BASIC-NAV-SERVER${NC}"
+  echo -e "  starts only a Multiplexer, with more REST operations, no input channel. No actuator."
   echo -e "${CYAN}TEST${NC}"
   echo -e "  starts only a Multiplexer, with REST operations. Logged data replay."
   echo -e "${BOLD_GREEN_BLINK}Unmanaged CLI parameters will result in a exit.${NC}"
@@ -106,6 +108,8 @@ elif [[ "${OPTION}" == "SSD1306" ]]; then
   sleep 10
 elif [[ "${OPTION}" == "NAV-SERVER" ]]; then
   echo -e "No python server to be started for NAV-SERVER option"
+elif [[ "${OPTION}" == "BASIC-NAV-SERVER" ]]; then
+  echo -e "No python server to be started for BASIC-NAV-SERVER option"
 elif [[ "${OPTION}" == "TEST" ]]; then
   echo -e "No python server to be started for TEST option"
 else
@@ -154,10 +158,13 @@ elif [[ "${OPTION}" == "SSD1306" ]]; then
   else
     ${NOHUP} ./runNavServer.sh --mux:${PROP_FILE} &
   fi
-elif [[ "${OPTION}" == "NAV-SERVER" ]] || [[ "${OPTION}" == "TEST" ]]; then
+elif [[ "${OPTION}" == "NAV-SERVER" ]] || [[ "${OPTION}" == "TEST" ]] || [[ "${OPTION}" == "BASIC-NAV-SERVER" ]]; then
   PROP_FILE=nmea.mux.gps.tcp.yaml
   if [[ "${OPTION}" == "TEST" ]]; then
     PROP_FILE=nmea.mux.bora.tgrva.yaml  # Data replay, from a zip
+  fi
+  if [[ "${OPTION}" == "BASIC-NAV-SERVER" ]]; then
+    PROP_FILE=mux-configs/nmea.mux.no.gps.yaml  # No input channels, ZDA & Co
   fi
   NAV_SERVER_EXTRA_OPTIONS=
   export SERVER_HTTP_PORT=$(cat ${PROP_FILE} | grep http.port | head -1 | awk '{ print $2 }')

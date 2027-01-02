@@ -26,7 +26,8 @@ const WATCH_TAG_NAME = 'analog-watch';
 	--knob-outline-color: black;
 	--font: Arial;
 }
-*/
+ */
+import * as Utilities from "./utils/Utilities.js";
 
 /**
  * Recurse from the top down, on styleSheets and cssRules
@@ -65,14 +66,16 @@ class AnalogWatch extends HTMLElement {
 
 	static get observedAttributes() {
 		return [
-			"width",        // Integer. Canvas width
-			"height",       // Integer. Canvas height
-			"hours-ticks",  // Integer. label of hours. 1: each hour, 3: every 3 hours, etc. Default 3
-			"minutes-ticks",  // Integer, minutes ticks.  Default 1
+			"width",            // Integer. Canvas width
+			"height",           // Integer. Canvas height
+			"hours-ticks",      // Integer. label of hours. 1: each hour, 3: every 3 hours, etc. Default 3
+			"hours-flavor",     // String. 'roman' or 'arabic'. Default 'roman'
+			"minutes-ticks",    // Integer, minutes ticks.  Default 1
 			"with-second-hand", // Boolean, draw the seconds hand or not.
-			"with-border",  // Boolean
-			"label",        // String, Optiponal.
-			"value"         // Float. Time to display, HH:MM:SS format
+			"with-border",      // Boolean
+			"digital-value",    // Integer 0, 4 or 6. 0 (default value) means no display, 4 means like 12:34, 6 means like 12:34:56
+			"label",            // String, Optional.
+			"value"             // Float. Time to display, HH:MM:SS format
 		];
 	}
 
@@ -81,17 +84,23 @@ class AnalogWatch extends HTMLElement {
 		this._shadowRoot = this.attachShadow({mode: 'open'}); // 'open' means it is accessible from external JavaScript.
 		// create and append a <canvas>
 		this.canvas = document.createElement("canvas");
+		let fallbackElemt = document.createElement("h1");
+		let content = document.createTextNode("This is an AnalogWatch, on an HTML5 canvas");
+		fallbackElemt.appendChild(content);
+		this.canvas.appendChild(fallbackElemt);
 		this.shadowRoot.appendChild(this.canvas);
 
 		// Default values
-		this._value       = '00:00:00';
-		this._width       = 150;
-		this._height      = 150;
-		this._hours_ticks =   3;
-		this._minutes_ticks = 1;
+		this._value            = '00:00:00';
+		this._digital_value    =   0; // none
+		this._hours_flavor     = 'roman';
+		this._width            = 150;
+		this._height           = 150;
+		this._hours_ticks      =   3;
+		this._minutes_ticks    =   1;
 		this._with_second_hand = false;
-		this._with_border = true;
-		this._label       = undefined;
+		this._with_border      = true;
+		this._label            = undefined;
 
 		this._previousClassName = "";
 		this.watchColorConfig = defaultWatchColorConfig; // Init
@@ -124,6 +133,12 @@ class AnalogWatch extends HTMLElement {
 		switch (attrName) {
 			case "value":
 				this._value = newVal;
+				break;
+			case "digital-value":
+				this._digital_value = parseInt(newVal);
+				break;
+			case "hours-flavor":
+				this._hours_flavor = newVal;
 				break;
 			case "width":
 				this._width = parseInt(newVal);
@@ -166,6 +181,12 @@ class AnalogWatch extends HTMLElement {
 		}
 //	this.repaint();
 	}
+	set digitalValue(val) {
+		this._digital_value = val;
+	}
+	set hoursFlavor(val) {
+		this._hours_flavor = val;
+	}
 	set width(val) {
 		this.setAttribute("width", val);
 	}
@@ -193,6 +214,12 @@ class AnalogWatch extends HTMLElement {
 
 	get value() {
 		return this._value;
+	}
+	get digitalValue() {
+		return this._digital_value;
+	}
+	get hoursFlavor() {
+		return this._hours_flavor;
 	}
 	get width() {
 		return this._width;
@@ -230,80 +257,84 @@ class AnalogWatch extends HTMLElement {
 		for (let cls=0; cls<classes.length; cls++) {
 			let className = classes[cls];
 			for (let s=0; s<document.styleSheets.length; s++) {
-	//		console.log("Walking though ", document.styleSheets[s]);
-				for (let r = 0; document.styleSheets[s].cssRules !== null && r < document.styleSheets[s].cssRules.length; r++) {
-					let selector = document.styleSheets[s].cssRules[r].selectorText;
-	//			console.log(">>> ", selector);
-					if (selector !== undefined && (selector === '.' + className || (selector.indexOf('.' + className) > -1 && selector.indexOf(WATCH_TAG_NAME) > -1))) { // Cases like "tag-name .className"
-					                                                                                                                                                     //				console.log("  >>> Found it! [%s]", selector);
-						let cssText = document.styleSheets[s].cssRules[r].style.cssText;
-						let cssTextElems = cssText.split(";");
-						cssTextElems.forEach(function (elem) {
-							if (elem.trim().length > 0) {
-								let keyValPair = elem.split(":");
-								let key = keyValPair[0].trim();
-								let value = keyValPair[1].trim();
-								switch (key) {
-									case '--bg-color':
-										colorConfig.bgColor = value;
-										break;
-									case '--digit-color':
-										colorConfig.digitColor = value;
-										break;
-									case '--with-gradient':
-										colorConfig.withGradient = (value === 'true');
-										break;
-									case '--display-background-gradient-from':
-										colorConfig.displayBackgroundGradient.from = value;
-										break;
-									case '--display-background-gradient-to':
-										colorConfig.displayBackgroundGradient.to = value;
-										break;
-									case '--display-line-color':
-										colorConfig.displayLineColor = value;
-										break;
-									case '--label-fill-color':
-										colorConfig.labelFillColor = value;
-										break;
-									case '--with-display-shadow':
-										colorConfig.withDisplayShadow = (value === 'true');
-										break;
-									case '--shadow-color':
-										colorConfig.shadowColor = value;
-										break;
-									case '--outline-color':
-										colorConfig.outlineColor = value;
-										break;
-									case '--major-tick-color':
-										colorConfig.majorTickColor = value;
-										break;
-									case '--minor-tick-color':
-										colorConfig.minorTickColor = value;
-										break;
-									case '--hand-color':
-										colorConfig.handColor = value;
-										break;
-									case '--hand-outline-color':
-										colorConfig.handOutlineColor = value;
-										break;
-									case '--with-hand-shadow':
-										colorConfig.withHandShadow = (value === 'true');
-										break;
-									case '--knob-color':
-										colorConfig.knobColor = value;
-										break;
-									case '--knob-outline-color':
-										colorConfig.knobOutlineColor = value;
-										break;
-									case '--font':
-										colorConfig.font = value;
-										break;
-									default:
-										break;
+				//		console.log("Walking though ", document.styleSheets[s]);
+				try {
+					for (let r = 0; document.styleSheets[s].cssRules !== null && r < document.styleSheets[s].cssRules.length; r++) {
+						let selector = document.styleSheets[s].cssRules[r].selectorText;
+						//			console.log(">>> ", selector);
+						if (selector !== undefined && (selector === '.' + className || (selector.indexOf('.' + className) > -1 && selector.indexOf(WATCH_TAG_NAME) > -1))) { // Cases like "tag-name .className"
+							//				console.log("  >>> Found it! [%s]", selector);
+							let cssText = document.styleSheets[s].cssRules[r].style.cssText;
+							let cssTextElems = cssText.split(";");
+							cssTextElems.forEach((elem) => {
+								if (elem.trim().length > 0) {
+									let keyValPair = elem.split(":");
+									let key = keyValPair[0].trim();
+									let value = keyValPair[1].trim();
+									switch (key) {
+										case '--bg-color':
+											colorConfig.bgColor = value;
+											break;
+										case '--digit-color':
+											colorConfig.digitColor = value;
+											break;
+										case '--with-gradient':
+											colorConfig.withGradient = (value === 'true');
+											break;
+										case '--display-background-gradient-from':
+											colorConfig.displayBackgroundGradient.from = value;
+											break;
+										case '--display-background-gradient-to':
+											colorConfig.displayBackgroundGradient.to = value;
+											break;
+										case '--display-line-color':
+											colorConfig.displayLineColor = value;
+											break;
+										case '--label-fill-color':
+											colorConfig.labelFillColor = value;
+											break;
+										case '--with-display-shadow':
+											colorConfig.withDisplayShadow = (value === 'true');
+											break;
+										case '--shadow-color':
+											colorConfig.shadowColor = value;
+											break;
+										case '--outline-color':
+											colorConfig.outlineColor = value;
+											break;
+										case '--major-tick-color':
+											colorConfig.majorTickColor = value;
+											break;
+										case '--minor-tick-color':
+											colorConfig.minorTickColor = value;
+											break;
+										case '--hand-color':
+											colorConfig.handColor = value;
+											break;
+										case '--hand-outline-color':
+											colorConfig.handOutlineColor = value;
+											break;
+										case '--with-hand-shadow':
+											colorConfig.withHandShadow = (value === 'true');
+											break;
+										case '--knob-color':
+											colorConfig.knobColor = value;
+											break;
+										case '--knob-outline-color':
+											colorConfig.knobOutlineColor = value;
+											break;
+										case '--font':
+											colorConfig.font = value;
+											break;
+										default:
+											break;
+									}
 								}
-							}
-						});
+							});
+						}
 					}
+				} catch (err) {
+					// Absorb
 				}
 			}
 		}
@@ -341,6 +372,7 @@ class AnalogWatch extends HTMLElement {
 		this.canvas.width = this.width;
 		this.canvas.height = this.height;
 
+		let scale = radius / 100;
 		// Cleanup
 		context.fillStyle = this.watchColorConfig.bgColor;
 		context.fillRect(0, 0, this.canvas.width, this.canvas.height);
@@ -411,14 +443,14 @@ class AnalogWatch extends HTMLElement {
 
 		// Numbers
 		context.beginPath();
-		let scale = 1;
+		// let scale = 1;
 		for (let i = 0; i < 12; i += this.hoursTicks) {
 			context.save();
 			context.translate(this.canvas.width / 2, (radius + 10)); // canvas.height);
 			context.rotate((2 * Math.PI * (i / 12)));
 			context.font = "bold " + Math.round(scale * 15) + "px Arial"; // Like "bold 15px Arial"
 			context.fillStyle = digitColor;
-			let str = this.toRomanDigit(i === 0 ? 12 : i);
+			let str = (this._hours_flavor === 'roman' ? AnalogWatch.toRomanDigit(i === 0 ? 12 : i) : ((i === 0 ? 12 : i).toString()));
 			let len = context.measureText(str).width;
 			context.fillText(str, -len / 2, (-(radius * .8) + 10));
 			context.lineWidth = 1;
@@ -439,6 +471,25 @@ class AnalogWatch extends HTMLElement {
 		}
 		if (timeElements[2] !== undefined) {
 			seconds = parseInt(timeElements[2]);
+		}
+
+		// Digital value
+		if (this._digital_value > 0) {
+			let fontSize = 20;
+			let text = Utilities.lpad(hours.toString(), 2, '0') + ':' + Utilities.lpad(minutes.toString(), 2, '0') + (this._digital_value === 6 ? ':' + Utilities.lpad(seconds.toString(), 2, '0') : '');
+
+			let len = 0;
+			context.font = "bold " + Math.round(scale * fontSize) + "px " + this.watchColorConfig.font; // "bold 40px Arial"
+			let metrics = context.measureText(text);
+			len = metrics.width;
+
+			context.beginPath();
+			context.fillStyle = this.watchColorConfig.labelFillColor;
+			context.fillText(text, (this.canvas.width / 2) - (len / 2), (radius - (scale * 10)));
+			context.lineWidth = 1;
+			context.strokeStyle = this.watchColorConfig.valueOutlineColor;
+			context.strokeText(text, (this.canvas.width / 2) - (len / 2), (radius - (scale * 10))); // Outlined
+			context.closePath();
 		}
 
 		// Label ?
@@ -571,7 +622,7 @@ class AnalogWatch extends HTMLElement {
 		context.stroke();
 	}
 
-	toRomanDigit(num) {
+	static toRomanDigit(num) {
 		let roman = "";
 		switch (num) {
 			case 1:
@@ -607,6 +658,7 @@ class AnalogWatch extends HTMLElement {
 			case 11:
 				roman = "XI";
 				break;
+			case 0:
 			case 12:
 				roman = "XII";
 				break;

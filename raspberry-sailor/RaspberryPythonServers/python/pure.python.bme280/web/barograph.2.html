@@ -137,7 +137,7 @@ window.onload = function() {
 		if (browserUserLang) {
 			if (browserUserLang.substring(0, 2).toUpperCase() === 'FR') {
 				userLang = 'fr';
-				console.log("On va parler franÃ§ais.");
+				console.log("On va parler français.");
 			} else {
 				userLang = 'en';
 				console.log("We'll speak english");
@@ -843,6 +843,9 @@ let fetchErrCallback = (error, message) => {
 											minutes-ticks="1"
 											with-second-hand="true"
 											with-border="true"
+										    label="Station"
+										    digital-value="4"
+										    value="00:00:00"
 											width="200"
 											height="200"></analog-watch>
 						</td>
