@@ -30,7 +30,7 @@ display_help ( ) {
   echo -e "${CYAN}NAV-SERVER${NC}"
   echo -e "  starts only a Multiplexer, with more REST operations. No actuator."
   echo -e "${CYAN}BASIC-NAV-SERVER${NC}"
-  echo -e "  starts only a Multiplexer, with more REST operations, no input channel. No actuator."
+  echo -e "  starts only a Multiplexer, with more REST operations, ${RED}no input channel${NC}. No actuator."
   echo -e "${CYAN}TEST${NC}"
   echo -e "  starts only a Multiplexer, with REST operations. Logged data replay."
   echo -e "${BOLD_GREEN_BLINK}Unmanaged CLI parameters will result in a exit.${NC}"
